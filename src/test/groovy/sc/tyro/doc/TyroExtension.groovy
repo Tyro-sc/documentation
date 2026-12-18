@@ -44,7 +44,6 @@ class TyroExtension implements BeforeAllCallback, AfterAllCallback {
             browser = "chrome"
         }
 
-        System.setProperty("webdriver.http.factory", "jdk-http-client")
         switch (browser) {
             case "firefox":
                 wdm = firefoxdriver()
