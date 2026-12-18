@@ -29,19 +29,18 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>${maven.compiler.source}</maven.compiler.target>
 
-        <groovy.version>3.0.21</groovy.version>
-        <selenium-java.version>4.13.0</selenium-java.version>
+        <groovy.version>6.0.1</groovy.version>
+        <selenium-java.version>4.55.0</selenium-java.version>
 
         <!-- Tests -->
         <junit.version>5.13.3</junit.version>
         <tyro-web.version>1.7.0</tyro-web.version>
-        <slf4j-simple.verion>2.0.13</slf4j-simple.verion>
+        <slf4j-simple.version>2.0.13</slf4j-simple.version>
         <javalin.version>6.7.0</javalin.version>
         <webdrivermanager.version>6.1.0</webdrivermanager.version>
-        <selenium-java.version>4.8.1</selenium-java.version>
 
         <!-- Plugins -->
         <gmavenplus-plugin.version>3.0.2</gmavenplus-plugin.version>
@@ -73,6 +72,13 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <dependency>
+                <groupId>org.apache.groovy</groupId>
+                <artifactId>groovy-bom</artifactId>
+                <version>${groovy.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -95,11 +101,6 @@
             <version>${selenium-java.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-http-jdk-client</artifactId>
-            <version>${selenium-java.version}</version>
-        </dependency>
-        <dependency>
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
             <version>${webdrivermanager.version}</version>
@@ -114,7 +115,7 @@
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
-            <version>${slf4j-simple.verion}</version>
+            <version>${slf4j-simple.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -132,7 +133,6 @@
                 <version>${gmavenplus-plugin.version}</version>
                 <configuration>
                     <verbose>true</verbose>
-                    <invokeDynamic>false</invokeDynamic>
                 </configuration>
                 <executions>
                     <execution>
@@ -144,14 +144,6 @@
                         </goals>
                     </execution>
                 </executions>
-                <dependencies>
-                    <dependency>
-                        <groupId>org.codehaus.groovy</groupId>
-                        <artifactId>groovy-all</artifactId>
-                        <version>${groovy.version}</version>
-                        <type>pom</type>
-                    </dependency>
-                </dependencies>
             </plugin>
             <plugin>
                 <groupId>org.asciidoctor</groupId>
