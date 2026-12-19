@@ -15,7 +15,7 @@ to match with the 6th span with class "cell-inner" :
 
 [source, groovy]
 static DisplayedValue getName_Clicable_Header() {
-    $('span.cell-inner:eq(5)') as DisplayedValue
+    $$('span.cell-inner', DisplayedValue)[5]
 }
 
 === Examples of custom components
@@ -25,11 +25,11 @@ static DisplayedValue getName_Clicable_Header() {
 [source, groovy]
 class DisplayedValue extends Span implements TextSupport, TitleSupport {
     String text() {
-        return config.evaluator.eval(id(), "it.text()").replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.textContent").replaceAll("[\n\t]", "").trim()
     }
     @Override
         String title() {
-            return config.evaluator.eval(id(), "it.attr('title')")
+            return config.evaluator.eval(id(), "it.getAttribute('title')")
     }
 }
 
@@ -39,14 +39,14 @@ class DisplayedValue extends Span implements TextSupport, TitleSupport {
 @CssIdentifier("div.ui-dialog")
 class Dialog extends Div implements TextSupport {
     String text() {
-        Div content = find(By.css('div.ui-dialog-content:first')).get(0) as Div
-        return config.evaluator.eval(content.id(), "it.text()")
+        Div content = find(By.css('div.ui-dialog-content')).get(0) as Div
+        return config.evaluator.eval(content.id(), "it.textContent")
     }
     Button getBt_OK() {
-        find(By.css('button:eq(0)')).get(0) as sc.tyro.bundle.html5.Button
+        find(By.css('button')).get(0) as sc.tyro.bundle.html5.Button
     }
     Button getBt_cancel() {
-        find(By.css('button:eq(1)')).get(0) as sc.tyro.bundle.html5.Button
+        find(By.css('button')).get(1) as sc.tyro.bundle.html5.Button
     }
 }
 
@@ -57,10 +57,10 @@ class Dialog extends Div implements TextSupport {
 [source, groovy]
 class Popup extends Div implements TextSupport {
     String title() {
-        return config.evaluator.eval(id(), "it.find('h2').text()").replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.querySelector('h2').textContent").replaceAll("[\n\t]", "").trim()
     }
     String text() {
-        return config.evaluator.eval(id(), "it.find('p').text()").replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.querySelector('p').textContent").replaceAll("[\n\t]", "").trim()
     }
 }
 
@@ -69,10 +69,10 @@ class Popup extends Div implements TextSupport {
 [source, groovy]
 class Modale extends Div implements TextSupport {
     String title() {
-        return config.evaluator.eval(id(), "it.find('h2.modal-title').text()").replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.querySelector('h2.modal-title').textContent").replaceAll("[\n\t]", "").trim()
     }
     String text() {
-        return config.evaluator.eval(id(), "it.find('h2.modal-body').text()").replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.querySelector('h2.modal-body').textContent").replaceAll("[\n\t]", "").trim()
     }
 }
 
@@ -81,7 +81,7 @@ class Modale extends Div implements TextSupport {
 [source, groovy]
 class SubPage extends Div {
     String title() {
-        return config.evaluator.eval(id(), "it.find('h2:first').text()"). replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.querySelector('h2').textContent").replaceAll("[\n\t]", "").trim()
     }
 }
 
@@ -99,7 +99,7 @@ class CellCheckBox extends Td {
 [source, groovy]
 class Message extends Div implements TextSupport {
     String text() {
-        return config.evaluator.eval(id(), "it.text()"). replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.textContent").replaceAll("[\n\t]", "").trim()
     }
 }
 
@@ -108,7 +108,7 @@ class Message extends Div implements TextSupport {
 [source, groovy]
 class ParagraphMessage extends P implements TextSupport {
     String text() {
-        return config.evaluator.eval(id(), "it.text()"). replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.textContent").replaceAll("[\n\t]", "").trim()
     }
 }
 
@@ -118,7 +118,7 @@ class ParagraphMessage extends P implements TextSupport {
 @CssIdentifier('label')
 class ToolTip extends Component implements TitleSupport {
     @Override String title() {
-        return config.evaluator.eval(id(), "it.attr('title')"). replaceAll("[\n\t]", "").trim()
+        return config.evaluator.eval(id(), "it.getAttribute('title')").replaceAll("[\n\t]", "").trim()
     }
 }
 
@@ -127,6 +127,6 @@ class ToolTip extends Component implements TitleSupport {
 [source, groovy]
 class CustTextArea extends TextArea implements ValiditySupport {
     @Override boolean valid() {
-        !config.evaluator.check(id(), "it.hasClass('ng-invalid')")
+        !config.evaluator.check(id(), "it.classList.contains('ng-invalid')")
     }
 }
