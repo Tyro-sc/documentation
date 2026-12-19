@@ -27,7 +27,7 @@ The *$* selector is to find/locate the component, the *as* is to verify that the
 
 Tyro is based on an abstraction but comes with a default implementation: the Web implementation based on Selenium.
 
-This base implementation accepts the powerful https://api.jquery.com/category/selectors/[JQuery selectors] to find components in your page.
+This base implementation accepts standard https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors[CSS selectors] (via `document.querySelectorAll`) to find components in your page.
 
 
 
@@ -54,7 +54,7 @@ For multiple selection use $$ function.
 
 [IMPORTANT]
 ====
-the shortcut *# cannot be used for ids with '.' inside* (_not supported by JQuery_)
+the shortcut *# cannot be used for ids with '.' inside* unless escaped (use `[id="my.id"]` instead)
 ====
 
 *A TextField by class.*
@@ -79,24 +79,24 @@ the shortcut *# cannot be used for ids with '.' inside* (_not supported by JQuer
 *The second TextField in the page corresponding to an input html tag with type = 'text'.*
 [source, groovy]
 ----
-    TextField last_name = $('input:eq(1)') as InputTypeText
+    TextField last_name = $$('input', InputTypeText)[1]
 ----
 
 *The first Heading element in the page corresponding to an h3 html tag.*
 [source, groovy]
 ----
-    Heading sectionSubTitle = $('h3:eq(0)') as H3
+    Heading sectionSubTitle = $$('h3', H3)[0]
 ----
 
 *The third Button in the page with 'myName' name.*
 [source, groovy]
 ----
-     Button go_button =  $('[name="myName"]:eq(2)') as sc.tyro.bundle.html5.Button
+     Button go_button =  $$('[name="myName"]', sc.tyro.bundle.html5.Button)[2]
 ----
 *The first DataGrid in the form with 'myName' name.*
 [source, groovy]
 ----
-      DataGrid getOperationTable = $('form[name="myName"] > table:eq(0)') as Table
+      DataGrid getOperationTable = $('form[name="myName"] > table:first-of-type') as Table
 ----
 
 [IMPORTANT]
