@@ -32,7 +32,7 @@
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>${maven.compiler.source}</maven.compiler.target>
 
-        <groovy.version>3.0.21</groovy.version>
+        <groovy.version>3.0.25</groovy.version>
         <selenium-java.version>4.13.0</selenium-java.version>
 
         <!-- Tests -->
@@ -40,12 +40,12 @@
         <tyro-web.version>1.7.0</tyro-web.version>
         <slf4j-simple.verion>2.0.13</slf4j-simple.verion>
         <javalin.version>6.7.0</javalin.version>
-        <webdrivermanager.version>6.1.0</webdrivermanager.version>
+        <webdrivermanager.version>6.4.1</webdrivermanager.version>
         <selenium-java.version>4.8.1</selenium-java.version>
 
         <!-- Plugins -->
         <gmavenplus-plugin.version>4.2.1</gmavenplus-plugin.version>
-        <maven-surefire-plugin.version>3.2.5</maven-surefire-plugin.version>
+        <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
         <asciidoctor-maven-plugin.version>3.0.0</asciidoctor-maven-plugin.version>
     </properties>
 
