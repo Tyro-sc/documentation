@@ -22,7 +22,7 @@ for input html5 tags : see next section
 |Actions
 |Tyro HTML class
 
-|button, input[type=submit\|button\|reset\|image]
+|button, input[type=submit], input[type=button], input[type=reset], input[type=image]
 |<<Button>>
 |
 |text
