@@ -22,7 +22,7 @@ for input html5 tags : see next section
 |Actions
 |Tyro HTML class
 
-|button
+|button, input[type=submit], input[type=button], input[type=reset], input[type=image]
 |<<Button>>
 |
 |text
@@ -31,15 +31,15 @@ for input html5 tags : see next section
 
 |select
 |<<Dropdown>>
-|
+|empty, valid, invalid
 |label, _number of items_, items, _number of groups_, groups, selectedItem
 |<<select>>
 |Select
 
 |select (multiple)
 |<<ListBox>>
-|
-|label, _number of items_, items, selectedItem, _number of visible items_
+|empty, valid, invalid
+|label, _number of items_, items, _number of groups_, groups, selectedItems, _number of visible items_
 |<<select>>
 |MultiSelect
 
@@ -76,7 +76,7 @@ for input html5 tags : see next section
 |
 |text
 |
-|H1, H2,H3, H4, H5, H6
+|H1, H2, H3, H4, H5, H6
 
 |img
 |<<Image>>
@@ -94,14 +94,14 @@ for input html5 tags : see next section
 
 |ul
 |<<ListView>>
-|
+|empty
 |items, _number of items_
 |
 |Ul
 
 |ol
 |<<ListView>>
-|
+|empty
 |items, _number of items_
 |
 |Ol
@@ -122,7 +122,7 @@ for input html5 tags : see next section
 
 |table
 |<<Datagrid>>
-|
+|empty
 |rows, columns
 |
 |Table
@@ -148,6 +148,20 @@ for input html5 tags : see next section
 |
 |Td
 
+|abbr
+|Component
+|
+|text, title
+|
+|Abbr
+
+|address
+|Component
+|
+|text
+|
+|Address
+
 |article
 |Component
 |
@@ -162,12 +176,47 @@ for input html5 tags : see next section
 |
 |Aside
 
+|cite
+|Component
+|
+|text
+|
+|Cite
+
+|details
+|Component
+|
+|text, summary
+|
+|Details
+
+|dialog
+|Component
+|
+|
+|
+|Dialog
+
+|fieldset
+|Component
+|
+|legend
+|
+|FieldSet
+
 |header
 |Component
 |
 |
 |
 |Header
+
+|hr
+|Component
+|
+|
+|
+|Hr
 
 |footer
 |Component
@@ -177,11 +226,39 @@ for input html5 tags : see next section
 |Footer
 
 |label
-|Component
+|Label
 |
 |text
 |
 |Label
+
+|legend
+|Component
+|
+|text
+|
+|Legend
+
+|main
+|Component
+|
+|
+|
+|Main
+
+|meter
+|Gauge
+|low, high, optimum
+|label, value
+|
+|Meter
+
+|nav
+|Component
+|
+|
+|
+|Nav
 
 |p
 |<<Paragraph>>
@@ -189,6 +266,20 @@ for input html5 tags : see next section
 |text
 |
 |P
+
+|pre
+|Component
+|
+|text
+|
+|Pre
+
+|progress
+|Component
+|
+|maximum, value
+|
+|Progress
 
 |section
 |Component
@@ -203,6 +294,13 @@ for input html5 tags : see next section
 |text
 |
 |Span
+
+|summary
+|Component
+|
+|text
+|
+|Summary
 
 |===
 
@@ -219,14 +317,14 @@ for input html5 tags : see next section
 
 |checkbox
 |<<CheckBox>>
-|checked, unchecked
+|checked, unchecked, valid, invalid
 |label
 |<<check>>, <<uncheck>>
 |InputTypeCheckBox
 
 |radio
 |<<Radio>>
-|checked, unchecked
+|checked, unchecked, valid, invalid
 |label
 |<<check>>
 |InputTypeRadio
@@ -236,7 +334,7 @@ for input html5 tags : see next section
 
 2+|*All below components inherit from Field*
 |empty, filled, readOnly, required, optional, valid, invalid
-|text,label, placeholder, value
+|text, label, placeholder, value
 |<<fill>>, <<clear>>
 |
 
@@ -259,7 +357,7 @@ for input html5 tags : see next section
 |
 |
 |
-|InputTypeDateTime
+|InputTypeDateTimeLocal
 
 |date
 |DateField
@@ -296,6 +394,13 @@ for input html5 tags : see next section
 |
 |InputTypeEmail
 
+|file
+|FileField
+|
+|accept, multiple, files
+|
+|InputTypeFile
+
 |password
 |PasswordField
 |
@@ -320,7 +425,7 @@ for input html5 tags : see next section
 |tel
 |PhoneField
 |
-|
+|pattern
 |
 |InputTypeTel
 
