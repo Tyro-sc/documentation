@@ -177,7 +177,7 @@
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">button</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">button, input[type=submit], input[type=button], input[type=reset], input[type=image]</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Button">[Button]</a></p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
@@ -187,7 +187,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">select</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Dropdown">[Dropdown]</a></p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty, valid, invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label, <em>number of items</em>, items, <em>number of groups</em>, groups, selectedItem</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">[select]</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Select</p></td>
@@ -195,8 +195,8 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">select (multiple)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#ListBox">[ListBox]</a></p></td>
-<td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">label, <em>number of items</em>, items, selectedItem, <em>number of visible items</em></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty, valid, invalid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label, <em>number of items</em>, items, <em>number of groups</em>, groups, selectedItems, <em>number of visible items</em></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">[select]</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MultiSelect</p></td>
 </tr>
@@ -238,7 +238,7 @@
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">H1, H2,H3, H4, H5, H6</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">H1, H2, H3, H4, H5, H6</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">img</p></td>
@@ -259,7 +259,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ul</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#ListView">[ListView]</a></p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items, <em>number of items</em></p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ul</p></td>
@@ -267,7 +267,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ol</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#ListView">[ListView]</a></p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items, <em>number of items</em></p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ol</p></td>
@@ -291,7 +291,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">table</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Datagrid">[Datagrid]</a></p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">rows, columns</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Table</p></td>
@@ -321,6 +321,22 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Td</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">abbr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text, title</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Abbr</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Address</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">article</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -337,12 +353,52 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Aside</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cite</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">details</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text, summary</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Details</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dialog</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dialog</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">fieldset</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">legend</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FieldSet</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">header</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Header</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">hr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hr</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">footer</p></td>
@@ -354,11 +410,43 @@
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">legend</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Legend</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">main</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">meter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gauge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">low, high, optimum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label, value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Meter</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nav</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nav</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">p</p></td>
@@ -367,6 +455,22 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">P</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pre</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pre</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">progress</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">maximum, value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Progress</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">section</p></td>
@@ -383,6 +487,14 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Span</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">summary</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Summary</p></td>
 </tr>
 </tbody>
 </table>
@@ -411,7 +523,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">checkbox</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#CheckBox">[CheckBox]</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">checked, unchecked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">checked, unchecked, valid, invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#check">[check]</a>, <a href="#uncheck">[uncheck]</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeCheckBox</p></td>
@@ -419,7 +531,7 @@
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">radio</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#Radio">[Radio]</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">checked, unchecked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">checked, unchecked, valid, invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#check">[check]</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeRadio</p></td>
@@ -431,7 +543,7 @@
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>All below components inherit from Field</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">empty, filled, readOnly, required, optional, valid, invalid</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">text,label, placeholder, value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text, label, placeholder, value</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#fill">[fill]</a>, <a href="#clear">[clear]</a></p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
@@ -457,7 +569,7 @@
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeDateTime</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeDateTimeLocal</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">date</p></td>
@@ -500,6 +612,14 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeEmail</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">file</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FileField</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">accept, multiple, files</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeFile</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">password</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PasswordField</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -527,7 +647,7 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">tel</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">PhoneField</p></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pattern</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeTel</p></td>
 </tr>
@@ -556,7 +676,7 @@
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-19 05:07:15 UTC
+Last updated 2026-12-21 04:28:50 UTC
 </div>
 </div>
 <script>
