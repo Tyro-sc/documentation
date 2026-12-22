@@ -214,6 +214,8 @@
 <li><a href="#_cell">Cell</a></li>
 </ul>
 </li>
+<li><a href="#_gauge">Gauge</a></li>
+<li><a href="#_progressbar">ProgressBar</a></li>
 </ul>
 </li>
 <li><a href="#_html5_tyro_equivalence">Html5 - Tyro equivalence</a>
@@ -786,6 +788,22 @@ In TDD approach this will drive your page design with the best semantic and stru
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">    Link link = link(<span class="string"><span class="delimiter">'</span><span class="content">text</span><span class="delimiter">'</span></span>)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Find Gauge using its label.</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">    Gauge gauge = gauge(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>Find ProgressBar using its label.</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">    ProgressBar progressBar = progressBar(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2409,6 +2427,88 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </div>
 </div>
 </div>
+<div class="sect2">
+<h3 id="_gauge">Gauge</h3>
+<div class="paragraph">
+<p><em>Definition</em>: a <strong>gauge</strong> displays a scalar measurement within a known range, with semantic level states (<code>low</code>, <code>high</code>, <code>optimum</code>).</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">States</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+<th class="tableblock halign-left valign-top">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">low, high, optimum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label, value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong><em>Usage</em></strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Gauge battery = gauge(<span class="string"><span class="delimiter">'</span><span class="content">Battery</span><span class="delimiter">'</span></span>)
+
+battery.should {
+    have label(<span class="string"><span class="delimiter">'</span><span class="content">Battery</span><span class="delimiter">'</span></span>)
+    have value(<span class="integer">20</span>)
+    be low
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_progressbar">ProgressBar</h3>
+<div class="paragraph">
+<p><em>Definition</em>: a <strong>progress bar</strong> displays the completion progress of a task, typically with a current value and a maximum value.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">States</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+<th class="tableblock halign-left valign-top">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label, maximum, value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong><em>Usage</em></strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">ProgressBar progress = progressBar(<span class="string"><span class="delimiter">'</span><span class="content">Download</span><span class="delimiter">'</span></span>)
+
+progress.should {
+    have label(<span class="string"><span class="delimiter">'</span><span class="content">Download</span><span class="delimiter">'</span></span>)
+    have maximum(<span class="integer">100</span>)
+    have value(<span class="integer">70</span>)
+}</code></pre>
+</div>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -2724,7 +2824,7 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">meter</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Gauge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_gauge">Gauge</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">low, high, optimum</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label, value</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -2756,9 +2856,9 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">progress</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_progressbar">ProgressBar</a></p></td>
 <td class="tableblock halign-left valign-top"></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">maximum, value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label, maximum, value</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Progress</p></td>
 </tr>
@@ -2967,7 +3067,7 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 <div id="footer">
 <div id="footer-text">
 Version 1.5.0-SNAPSHOT<br>
-Last updated 2026-12-21 04:28:50 UTC
+Last updated 2026-12-22 00:25:48 UTC
 </div>
 </div>
 <script>
