@@ -222,6 +222,12 @@ In TDD approach this will drive your page design with the best semantic and stru
     ProgressBar progressBar = progressBar('label')
 ----
 
+*Find ComboBox using its label or placeholder.*
+[source, groovy]
+----
+    ComboBox comboBox = comboBox('label')
+----
+
 *Find Component using its text.*
 [source, groovy]
 ----
