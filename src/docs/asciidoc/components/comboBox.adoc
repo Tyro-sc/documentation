@@ -23,7 +23,7 @@ flavors.should {
     have items('Chocolate', 'Coconut', 'Mint')
 }
 
-flavors.select('Chocolate')
+on flavors select 'Chocolate'
 flavors.should {
     have value('Chocolate')
     have selectedItem('Chocolate')
