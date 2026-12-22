@@ -1,0 +1,25 @@
+=== Gauge
+
+_Definition_: a *gauge* displays a scalar measurement within a known range, with semantic level states (`low`, `high`, `optimum`).
+
+[cols="3*", options="header"]
+|===
+|States|Properties|Actions
+
+|low, high, optimum
+|label, value
+|
+
+|===
+
+*_Usage_*:
+[source,groovy]
+----
+Gauge battery = gauge('Battery')
+
+battery.should {
+    have label('Battery')
+    have value(20)
+    be low
+}
+----
