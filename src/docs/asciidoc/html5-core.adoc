@@ -247,7 +247,7 @@ for input html5 tags : see next section
 |Main
 
 |meter
-|Gauge
+|<<Gauge>>
 |low, high, optimum
 |label, value
 |
@@ -275,9 +275,9 @@ for input html5 tags : see next section
 |Pre
 
 |progress
-|Component
+|<<ProgressBar>>
 |
-|maximum, value
+|label, maximum, value
 |
 |Progress
 

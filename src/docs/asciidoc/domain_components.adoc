@@ -43,3 +43,7 @@ include::components/heading.adoc[]
 include::components/paragraph.adoc[]
 
 include::components/datagrid.adoc[]
+
+include::components/gauge.adoc[]
+
+include::components/progressBar.adoc[]

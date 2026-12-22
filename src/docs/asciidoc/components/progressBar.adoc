@@ -1,0 +1,25 @@
+=== ProgressBar
+
+_Definition_: a *progress bar* displays the completion progress of a task, typically with a current value and a maximum value.
+
+[cols="3*", options="header"]
+|===
+|States|Properties|Actions
+
+|
+|label, maximum, value
+|
+
+|===
+
+*_Usage_*:
+[source,groovy]
+----
+ProgressBar progress = progressBar('Download')
+
+progress.should {
+    have label('Download')
+    have maximum(100)
+    have value(70)
+}
+----

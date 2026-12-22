@@ -210,6 +210,18 @@ In TDD approach this will drive your page design with the best semantic and stru
     Link link = link('text')
 ----
 
+*Find Gauge using its label.*
+[source, groovy]
+----
+    Gauge gauge = gauge('label')
+----
+
+*Find ProgressBar using its label.*
+[source, groovy]
+----
+    ProgressBar progressBar = progressBar('label')
+----
+
 *Find Component using its text.*
 [source, groovy]
 ----
