@@ -43,6 +43,13 @@ for input html5 tags : see next section
 |<<select>>
 |MultiSelect
 
+|input[list], datalist
+|<<ComboBox>>
+|empty, filled, readOnly, required, optional, valid, invalid, focused
+|label, placeholder, value, _number of items_, items, selectedItem
+|<<fill>>, <<clear>>, <<select>>
+|DataList
+
 |textarea
 |<<Field>>
 |empty, filled, readOnly, required, optional, valid, invalid
