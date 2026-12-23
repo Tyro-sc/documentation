@@ -41,7 +41,7 @@
         <slf4j-simple.verion>2.0.13</slf4j-simple.verion>
         <javalin.version>7.3.0</javalin.version>
         <webdrivermanager.version>6.4.1</webdrivermanager.version>
-        <selenium-java.version>4.8.1</selenium-java.version>
+        <selenium-java.version>4.13.0</selenium-java.version>
 
         <!-- Plugins -->
         <gmavenplus-plugin.version>4.2.1</gmavenplus-plugin.version>
