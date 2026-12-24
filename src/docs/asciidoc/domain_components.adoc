@@ -49,3 +49,5 @@ include::components/gauge.adoc[]
 include::components/progressBar.adoc[]
 
 include::components/comboBox.adoc[]
+
+include::components/descriptionList.adoc[]

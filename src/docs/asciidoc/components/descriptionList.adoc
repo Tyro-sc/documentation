@@ -1,0 +1,27 @@
+=== DescriptionList
+
+_Definition_: a *description list* displays term-to-description pairs (such as HTML5 `<dl>`, `<dt>`, `<dd>`), commonly used for key-value detail views, metadata summaries, and FAQs.
+
+[cols="3*", options="header"]
+|===
+|States|Properties|Actions
+
+|empty, filled
+|_number of terms_, terms, description, descriptions
+|
+
+|===
+
+*_Usage_*:
+[source,groovy]
+----
+DescriptionList summary = $('#order_summary') as Dl
+
+summary.should {
+    be filled
+    have 3.terms
+    have terms('Order ID', 'Status', 'Tags')
+    have description('Status', 'Shipped')
+    have descriptions('Tags', 'Express', 'Gift')
+}
+----
