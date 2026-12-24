@@ -120,6 +120,27 @@ for input html5 tags : see next section
 |
 |Li
 
+|dl
+|<<DescriptionList>>
+|empty, filled
+|terms, descriptions
+|
+|Dl
+
+|dt
+|DescriptionTerm
+|
+|text
+|
+|Dt
+
+|dd
+|DescriptionDetail
+|
+|text
+|
+|Dd
+
 |div
 |<<Panel>>
 |
