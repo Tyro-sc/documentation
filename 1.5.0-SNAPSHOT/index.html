@@ -217,6 +217,7 @@
 <li><a href="#_gauge">Gauge</a></li>
 <li><a href="#_progressbar">ProgressBar</a></li>
 <li><a href="#_combobox">ComboBox</a></li>
+<li><a href="#_descriptionlist">DescriptionList</a></li>
 </ul>
 </li>
 <li><a href="#_html5_tyro_equivalence">Html5 - Tyro equivalence</a>
@@ -2568,6 +2569,49 @@ flavors.should { have value(<span class="string"><span class="delimiter">'</span
 </div>
 </div>
 </div>
+<div class="sect2">
+<h3 id="_descriptionlist">DescriptionList</h3>
+<div class="paragraph">
+<p><em>Definition</em>: a <strong>description list</strong> displays term-to-description pairs (such as HTML5 <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>), commonly used for key-value detail views, metadata summaries, and FAQs.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">States</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+<th class="tableblock halign-left valign-top">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty, filled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>number of terms</em>, terms, description, descriptions</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><strong><em>Usage</em></strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">DescriptionList summary = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">#order_summary</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Dl
+
+summary.should {
+    be filled
+    have <span class="integer">3</span>.terms
+    have terms(<span class="string"><span class="delimiter">'</span><span class="content">Order ID</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">Status</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">Tags</span><span class="delimiter">'</span></span>)
+    have description(<span class="string"><span class="delimiter">'</span><span class="content">Status</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">Shipped</span><span class="delimiter">'</span></span>)
+    have descriptions(<span class="string"><span class="delimiter">'</span><span class="content">Tags</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">Express</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">Gift</span><span class="delimiter">'</span></span>)
+}</code></pre>
+</div>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -2736,6 +2780,30 @@ flavors.should { have value(<span class="string"><span class="delimiter">'</span
 <td class="tableblock halign-left valign-top"><p class="tableblock">value</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Li</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_descriptionlist">DescriptionList</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty, filled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><em>number of terms</em>, terms, description, descriptions</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dl</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DescriptionTerm</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dt</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DescriptionDetail</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dd</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">div</p></td>
@@ -3134,7 +3202,7 @@ flavors.should { have value(<span class="string"><span class="delimiter">'</span
 <div id="footer">
 <div id="footer-text">
 Version 1.5.0-SNAPSHOT<br>
-Last updated 2026-12-24 01:05:20 UTC
+Last updated 2026-12-24 04:51:59 UTC
 </div>
 </div>
 <script>
