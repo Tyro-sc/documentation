@@ -7,7 +7,7 @@ _Definition_: a *description list* displays term-to-description pairs (such as H
 |States|Properties|Actions
 
 |empty, filled
-|terms, descriptions
+|_number of terms_, terms, description, descriptions
 |
 
 |===
@@ -17,8 +17,11 @@ _Definition_: a *description list* displays term-to-description pairs (such as H
 ----
 DescriptionList summary = $('#order_summary') as Dl
 
-summary.should { be filled }
-assert summary.terms()*.text() == ['Order ID', 'Status', 'Tags']
-summary.description('Status').should { have text('Shipped') }
-assert summary.descriptions('Tags')*.text() == ['Express', 'Gift']
+summary.should {
+    be filled
+    have 3.terms
+    have terms('Order ID', 'Status', 'Tags')
+    have description('Status', 'Shipped')
+    have descriptions('Tags', 'Express', 'Gift')
+}
 ----

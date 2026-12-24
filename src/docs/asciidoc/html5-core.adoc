@@ -123,7 +123,7 @@ for input html5 tags : see next section
 |dl
 |<<DescriptionList>>
 |empty, filled
-|terms, descriptions
+|_number of terms_, terms, description, descriptions
 |
 |Dl
 
