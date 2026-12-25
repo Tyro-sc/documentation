@@ -228,6 +228,12 @@ In TDD approach this will drive your page design with the best semantic and stru
     ComboBox comboBox = comboBox('label')
 ----
 
+*Find DataGrid using its title.*
+[source, groovy]
+----
+    DataGrid dataGrid = dataGrid('title')
+----
+
 *Find Component using its text.*
 [source, groovy]
 ----

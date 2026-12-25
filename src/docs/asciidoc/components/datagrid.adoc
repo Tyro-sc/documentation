@@ -4,11 +4,15 @@
 
 image::components/DataGrid.png[DataGrid]
 
-_Definition_: a *datagrid* is a component that allows user to present data in a tabular view, with cells organized in rows and columns.
+_Definition_: a *datagrid* is a component that allows user to present data in a tabular view, with cells organized in rows and columns. It can also have a title (for example, an HTML5 `<caption>`) and footer rows (for example, an HTML5 `<tfoot>`).
 
 [cols="3*", options="header"]
 |===
 |States|Properties|Actions
+
+|empty
+|title
+|
 
 |
 |rows
@@ -17,6 +21,10 @@ _Definition_: a *datagrid* is a component that allows user to present data in a 
 |
 |columns
 |
+
+|
+|footerRows
+|
 |===
 
 *_Usage_*:
@@ -24,6 +32,20 @@ _Definition_: a *datagrid* is a component that allows user to present data in a 
 [subs="verbatim,attributes"]
 ----
 include::{sourcedir}/groovy/sc/tyro/doc/ComponentTest.groovy[tags=dataGrid,indent=0]
+----
+
+[source,groovy]
+----
+DataGrid grid = dataGrid('Sales Summary')
+grid.should {
+    have title('Sales Summary')
+    have 1.footerRows
+    have footerRows('Total')
+}
+grid.footerRow('Total').should {
+    have title('Total')
+    have cells('100', '200')
+}
 ----
 
 
