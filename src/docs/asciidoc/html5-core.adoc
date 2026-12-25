@@ -148,10 +148,10 @@ for input html5 tags : see next section
 |
 |Div
 
-|table
+|table, caption, thead, tbody, tfoot
 |<<Datagrid>>
 |empty
-|rows, columns
+|title, _number of columns_, columns, _number of rows_, rows, _number of footer rows_, footerRows
 |
 |Table
 
