@@ -8,6 +8,45 @@
 
 These starters give you a good taste of the power and flexibility of *Tyro*.
 
+=== Configuration
+
+*Tyro* uses a thread-scoped `TyroConfig` (replacing the deprecated static `Config` fields) so parallel test threads stay isolated.
+
+Initialize the web bundle with a `WebDriver` and an optional configuration closure:
+
+[source,groovy]
+----
+WebBundle.init(webDriver) {
+    waitUntil = 5.seconds
+    addPackages 'com.myapp.ui'
+}
+----
+
+Or configure *Tyro* directly with `Tyro.configure { ... }`:
+
+[source,groovy]
+----
+Tyro.configure {
+    waitUntil = 5.seconds
+    provider = new SeleniumProvider(webDriver)
+    screenshotProvider = new SeleniumScreenshotProvider(webDriver)
+    identifiers = new WebIdentifiers()
+    scan 'sc.tyro.bundle'
+    addPackages 'com.myapp.ui'
+}
+----
+
+To temporarily override settings for a single step or test (automatically restored afterward), use `withConfig`:
+
+[source,groovy]
+----
+Tyro.withConfig({ waitUntil = 10.seconds }) {
+    dialog.should { be visible }
+}
+----
+
+Call `Tyro.resetConfig()` in teardown hooks to restore default settings for the current thread.
+
 == First examples
 
 Let's have a look at some simple examples of *Tyro* use.
