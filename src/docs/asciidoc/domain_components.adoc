@@ -9,7 +9,30 @@ With them, you have the most useful components to write a UI test.
 [NOTE]
 ====
 .The following states are shared by all Tyro components :
-enabled, disabled, available, missing, hidden, visible, contains, displays
+enabled, disabled, available, missing, hidden, visible, containing
+====
+
+Use `containing(...)` with `be` (or Hamcrest `assertThat`) to assert that a component contains one or more child components, and `not(...)` to negate parameterized matchers:
+
+[source,groovy]
+----
+form.should {
+    be containing(emailField, submitButton)
+    be not(containing(cancelButton))
+    have not(title('Deprecated'))
+}
+
+field.should {
+    have text(not(contains('Error')))
+}
+
+assertThat(form, containing(emailField))
+assertThat(form, not(containing(cancelButton)))
+----
+
+[TIP]
+====
+For boolean states that already have an explicit opposite, prefer the semantic pair (for example, `be hidden`, `be disabled`, `be missing`, `be empty`) over `not(...)`.
 ====
 
 include::components/button.adoc[]
