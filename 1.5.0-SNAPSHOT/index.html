@@ -817,6 +817,14 @@ In TDD approach this will drive your page design with the best semantic and stru
 </div>
 </div>
 <div class="paragraph">
+<p><strong>Find DataGrid using its title.</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">    DataGrid dataGrid = dataGrid(<span class="string"><span class="delimiter">'</span><span class="content">title</span><span class="delimiter">'</span></span>)</code></pre>
+</div>
+</div>
+<div class="paragraph">
 <p><strong>Find Component using its text.</strong></p>
 </div>
 <div class="listingblock">
@@ -2274,7 +2282,7 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </div>
 </div>
 <div class="paragraph">
-<p><em>Definition</em>: a <strong>datagrid</strong> is a component that allows user to present data in a tabular view, with cells organized in rows and columns.</p>
+<p><em>Definition</em>: a <strong>datagrid</strong> is a component that allows user to present data in a tabular view, with cells organized in rows and columns. It can also have a title (for example, an HTML5 <code>&lt;caption&gt;</code>) and footer rows (for example, an HTML5 <code>&lt;tfoot&gt;</code>).</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -2291,6 +2299,11 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </thead>
 <tbody>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">title</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">rows</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -2298,6 +2311,11 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 <tr>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">columns</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">footerRows</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -2310,6 +2328,20 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 <pre class="CodeRay highlight"><code data-lang="groovy">dataGrid.should {
     have <span class="integer">3</span>.columns
     have <span class="integer">3</span>.rows
+}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">DataGrid grid = dataGrid(<span class="string"><span class="delimiter">'</span><span class="content">Sales Summary</span><span class="delimiter">'</span></span>)
+grid.should {
+    have title(<span class="string"><span class="delimiter">'</span><span class="content">Sales Summary</span><span class="delimiter">'</span></span>)
+    have <span class="integer">1</span>.footerRows
+    have footerRows(<span class="string"><span class="delimiter">'</span><span class="content">Total</span><span class="delimiter">'</span></span>)
+}
+grid.footerRow(<span class="string"><span class="delimiter">'</span><span class="content">Total</span><span class="delimiter">'</span></span>).should {
+    have title(<span class="string"><span class="delimiter">'</span><span class="content">Total</span><span class="delimiter">'</span></span>)
+    have cells(<span class="string"><span class="delimiter">'</span><span class="content">100</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">200</span><span class="delimiter">'</span></span>)
 }</code></pre>
 </div>
 </div>
@@ -2814,10 +2846,10 @@ summary.should {
 <td class="tableblock halign-left valign-top"><p class="tableblock">Div</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">table</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">table, caption, thead, tbody, tfoot</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_datagrid">Datagrid</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">rows, columns</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">title, <em>number of columns</em>, columns, <em>number of rows</em>, rows, <em>number of footer rows</em>, footerRows</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Table</p></td>
 </tr>
@@ -3370,7 +3402,7 @@ summary.should {
 <div id="footer">
 <div id="footer-text">
 Version 1.5.0-SNAPSHOT<br>
-Last updated 2026-12-25 21:00:36 UTC
+Last updated 2026-12-25 21:18:37 UTC
 </div>
 </div>
 <script>
