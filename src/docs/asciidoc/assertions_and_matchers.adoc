@@ -1,0 +1,317 @@
+[[assertions-and-matchers]]
+== Assertions, Matchers & Waiting
+
+'''
+
+*Tyro* provides an expressive assertion DSL built on top of Hamcrest matchers and automatic polling, so your tests stay readable and resilient to asynchronous UI updates.
+
+=== The `should` block
+
+Every Tyro `Component` has a `should { ... }` extension method. Inside a `should` block, combine:
+
+* `be <state>` — asserts a boolean component state (`StateMatcher`).
+* `have <property>` — asserts a component property or collection (`PropertyMatcher` or any Hamcrest `Matcher`).
+* `contain <components...>` / `notContain <components...>` — asserts DOM/component containment.
+
+[source,groovy]
+----
+form.should {
+    be visible
+    be valid
+    contain emailField, submitButton
+    notContain cancelButton
+}
+
+emailField.should {
+    be enabled
+    be required
+    have label('Email')
+    have placeholder(startsWith('name@'))
+    have value(not(contains(' ')))
+}
+----
+
+Each assertion inside `should { ... }` is automatically polled until it passes or times out (see <<waiting-and-polling>>).
+
+=== Built-in State Matchers (`be`)
+
+[cols="2,2,3", options="header"]
+|===
+| States | Support Interface | Description
+
+| `available`, `missing`
+| `Component` (all)
+| Element exists in the DOM / does not exist
+
+| `visible`, `hidden`
+| `Component` (all)
+| Element is visible to the user / hidden
+
+| `enabled`, `disabled`
+| `Component` (all)
+| Element can be interacted with / is disabled
+
+| `checked`, `unchecked`
+| `CheckSupport`
+| `CheckBox` or `Radio` is checked / unchecked
+
+| `empty`, `filled`
+| `EmptySupport`
+| `Field`, `Dropdown`, `ListBox`, `ListView`, `DataGrid`, or `DescriptionList` is empty / non-empty
+
+| `focused`
+| `FocusSupport`
+| `Field` or `ComboBox` currently holds input focus
+
+| `valid`, `invalid`
+| `ValiditySupport`
+| Component passes / fails constraint validation
+
+| `required`, `optional`
+| `RequiredSupport`
+| Field is required / optional
+
+| `readOnly`
+| `ReadOnlySupport`
+| Field is read-only
+
+| `selected`, `unselected`
+| `SelectSupport`
+| `Item` is selected / unselected
+
+| `inRange`, `outOfRange`
+| `RangeSupport`
+| Value is within / outside `[min, max]`
+
+| `expanded`, `collapsed`
+| `CollapseSupport`
+| Collapsible component is expanded / collapsed
+
+| `on`, `off`
+| `SwitchSupport`
+| `Switch` is turned on / off
+
+| `low`, `high`, `optimum`
+| `LevelSupport`
+| `Gauge` (`<meter>`) value is in the low, high, or optimum region
+|===
+
+[TIP]
+====
+When a boolean state has an explicit opposite pair, prefer the semantic pair (for example, `be hidden`, `be disabled`, `be missing`, `be empty`) over `not(...)`.
+====
+
+=== Built-in Property & String Matchers (`have`)
+
+==== Scalar property matchers
+
+[cols="2,2,3", options="header"]
+|===
+| Matcher | Support Interface | Notes
+
+| `label(String \| Matcher)`
+| `LabelSupport`
+| Supports exact string or composable string matcher
+
+| `placeholder(String \| Matcher)`
+| `PlaceholderSupport`
+| Supports exact string or composable string matcher
+
+| `text(String \| Matcher)`
+| `TextSupport`
+| Supports exact string or composable string matcher
+
+| `title(String \| Matcher)`
+| `TitleSupport`
+| Supports exact string or composable string matcher
+
+| `reference(String \| Matcher)`
+| `ReferenceSupport`
+| URL / `href` / `src` — supports exact string or matcher
+
+| `errorMessage(String \| Matcher)`
+| `ValiditySupport`
+| Validation error message — supports exact string or matcher
+
+| `value(Object \| Matcher)`
+| `ValueSupport`
+| Exact value or any Hamcrest `Matcher<?>`
+
+| `minimum(Object)` / `maximum(Object)`
+| `MinimumSupport` / `MaximumSupport`
+| Minimum / maximum bound
+
+| `length(Object)`
+| `LengthSupport`
+| Maximum character length
+
+| `step(Object)`
+| `StepSupport`
+| Numeric / range step increment
+|===
+
+==== Composable string matchers & negation
+
+All string-based property matchers accept Tyro's composable string matchers and `not(...)`:
+
+* `startsWith(String)`
+* `endsWith(String)`
+* `contains(String)`
+* `matchesRegex(String)` / `matchesRegex(Pattern)`
+* `equalToIgnoringCase(String)`
+* `not(Matcher)`
+
+[source,groovy]
+----
+heading('Dashboard').should {
+    have text(startsWith('Dash'))
+    have text(equalToIgnoringCase('dashboard'))
+    have text(not(contains('Error')))
+}
+
+emailField.should {
+    be invalid
+    have errorMessage(matchesRegex('.*valid email.*'))
+}
+
+profileLink.should {
+    have reference(endsWith('/profile'))
+}
+----
+
+=== Collection & Size Matchers
+
+==== Collection content matchers
+
+[cols="2,2,3", options="header"]
+|===
+| Matcher | Support Interface | Example
+
+| `items(String... \| Item...)`
+| `ItemSupport`
+| `have items('Red', 'Green', 'Blue')`
+
+| `selectedItem(String \| Item)` / `selectedItems(...)`
+| `ItemSupport`
+| `have selectedItem('Canada')`
+
+| `unSelectedItem(String \| Item)` / `unSelectedItems(...)`
+| `ItemSupport`
+| `have unSelectedItems('USA', 'Mexico')`
+
+| `disabledItem(String \| Item)` / `disabledItems(...)`
+| `ItemSupport`
+| `have disabledItem('Archived')`
+
+| `visibleItem(String \| Item)` / `visibleItems(...)`
+| `ItemSupport`
+| `have visibleItems('Active', 'Pending')`
+
+| `groups(String... \| Group...)`
+| `GroupSupport`
+| `have groups('Europe', 'Americas')`
+
+| `columns(String... \| Column...)`
+| `ColumnSupport`
+| `have columns('Name', 'Price', 'Stock')`
+
+| `rows(String... \| Row...)`
+| `RowSupport`
+| `have rows('Row 1', 'Row 2')`
+
+| `footerRows(String... \| Row...)`
+| `FooterSupport`
+| `have footerRows('Total')`
+
+| `cells(String... \| Cell...)`
+| `CellSupport`
+| `have cells('Widget', '$9.99', '12')`
+
+| `terms(String... \| DescriptionTerm...)`
+| `DescriptionList`
+| `have terms('Host', 'Port')`
+
+| `description(term, value)` / `descriptions(term, values...)`
+| `DescriptionList`
+| `have description('Port', '8080')`
+|===
+
+==== Integer size DSL
+
+Groovy integer extension properties let you assert collection sizes fluently inside `should { have ... }`:
+
+[source,groovy]
+----
+countryDropdown.should {
+    have 3.items
+    have 2.visibleItems
+    have 1.disabledItems
+    have 1.selectedItems
+    have 2.unSelectedItems
+    have 0.groups
+}
+
+ordersTable.should {
+    have 4.columns
+    have 10.rows
+    have 1.footerRows
+}
+
+ordersTable.row('Order #1').should {
+    have 4.cells
+}
+
+metadataList.should {
+    have 2.terms
+}
+----
+
+[[waiting-and-polling]]
+=== Waiting & Polling
+
+Modern web UIs update asynchronously. Tyro automatically polls every assertion inside `should { ... }` every *200 ms* up to `TyroConfig.current().waitUntil` (default: `2.seconds`), swallowing transient exceptions until the condition is satisfied or the timeout expires.
+
+Use `Number.seconds` (e.g., `5.seconds`, `10.seconds`) for readable `Duration` literals:
+
+* *Global / thread default*:
++
+[source,groovy]
+----
+WebBundle.init(webDriver) {
+    waitUntil = 5.seconds
+}
+----
+
+* *Scoped override for a slow step*:
++
+[source,groovy]
+----
+Tyro.withConfig({ waitUntil = 15.seconds }) {
+    reportTable.should { be visible; have 50.rows }
+}
+----
+
+* *Explicit `waitUntil` for arbitrary conditions*:
++
+[source,groovy]
+----
+// Wait for a boolean condition
+waitUntil({ browser().title == 'Dashboard' }, 5.seconds)
+
+// Wait for a value to satisfy any Hamcrest matcher
+waitUntil({ browser().url }, endsWith('/dashboard'), 5.seconds)
+----
+
+=== Standalone Hamcrest Usage
+
+Outside of `should { ... }`, every Tyro matcher is also a standard Hamcrest `Matcher` available via `sc.tyro.core.hamcrest.Matchers`:
+
+[source,groovy]
+----
+import static org.hamcrest.MatcherAssert.assertThat
+import static org.hamcrest.Matchers.is
+import static sc.tyro.core.hamcrest.Matchers.*
+
+assertThat(submitButton, is(visible()))
+assertThat(submitButton, has(text('Submit')))
+----

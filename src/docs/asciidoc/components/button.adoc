@@ -1,6 +1,4 @@
 === Button
-:imagesdir: ../images
-:sourcedir: ../../../test
 
 image::components/Button.png[Button]
 

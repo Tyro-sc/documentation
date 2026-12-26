@@ -1,11 +1,8 @@
 === CheckBox
-:imagesdir: ../images
-:sourcedir: ../../../test
 
 image::components/CheckBox.png[CheckBox]
 
-"a *checkBox* is a small box that, when selected by the user, shows that a particular feature has been enabled
-  or a particular option chosen. Check boxes are commonly used when more than one option may need to be selected."
+"A *checkBox* is a small box that, when selected by the user, shows that a particular feature has been enabled or a particular option chosen. Check boxes are commonly used when more than one option may need to be selected."
 -- inspired from Oxford dictionaries definition
 
 [cols="3*", options="header"]
@@ -17,8 +14,16 @@ image::components/CheckBox.png[CheckBox]
 |<<check>>
 
 |unchecked
-|
+|errorMessage
 |<<uncheck>>
+
+|valid
+|
+|
+
+|invalid
+|
+|
 |===
 
 *_Usage_*:

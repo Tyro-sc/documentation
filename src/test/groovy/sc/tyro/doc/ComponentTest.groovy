@@ -121,7 +121,7 @@ class ComponentTest {
             have 2.items
             have items('EN', 'FR')
             have selectedItem('EN')
-            0.groups
+            have 0.groups
         }
         // end::dropdown[]
     }

@@ -1,9 +1,10 @@
+[[html5-bundle]]
 == Html5 - Tyro equivalence
 '''
 [cols="1",options="header"]
 |===
 |Reminder : States shared by all Tyro components
-|enabled, available, visible, contain, notContain
+|enabled, disabled, available, missing, visible, hidden, contain, notContain
 |===
 
 === Html5 - Tyro equivalence
@@ -31,16 +32,16 @@ for input html5 tags : see next section
 
 |select
 |<<Dropdown>>
-|empty, valid, invalid
-|label, _number of items_, items, _number of groups_, groups, selectedItem
+|empty, filled, valid, invalid
+|label, _number of items_, items, _number of groups_, groups, selectedItem, errorMessage
 |<<select>>
 |Select
 
 |select (multiple)
 |<<ListBox>>
-|empty, valid, invalid
-|label, _number of items_, items, _number of groups_, groups, selectedItems, _number of visible items_
-|<<select>>
+|empty, filled, valid, invalid
+|label, _number of items_, items, _number of groups_, groups, selectedItems, _number of visible items_, errorMessage
+|<<select>>, <<unselect>>
 |MultiSelect
 
 |input[list], datalist
@@ -149,7 +150,7 @@ for input html5 tags : see next section
 |Div
 
 |table, caption, thead, tbody, tfoot
-|<<Datagrid>>
+|<<DataGrid>>
 |empty
 |title, _number of columns_, columns, _number of rows_, rows, _number of footer rows_, footerRows
 |
@@ -508,8 +509,8 @@ for input html5 tags : see next section
 4+|*_Shared by all Tyro Field components_*
 
 2+|*All below components inherit from Field*
-|empty, filled, readOnly, required, optional, valid, invalid
-|text, label, placeholder, value
+|empty, filled, focused, readOnly, required, optional, valid, invalid
+|label, placeholder, value, errorMessage
 |<<fill>>, <<clear>>
 |
 
@@ -536,7 +537,7 @@ for input html5 tags : see next section
 
 |date
 |DateField
-|inRange, outofRange
+|inRange, outOfRange
 |maximum, minimum, step
 |<<set>>
 |InputTypeDate
@@ -585,14 +586,14 @@ for input html5 tags : see next section
 
 |number
 |NumberField
-|inRange, outofRange
+|inRange, outOfRange
 |maximum, minimum, step
 |<<set>>
 |InputTypeNumber
 
 |range
 |RangeField
-|inRange, outofRange
+|inRange, outOfRange
 |maximum, minimum, step
 |<<set>>
 |InputTypeRange

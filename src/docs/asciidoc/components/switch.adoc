@@ -1,0 +1,38 @@
+=== Switch
+
+_Definition_: a *switch* is a toggle control that lets the user turn a single setting on or off.
+
+[cols="3*", options="header"]
+|===
+|States|Properties|Actions
+
+|on
+|label
+|<<switchOn>>
+
+|off
+|
+|<<switchOff>>
+|===
+
+[NOTE]
+====
+HTML5 has no native `<switch>` element; `Switch` is provided as a core domain abstraction for custom design-system toggles (see <<extending-tyro>> for a complete custom `Switch` implementation).
+====
+
+*_Usage_*:
+[source,groovy]
+----
+Switch darkTheme = findByLabel('Dark theme', Switch)
+darkTheme.should {
+    be visible
+    be off
+    have label('Dark theme')
+}
+
+switchOn darkTheme
+darkTheme.should { be on }
+
+switchOff darkTheme
+darkTheme.should { be off }
+----

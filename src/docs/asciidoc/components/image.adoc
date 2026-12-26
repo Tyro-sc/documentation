@@ -1,6 +1,4 @@
 === Image
-:imagesdir: ../images
-:sourcedir: ../../../test
 
 image::components/Image.png[Image]
 

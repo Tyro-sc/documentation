@@ -1,6 +1,4 @@
-=== Datagrid
-:imagesdir: ../images
-:sourcedir: ../../../test
+=== DataGrid
 
 image::components/DataGrid.png[DataGrid]
 

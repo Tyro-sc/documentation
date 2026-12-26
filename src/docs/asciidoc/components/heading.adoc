@@ -1,6 +1,4 @@
 === Heading
-:imagesdir: ../images
-:sourcedir: ../../../test
 
 image::components/Heading.png[Heading]
 

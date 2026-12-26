@@ -1,0 +1,493 @@
+[[extending-tyro]]
+== Extending Tyro: Custom Components, Matchers & Bundles
+
+'''
+
+This section is for developers building *custom UI components* (for an internal design system, a component library like Material/Bootstrap/Prime, or reusable application widgets), *custom matchers*, or *reusable Tyro bundles*.
+
+=== Architecture overview
+
+Tyro separates UI semantics from browser automation:
+
+[source]
+----
+┌──────────────────────────────────────────────────────────┐
+│  Your Tests  (import static sc.tyro.core.Tyro.*)         │
+└───────────────────────────┬──────────────────────────────┘
+                            │ uses Domain Components, Actions & Matchers
+┌───────────────────────────▼──────────────────────────────┐
+│  tyro-core  (100% WebDriver-independent)                 │
+│  • Component, Button, Field, DataGrid, Switch, ...       │
+│  • Support interfaces (CheckSupport, TextSupport, ...)   │
+│  • StateMatcher, PropertyMatcher, Wait, TyroConfig       │
+│  • Provider, Identifiers, ScreenshotProvider interfaces  │
+└───────────────────────────┬──────────────────────────────┘
+                            │ implemented by
+┌───────────────────────────▼──────────────────────────────┐
+│  tyro-web  (Selenium WebDriver adapter)                  │
+│  • SeleniumProvider, WebIdentifiers, @CssIdentifier      │
+│  • WebBundle + built-in HTML5 bundle (sc.tyro.bundle.*)  │
+└───────────────────────────▲──────────────────────────────┘
+                            │ extended by
+┌───────────────────────────┴──────────────────────────────┐
+│  Your Custom Bundle  (e.g. com.acme.tyro.*)              │
+│  • Custom Components (@CssIdentifier / custom @Identifier)│
+│  • Custom Support Interfaces & Matchers                  │
+│  • Bundle initializer (addPackages / scan)               │
+└──────────────────────────────────────────────────────────┘
+----
+
+Because `tyro-core` has zero Selenium dependencies, your domain abstractions and matchers remain decoupled from the underlying automation engine.
+
+=== Creating custom components
+
+There are two common ways to create a custom component:
+
+1. *Implement an existing Tyro domain abstraction* (e.g., extend `Switch`, `Dropdown`, `DataGrid`, `Button`, or `Field`) so your widget works seamlessly with all built-in Tyro actions, factories, and matchers.
+2. *Extend `Component` directly* when modeling a brand-new widget (e.g., an `AlertBanner`, `DateRangePicker`, or `ModalDialog`) or a composite page component.
+
+==== Example 1: Implementing an existing domain component (`Switch`)
+
+Suppose your design system renders toggle switches as `<div class="acme-switch" role="switch" aria-checked="true">` with a nested `<span class="acme-switch-label">`. By extending `sc.tyro.core.component.Switch`, you automatically inherit `SwitchSupport`, `Switchable`, `UnSwitchable`, and `LabelSupport`:
+
+[source,groovy]
+----
+package com.acme.tyro.component
+
+import sc.tyro.core.component.Switch
+import sc.tyro.web.CssIdentifier
+
+@CssIdentifier('.acme-switch[role="switch"]')
+class AcmeSwitch extends Switch {
+
+    @Override
+    boolean on() {
+        provider.check(id(), "it.getAttribute('aria-checked') === 'true'")
+    }
+
+    @Override
+    String label() {
+        provider.eval(id(), "it.querySelector('.acme-switch-label')?.textContent?.trim() || ''")
+    }
+}
+----
+
+With just those two methods, tests can immediately use the full Tyro DSL:
+
+[source,groovy]
+----
+Switch darkMode = findByLabel('Dark mode', Switch)
+darkMode.should { be off }
+switchOn darkMode
+darkMode.should { be on }
+----
+
+==== Example 2: Building a composite component with a custom capability
+
+For a domain-specific widget like a notification banner (`<div class="acme-alert" data-severity="warning">`), define a small support interface and extend `Component`:
+
+[source,groovy]
+----
+package com.acme.tyro.component
+
+import sc.tyro.core.By
+import sc.tyro.core.component.Button
+import sc.tyro.core.component.Component
+import sc.tyro.core.support.property.TextSupport
+import sc.tyro.web.CssIdentifier
+
+interface SeveritySupport {
+    String severity()
+}
+
+@CssIdentifier('.acme-alert')
+class AlertBanner extends Component implements TextSupport, SeveritySupport {
+
+    @Override
+    String text() {
+        provider.eval(id(), "it.querySelector('.acme-alert-message')?.textContent?.trim() || ''")
+    }
+
+    @Override
+    String severity() {
+        provider.eval(id(), "it.dataset.severity || 'info'")
+    }
+
+    Button dismissButton() {
+        provider.find(sc.tyro.bundle.html5.Button, By.expression("#${id()} button.acme-alert-close"))
+    }
+}
+----
+
+==== Rules & mechanics to know
+
+* *`@CssIdentifier` on concrete classes*: Place `@CssIdentifier('...')` directly on every concrete component class. While `WebIdentifiers` falls back to inherited annotations, `SeleniumProvider` inspects `declaredAnnotations` when collecting CSS selectors for `findAll(Class)`.
+* *No-arg constructor*: Every component must have a no-argument constructor (Groovy's default constructor is sufficient).
+* *Groovy `as` casting (`Component.asType(Class)`)*: Casting with `$('#banner') as AlertBanner` instantiates the target class via `clazz.metaClass.invokeConstructor()` (so even non-static Groovy inner classes defined inside tests work) and copies `provider` and `meta`. On first access to `id()` or any DOM query, `CachedMetaData` validates that the DOM element matches the target class's `@Identifier` expression and throws a `ComponentException` if it does not.
+* *Querying the DOM through `provider`*: Inside component methods, use the protected `provider` field and `id()`:
+  - `provider.eval(id(), jsExpr)` — evaluates a JS expression where `it` is `document.getElementById(id())`.
+  - `provider.check(id(), jsExpr)` — evaluates a boolean JS expression with `it`.
+  - `provider.find(SubType, By.expression(...))` / `provider.findAll(SubType, By.expression(...))` — locates child components.
+  - `provider.runScript(js)` / `provider.getJson(js)` — runs arbitrary JS or parses a JSON result.
+  - `provider.registerScripts(String... scripts)` — registers helper JS snippets that are automatically re-injected after page navigations.
+
+=== Support interfaces reference
+
+Implementing Tyro's support interfaces plugs your custom components directly into built-in factories, actions, and matchers — no custom matcher code required.
+
+==== Action interfaces (`sc.tyro.core.support`)
+
+[cols="2,2,3", options="header"]
+|===
+| Interface | Required methods / peers | Unlocks in DSL
+
+| `Checkable`
+| Marker (pair with `CheckSupport`)
+| `check component`
+
+| `UnCheckable`
+| Marker (pair with `CheckSupport`)
+| `uncheck component`
+
+| `Switchable`
+| Marker (pair with `SwitchSupport`)
+| `switchOn component`
+
+| `UnSwitchable`
+| Marker (pair with `SwitchSupport`)
+| `switchOff component`
+
+| `Selectable`
+| Marker (pair with `ItemSupport`)
+| `on component select 'val'`
+
+| `UnSelectable`
+| Marker (pair with `ItemSupport`)
+| `on component unselect 'val'`
+
+| `CustomSelectable`
+| `boolean selectSelf()`
+| Custom selection hook called by `select(Item...)` before falling back to `withOsModifierClickOn`
+
+| `Clearable`
+| `void clear()`
+| `clear component`
+
+| `Resettable`
+| `void reset()`
+| `reset component`
+
+| `Submissible`
+| `void submit()`
+| `submit component`
+|===
+
+==== State support interfaces (`sc.tyro.core.support.state`)
+
+[cols="2,2,3", options="header"]
+|===
+| Interface | Methods | Unlocks in `should { be ... }`
+
+| `CheckSupport`
+| `boolean checked()`
+| `checked`, `unchecked`
+
+| `CollapseSupport`
+| `boolean collapsed()`, `boolean expanded()`
+| `collapsed`, `expanded`
+
+| `EmptySupport`
+| `boolean empty()`
+| `empty`, `filled`
+
+| `FocusSupport`
+| `boolean focused()`
+| `focused`
+
+| `LevelSupport`
+| `boolean low()`, `boolean high()`, `boolean optimum()`
+| `low`, `high`, `optimum`
+
+| `RangeSupport`
+| `boolean inRange()` (+ `MaximumSupport`, `MinimumSupport`, `StepSupport`)
+| `inRange`, `outOfRange`
+
+| `ReadOnlySupport`
+| `boolean readOnly()`
+| `readOnly`
+
+| `RequiredSupport`
+| `boolean required()`
+| `required`, `optional`
+
+| `SelectSupport`
+| `boolean selected()`
+| `selected`, `unselected`
+
+| `SwitchSupport`
+| `boolean on()`
+| `on`, `off`
+
+| `ValiditySupport`
+| `boolean valid()`, `String errorMessage()`
+| `valid`, `invalid`, plus `have errorMessage(...)`
+|===
+
+==== Property support interfaces (`sc.tyro.core.support.property`)
+
+[cols="2,2,3", options="header"]
+|===
+| Interface | Methods | Unlocks in DSL
+
+| `TextSupport`
+| `String text()`
+| `have text(...)`, `findByText(...)`
+
+| `LabelSupport`
+| `String label()`
+| `have label(...)`, `findByLabel(...)`
+
+| `PlaceholderSupport`
+| `String placeholder()`
+| `have placeholder(...)`, `findByLabel(...)` fallback
+
+| `TitleSupport`
+| `String title()`
+| `have title(...)`, `findByTitle(...)`
+
+| `ValueSupport`
+| `Object value()`
+| `have value(...)`, `findByValue(...)`
+
+| `ReferenceSupport`
+| `String reference()`
+| `have reference(...)`
+
+| `MinimumSupport` / `MaximumSupport` / `StepSupport` / `LengthSupport`
+| `Object minimum()` / `maximum()` / `step()` / `length()`
+| `have minimum(...)`, `maximum(...)`, `step(...)`, `length(...)`
+
+| `ItemSupport`
+| `List<Item> items()`, `Item item(String)`
+| `have items(...)`, `selectedItem(s)`, `unSelectedItem(s)`, `disabledItem(s)`, `visibleItem(s)`, `N.items`, `N.selectedItems`, etc.
+
+| `GroupSupport`
+| `List<Group> groups()`, `Group group(String)`
+| `have groups(...)`, `N.groups`
+
+| `ColumnSupport` / `RowSupport` / `FooterSupport` / `CellSupport`
+| `columns()`, `rows()`, `footerRows()`, `cells()` (+ single lookup)
+| `have columns(...)`, `rows(...)`, `footerRows(...)`, `cells(...)`, `N.columns`, `N.rows`, `N.footerRows`, `N.cells`
+|===
+
+=== Writing custom matchers
+
+When your custom components introduce domain states or properties not covered by the built-in support interfaces, create custom matchers by extending Tyro's Hamcrest base classes.
+
+==== Custom `StateMatcher` (for `should { be ... }`)
+
+Extend `sc.tyro.core.hamcrest.StateMatcher<T>` (which extends Hamcrest's `TypeSafeDiagnosingMatcher<T>`):
+
+[source,groovy]
+----
+package com.acme.tyro.matcher
+
+import com.acme.tyro.component.SeveritySupport
+import org.hamcrest.Description
+import sc.tyro.core.hamcrest.StateMatcher
+
+class CriticalSeverityMatcher extends StateMatcher<SeveritySupport> {
+
+    CriticalSeverityMatcher() {
+        super(SeveritySupport)
+    }
+
+    @Override
+    protected boolean matchesSafely(SeveritySupport component, Description mismatchDescription) {
+        String actual = component.severity()
+        if ('critical' == actual) {
+            return true
+        }
+        mismatchDescription.appendText("severity was ").appendValue(actual)
+        return false
+    }
+
+    @Override
+    void describeTo(Description description) {
+        description.appendText("a component with critical severity")
+    }
+}
+----
+
+[IMPORTANT]
+====
+`Component.be(Class<StateMatcher>)` instantiates the matcher via `matcher.getDeclaredConstructor().newInstance()`. Always provide a public *no-argument constructor* on every `StateMatcher` subclass.
+====
+
+==== Custom `PropertyMatcher` & `StringPropertyMatcher` (for `should { have ... }`)
+
+For string properties that should support both exact strings and composable matchers (`startsWith`, `contains`, `matchesRegex`, `not(...)`), extend `sc.tyro.core.hamcrest.matcher.property.StringPropertyMatcher<S>`:
+
+[source,groovy]
+----
+package com.acme.tyro.matcher
+
+import com.acme.tyro.component.SeveritySupport
+import org.hamcrest.Matcher
+import sc.tyro.core.hamcrest.matcher.property.StringPropertyMatcher
+
+class SeverityMatcher extends StringPropertyMatcher<SeveritySupport> {
+
+    SeverityMatcher(String expected) {
+        super(SeveritySupport, expected)
+    }
+
+    SeverityMatcher(Matcher<? super String> expected) {
+        super(SeveritySupport, expected)
+    }
+
+    @Override
+    protected String actualValue(SeveritySupport item) {
+        item.severity()
+    }
+
+    @Override
+    protected String propertyName() {
+        'severity'
+    }
+}
+----
+
+For collection properties (order-independent multiset comparison), extend `sc.tyro.core.hamcrest.matcher.property.CollectionPropertyMatcher<S, E>` and implement `actualElements(S)`, `elementLabel(E)`, and `propertyName()`.
+
+For general non-string properties, extend `sc.tyro.core.hamcrest.PropertyMatcher<S>` directly.
+
+==== Two critical matcher pitfalls
+
+1. *Hamcrest `TypeSafeMatcher` type erasure*: Generic subclasses of `PropertyMatcher<S>` or `StateMatcher<S>` *must* pass the concrete `Class<S>` to `super(expectedType)` (as shown above). Otherwise, Hamcrest's reflective type lookup erases `S` to `Object` at runtime.
+2. *Stateless retry safety*: `Wait.waitUntil` re-evaluates your matcher every 200 ms until timeout, and callers may reuse a matcher across multiple components. Keep expected values immutable (defensively copy collections) and *never* cache per-component evaluation results in instance fields.
+
+==== Exposing your custom DSL
+
+Group your custom factories, state matcher classes, and property matcher methods in a single static facade class — mirroring `sc.tyro.core.Tyro`:
+
+[source,groovy]
+----
+package com.acme.tyro
+
+import com.acme.tyro.component.AlertBanner
+import com.acme.tyro.matcher.CriticalSeverityMatcher
+import com.acme.tyro.matcher.SeverityMatcher
+import org.hamcrest.Matcher
+import sc.tyro.core.Tyro
+import sc.tyro.core.hamcrest.PropertyMatcher
+
+class AcmeDsl {
+    static final Class critical = CriticalSeverityMatcher
+
+    static PropertyMatcher severity(String expected) {
+        new SeverityMatcher(expected)
+    }
+
+    static PropertyMatcher severity(Matcher<? super String> expected) {
+        new SeverityMatcher(expected)
+    }
+
+    static AlertBanner alertBanner(String text) {
+        Tyro.findByText(text, AlertBanner)
+    }
+}
+----
+
+Tests then combine Tyro's DSL with yours seamlessly:
+
+[source,groovy]
+----
+import static sc.tyro.core.Tyro.*
+import static com.acme.tyro.AcmeDsl.*
+
+alertBanner('Disk almost full').should {
+    be visible
+    be critical
+    have severity('critical')
+    have text(contains('Disk'))
+}
+----
+
+=== Packaging & registering a bundle
+
+==== Registering your component package
+
+To make your custom components discoverable by `findAll(...)` and semantic factories (`button(...)`, `field(...)`, `findByLabel(...)`, etc.), add your package(s) during configuration:
+
+[source,groovy]
+----
+WebBundle.init(webDriver) {
+    addPackages 'com.acme.tyro.component'
+    waitUntil = 5.seconds
+}
+----
+
+Under the hood, `TyroConfig.scan(...)` (replaces packages) and `TyroConfig.addPackages(...)` (appends packages) scan for every concrete, non-abstract `Component` subclass annotated with an `@Identifier` annotation.
+
+If you publish a reusable bundle library for multiple teams, wrap initialization in your own bundle class:
+
+[source,groovy]
+----
+package com.acme.tyro
+
+import org.openqa.selenium.WebDriver
+import sc.tyro.core.TyroConfig
+import sc.tyro.web.WebBundle
+
+class AcmeBundle {
+    static TyroConfig init(WebDriver webDriver,
+                           @DelegatesTo(value = TyroConfig, strategy = Closure.DELEGATE_FIRST) Closure customizer = null) {
+        WebBundle.init(webDriver) {
+            addPackages 'com.acme.tyro.component'
+            if (customizer != null) {
+                customizer.delegate = delegate
+                customizer.resolveStrategy = Closure.DELEGATE_FIRST
+                customizer.call()
+            }
+        }
+    }
+}
+----
+
+==== Custom `@Identifier` annotations
+
+If your frontend uses a custom identification convention (for example, `data-testid`), you can define your own identifier annotation meta-annotated with `@sc.tyro.core.Identifier` and register a JS predicate factory in `WebIdentifiers.factories`:
+
+[source,groovy]
+----
+package com.acme.tyro
+
+import groovy.json.JsonOutput
+import sc.tyro.core.Identifier
+import sc.tyro.web.internal.WebIdentifiers
+
+import java.lang.annotation.ElementType
+import java.lang.annotation.Retention
+import java.lang.annotation.RetentionPolicy
+import java.lang.annotation.Target
+
+@Identifier
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+@interface TestId {
+    String value()
+}
+
+// Register during bundle init (before package scanning runs):
+WebIdentifiers.factories[TestId] = { TestId ann ->
+    "it.getAttribute('data-testid') === ${JsonOutput.toJson(ann.value())}"
+}
+----
+
+==== Custom `Provider` or `ScreenshotProvider`
+
+To integrate Tyro with a non-Selenium driver or custom screenshot storage:
+
+* Implement `sc.tyro.core.ScreenshotProvider` (`void takeScreenshot(String name, Component component)`) and assign it in `Tyro.configure { screenshotProvider = ... }`.
+* Implement `sc.tyro.core.Provider` (element lookup, interactions, visibility/enabled checks, navigation, windows, script execution) and `sc.tyro.core.Identifiers`, then wire them in `Tyro.configure { provider = ...; identifiers = ...; scan ... }`.

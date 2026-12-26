@@ -1,31 +1,67 @@
-== Getting started
-:imagesdir: images
-:sourcedir: ../../test
+[[getting-started]]
+== Getting Started
+
+'''
+
+=== Prerequisites & Installation
+
+*Tyro* targets *Java 17+* and *Groovy 6*.
+
+Add `sc.tyro:tyro-web` (which brings in `tyro-core`, Selenium WebDriver support, and the built-in HTML5 bundle) to your test dependencies:
+
+.Maven (`pom.xml`)
+[source,xml]
+----
+<dependency>
+    <groupId>sc.tyro</groupId>
+    <artifactId>tyro-web</artifactId>
+    <version>1.7.0</version>
+    <scope>test</scope>
+</dependency>
+----
+
+.Gradle (`build.gradle`)
+[source,groovy]
+----
+testImplementation 'sc.tyro:tyro-web:1.7.0'
+----
+
+[TIP]
+====
+If you are authoring a technology-agnostic domain layer or a custom non-WebDriver bundle, depend on `sc.tyro:tyro-core` directly.
+====
 
 === Quick start from a template
 
-*Tyro* comes with a https://github.com/Tyro-sc/tyro-starters[bunch of starters] for different combinations of testing tools (*JUnit5, Cucumber...*).
-
-These starters give you a good taste of the power and flexibility of *Tyro*.
+*Tyro* also provides https://github.com/Tyro-sc/tyro-starters[starter templates] combining Tyro with popular test runners (*JUnit, Cucumber, ...*) so you can run a working test suite in minutes.
 
 === Configuration
 
-*Tyro* uses a thread-scoped `TyroConfig` (replacing the deprecated static `Config` fields) so parallel test threads stay isolated.
+*Tyro* uses a thread-scoped `TyroConfig` (replacing the deprecated static `Config` fields) so parallel test threads stay completely isolated.
 
 Initialize the web bundle with a `WebDriver` and an optional configuration closure:
 
 [source,groovy]
 ----
+import sc.tyro.web.WebBundle
+
 WebBundle.init(webDriver) {
     waitUntil = 5.seconds
     addPackages 'com.myapp.ui'
 }
 ----
 
-Or configure *Tyro* directly with `Tyro.configure { ... }`:
+`WebBundle.init(webDriver)` automatically registers `SeleniumProvider`, `SeleniumScreenshotProvider`, `WebIdentifiers`, and scans `sc.tyro.bundle` for the built-in HTML5 components.
+
+If you prefer full manual control, configure *Tyro* directly with `Tyro.configure { ... }`:
 
 [source,groovy]
 ----
+import sc.tyro.core.Tyro
+import sc.tyro.web.SeleniumProvider
+import sc.tyro.web.SeleniumScreenshotProvider
+import sc.tyro.web.internal.WebIdentifiers
+
 Tyro.configure {
     waitUntil = 5.seconds
     provider = new SeleniumProvider(webDriver)
@@ -36,7 +72,7 @@ Tyro.configure {
 }
 ----
 
-To temporarily override settings for a single step or test (automatically restored afterward), use `withConfig`:
+To temporarily override settings for a single step or assertion (automatically restored afterward in a `finally` block), use `Tyro.withConfig`:
 
 [source,groovy]
 ----
@@ -45,19 +81,25 @@ Tyro.withConfig({ waitUntil = 10.seconds }) {
 }
 ----
 
-Call `Tyro.resetConfig()` in teardown hooks to restore default settings for the current thread.
+Call `Tyro.resetConfig()` in teardown hooks (such as JUnit `@AfterEach` / `@AfterAll`) to restore default settings for the current thread.
 
-== First examples
+[NOTE]
+====
+`Tyro.configure { ... }` defers package scanning (`scan` / `addPackages`) until the end of the closure, so the order of assignments inside the block (for example, setting `identifiers` before or after `scan`) does not matter.
+The default `waitUntil` timeout is `2.seconds`.
+====
 
-Let's have a look at some simple examples of *Tyro* use.
+=== First examples
 
-=== A simple specification test
+Import the static DSL facade (`import static sc.tyro.core.Tyro.*`) in your Groovy test classes to access component factories, actions, and matchers.
 
-A simple form like this :
+==== A simple specification test
+
+A simple form like this:
 
 image::sample_1.png[Specification,align="left"]
 
-can be specified like this :
+can be specified like this:
 
 [source,groovy,linenums]
 [subs="verbatim,attributes"]
@@ -65,13 +107,13 @@ can be specified like this :
 include::{sourcedir}/groovy/sc/tyro/doc/SampleTest.groovy[tags=sample_1,indent=0]
 ----
 
-=== A simple functional test
+==== A simple functional test
 
-The check/uncheck behavior of the following choice :
+The check/uncheck behavior of the following choice:
 
 image::sample_2.png[Functional,align="left"]
 
-can be tested like this :
+can be tested like this:
 
 [source,groovy,linenums]
 [subs="verbatim,attributes"]
@@ -79,40 +121,25 @@ can be tested like this :
 include::{sourcedir}/groovy/sc/tyro/doc/SampleTest.groovy[tags=sample_2,indent=0]
 ----
 
-== Functional vs Specification tests
+=== Functional vs. Specification tests
 
-In the UI test area you need to face with two type of tests: Functional tests and Specification tests.
+In UI testing, you typically write two complementary kinds of tests: *Functional tests* and *Specification tests*.
 
-=== The Functional tests
+==== Functional tests
 
-This type of tests describes the user intention.
+Functional tests describe *user intentions* and end-to-end workflows:
 
-For example:
+* As a user, I want to log in to my application.
+* As a user, I want to send a message.
 
-    - As a user I want to log in my application
-    - As a user I want to send a message
+They focus on interactions between the user and the UI (for example: fill username, fill password, click login) and verify the resulting state. This black-box style pairs naturally with the https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_language[Gherkin] *Given-When-Then* pattern.
 
-These tests focus on the interaction between the user and the UI.
+==== Specification tests
 
-In the case of a login scenario you want to describe something like :
+Specification tests describe the *contract and visual structure* of a screen:
 
-    - User fills his username.
-    - User fills his password.
-    - User clicks on login button.
+* A field should be visible.
+* A submit button should be disabled by default.
+* A field should have the expected label and placeholder.
 
-Generally it's black box testing.
-You have a state before the action and a state after.
-The well-known pattern used is the famous https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_language[Gherkin language] *Given-When-Then*
-
-=== The Specification tests
-
-This type of test describes the design language between the user and the application.
-
-For example:
-
-    - A field should be visible
-    - A field should be disabled by default
-    - A field should have expected label
-    - ...
-
-This type of tests are very useful to check the expected state of the screen.
+These tests are ideal for verifying the initial state, validation rules, and layout invariants of a screen.

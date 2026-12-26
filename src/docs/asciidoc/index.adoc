@@ -7,6 +7,8 @@
 :toclevels: 3
 // :docinfo1:
 :toc-title: Table of contents
+:imagesdir: images
+:sourcedir: {docdir}/../../test
 
 image::logo-white.svg[Tyro,align="left",width="30%"]
 
@@ -18,6 +20,12 @@ include::finding_components.adoc[]
 
 include::interacting_with_components.adoc[]
 
+include::assertions_and_matchers.adoc[]
+
+include::extending_tyro.adoc[]
+
 include::domain_components.adoc[]
 
 include::html5-core.adoc[]
+
+include::faq.adoc[]

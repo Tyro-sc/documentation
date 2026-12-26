@@ -1,18 +1,56 @@
-== Interacting with components
-:imagesdir: images
-:sourcedir: ../../test
+[[interacting-with-components]]
+== Interacting with Components & Browser
 
 '''
 
-In Tyro, interacting with components is very easy and powerful.
+*Tyro* provides high-level browser controls, mouse and keyboard interactions, and semantic component actions that automatically verify preconditions before acting.
 
-[NOTE]
-====
-.The following actions are shared by all Tyro components :
-click, rightClick, doubleClick, mouseOver, drag
-====
+=== Browser navigation & windows
+
+Use `visit(url)` or `browser()` to navigate and manage browser windows:
+
+[source,groovy]
+----
+visit 'https://example.com/login'
+
+// Navigation & page metadata
+browser().navigateTo 'https://example.com/dashboard'
+browser().back()
+browser().forward()
+browser().refresh()
+
+String title = browser().title
+String url   = browser().url
+
+// Working with multiple windows / tabs
+List<Window> windows = browser().windows
+browser().switchTo windows.last()
+windows.last().close()
+browser().switchTo windows.first()
+----
+
+=== Taking screenshots
+
+Capture a full-page screenshot or a screenshot scoped to a specific component (scrolled into view automatically) using `takeScreenshot`:
+
+[source,groovy]
+----
+takeScreenshot 'login-page'
+takeScreenshot 'login-form', loginForm
+----
+
+With `SeleniumScreenshotProvider` (configured automatically by `WebBundle.init`), PNG files are saved to `${user.dir}/target/screenshots/<name>.png` by default.
 
 === With Mouse
+
+Every Tyro component supports mouse interactions (`click`, `doubleClick`, `rightClick`, `mouseOver`, `drag`), exposed through readable DSL verbs:
+
+* `clickOn(component)` — waits until the component is `available`, `enabled`, and `visible`, then clicks it.
+* `doubleClickOn(component)` — waits until `available`, `enabled`, and `visible`, then double-clicks it.
+* `rightClickOn(component)` — opens the context menu on the component.
+* `hoveringMouseOn(component)` — moves the mouse cursor over the component.
+* `drag(source).on(target)` — drags `source` onto `target`.
+* `withOsModifierClickOn(component)` — clicks while holding `COMMAND` on macOS or `CTRL` on Linux/Windows.
 
 [source,groovy,indent=0]
 [subs="verbatim,attributes"]
@@ -20,7 +58,15 @@ click, rightClick, doubleClick, mouseOver, drag
 include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=mouse,indent=0]
 ----
 
+[source,groovy]
+----
+hoveringMouseOn menuTrigger
+withOsModifierClickOn secondItem
+----
+
 === With Keyboard
+
+Use `type(...)` to send text, special keys (`sc.tyro.core.input.Key`), or modifier key chords (`+` operator):
 
 [source,groovy,indent=0]
 [subs="verbatim,attributes"]
@@ -28,21 +74,40 @@ include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=mouse,indent
 include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=keyboard,indent=0]
 ----
 
+You can also combine modifier keys with characters, other keys, or mouse clicks:
+
+[source,groovy]
+----
+import static sc.tyro.core.input.Key.*
+
+type CTRL + 'a'
+type CTRL + SHIFT + 'z'
+type SHIFT + TAB
+
+// OS-aware shortcut (COMMAND on macOS, CTRL on Linux/Windows)
+withOsModifierType 'c'
+
+// Modifier + click
+(SHIFT).click(row)
+(CTRL + SHIFT).rightClick(cell)
+----
+
+Available `Key` constants include `ENTER`, `RETURN`, `TAB`, `ESCAPE`, `SPACE`, `BACK_SPACE`, `DELETE`, `INSERT`, `HOME`, `END`, `PAGE_UP`, `PAGE_DOWN`, `LEFT`/`UP`/`RIGHT`/`DOWN` (and `ARROW_*`), `F1`–`F12`, `NUMPAD0`–`NUMPAD9`, `SHIFT`, `CTRL`, `ALT`, `META`, and `COMMAND`.
+
 === With Actions
 
-Tyro offers an advanced interaction feature. It allows a functional way to interact with components.
-It's a good way to minimize common side effects on UI tests.
+Semantic actions express user intent while guarding against common test flakiness by checking component state before interacting.
 
 [[check]]
 ==== check
 
-This action does some assertions and verifies that the component is *visible*, *not deactivated* and *not already in the expected state*.
-So for example, if you try to check a component already checked, an exception is thrown.
+Verifies that the component is *visible*, *enabled*, and *not already checked*, then checks it. Attempting to check an already checked component fails immediately.
 
-This action applies on *Checkable* components. 
+Applies to `Checkable` components.
+
 [NOTE]
 ====
-Syntax is : *check <__component__>*
+Syntax: `check <component>` (accepts one or more components)
 ====
 
 [source,groovy,indent=0]
@@ -54,13 +119,13 @@ include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=check,indent
 [[uncheck]]
 ==== uncheck
 
-This action does some assertions and verifies that the component is *visible*, *not deactivated* and *not already in the expected state*.
-So for example, if you try to uncheck a component already unchecked, an exception is thrown.
+Verifies that the component is *visible*, *enabled*, and *currently checked*, then unchecks it.
 
-This action applies on *UnCheckable* components. 
+Applies to `UnCheckable` components.
+
 [NOTE]
 ====
-Syntax is : *uncheck <__component__>*
+Syntax: `uncheck <component>` (accepts one or more components)
 ====
 
 [source,groovy,indent=0]
@@ -72,14 +137,13 @@ include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=uncheck,inde
 [[fill]]
 ==== fill
 
-With this action you can fill a field directly without passing by the keyboard.
-This must be the preferred way to set value on a field in a form, because most of the time the validation is needed when you leave the field.
-In the case you want a validation when entering characters in the field, you must use the keyboard action "type".
+Sets a field's value directly rather than simulating individual keystrokes. Prefer `fill` for standard form input; use `type` only when you specifically want to test per-keystroke behavior (such as live search or input masks).
 
-This action applies on *Field* Components. 
+Applies to `Field` components.
+
 [NOTE]
 ====
-Syntax is : *fill <__field__> with <__value__>*
+Syntax: `fill <field> with <value>`
 ====
 
 [source,groovy,indent=0]
@@ -91,12 +155,13 @@ include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=fill,indent=
 [[clear]]
 ==== clear
 
-This action is used to clear a field. Here again it's done directly without passing by the keyboard (just changing the value of the field).
+Clears a field's value directly without simulating backspace keystrokes.
 
-This action applies on *Field* Components. 
+Applies to `Clearable` components (all `Field` subtypes).
+
 [NOTE]
 ====
-Syntax is : *clear <__field__>*
+Syntax: `clear <field>`
 ====
 
 [source,groovy,indent=0]
@@ -108,12 +173,13 @@ include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=clear,indent
 [[set]]
 ==== set
 
-This is the same action as <<fill>>. It's just a better word for suite components like Range, DatePicker, ColorPicker...
+Alias for <<fill>> that reads more naturally for non-text inputs such as `RangeField`, `DateField`, or `ColorField`.
 
-This action applies to some *Field* Components.
+Applies to `Field` components.
+
 [NOTE]
 ====
-Syntax is : *set <__field__> to <__value__>*
+Syntax: `set <field> to <value>`
 ====
 
 [source,groovy,indent=0]
@@ -125,16 +191,16 @@ include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=set,indent=0
 [[submit]]
 ==== submit
 
-This action is used to *submit* a form. It tries to find the expected submit button attached to the form and clicks on it if it's available or fails if it's not.
+Submits a form (in HTML5, locates the form's submit button and clicks it, failing if none is available).
 
-This action applies on *Submissible* Components. 
+Applies to `Submissible` components (such as `Form`).
+
 [NOTE]
 ====
-Syntax is : *submit <__component__>*
+Syntax: `submit <component>`
 ====
 
-[source,groovy,indent=0]
-[subs="verbatim,attributes"]
+[source,groovy]
 ----
 submit myForm
 ----
@@ -142,16 +208,16 @@ submit myForm
 [[reset]]
 ==== reset
 
-This action is used to *reset* a form. It tries to find the expected reset button attached to the form and clicks on it if it's available or fails if it's not.
+Resets a form (in HTML5, locates the form's reset button and clicks it, failing if none is available).
 
-This action applies on *Resettable* Components.
+Applies to `Resettable` components (such as `Form`).
+
 [NOTE]
 ====
-Syntax is : *reset <__component__>*
+Syntax: `reset <component>`
 ====
 
-[source,groovy,indent=0]
-[subs="verbatim,attributes"]
+[source,groovy]
 ----
 reset myForm
 ----
@@ -159,16 +225,16 @@ reset myForm
 [[switchOn]]
 ==== switchOn
 
-This is the same action as <<check>>. It's just a better word to suite components like Switch ...
+Turns a toggle switch on, verifying it is visible, enabled, and currently off (analogous to <<check>> for `Switch` components).
 
-This action applies on *Switchable* components. 
+Applies to `Switchable` components.
+
 [NOTE]
 ====
-Syntax is : *switchOn <__component__>*
+Syntax: `switchOn <component>`
 ====
 
-[source,groovy,indent=0]
-[subs="verbatim,attributes"]
+[source,groovy]
 ----
 switchOn darkTheme
 ----
@@ -176,16 +242,16 @@ switchOn darkTheme
 [[switchOff]]
 ==== switchOff
 
-This is the same action as <<uncheck>>. It's just a better word to suite components like Switch ...
+Turns a toggle switch off, verifying it is visible, enabled, and currently on (analogous to <<uncheck>> for `Switch` components).
 
-This action applies on *UnSwitchable* components. 
+Applies to `UnSwitchable` components.
+
 [NOTE]
 ====
-Syntax is : *switchOff <__component__>*
+Syntax: `switchOff <component>`
 ====
 
-[source,groovy,indent=0]
-[subs="verbatim,attributes"]
+[source,groovy]
 ----
 switchOff darkTheme
 ----
@@ -193,46 +259,43 @@ switchOff darkTheme
 [[select]]
 ==== select
 
-This action does some assertions and verifies that the item is *visible*, *not deactivated* and *not already selected*.
-So for example if you try to select an item already selected an exception is thrown.
+Selects one or more `Item` components (verifying each is visible, enabled, and not already selected), or selects items by value on a `Selectable` container via <<on>>.
 
-This action applies on *Item*. 
 [NOTE]
 ====
-Syntax is : *select <__item__>*
+Syntax: `select <item1>, <item2>` or `on <component> select <value>`
 ====
 
-[source,groovy,indent=0]
-[subs="verbatim,attributes"]
+[source,groovy]
 ----
 select myItem_1, myItem_2
+on countryDropdown select 'Canada'
 ----
 
 [[unselect]]
 ==== unselect
 
-This action does some assertions and verifies that the item is *visible*, *not deactivated* and *not already unselected*.
-So for example if you try to unselect an item already unselected an exception is thrown.
+Unselects one or more `Item` components (verifying each is visible, enabled, and currently selected), or unselects items by value on an `UnSelectable` container (such as `ListBox`) via <<on>>.
 
-This action applies on *Item*. 
 [NOTE]
 ====
-Syntax is : *unselect <__item__>*
+Syntax: `unselect <item1>, <item2>` or `on <component> unselect <value>`
 ====
 
-[source,groovy,indent=0]
-[subs="verbatim,attributes"]
+[source,groovy]
 ----
 unselect myItem_1, myItem_2
+on skillsListBox unselect 'Java', 'Groovy'
 ----
 
+[[on]]
 ==== on
 
-This action is just a pass through (a function who returns the passed component).
-It's here to improve readability of a test. 
+A readability pass-through helper (`on(component)` returns `component`) used with container actions such as `select` and `unselect`.
+
 [NOTE]
 ====
-Syntax is : *on <__component__> select <__item__>*   or    *on <__component__> unselect <__item__>*
+Syntax: `on <component> select <item>` or `on <component> unselect <item>`
 ====
 
 [source,groovy,indent=0]
@@ -240,10 +303,3 @@ Syntax is : *on <__component__> select <__item__>*   or    *on <__component__> u
 ----
 include::{sourcedir}/groovy/sc/tyro/doc/InteractionTest.groovy[tags=on,indent=0]
 ----
-
-
-
-
-
-
-
