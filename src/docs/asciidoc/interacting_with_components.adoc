@@ -29,6 +29,37 @@ windows.last().close()
 browser().switchTo windows.first()
 ----
 
+=== Working with iframes
+
+Because iframes are a browser-specific concern, frame scoping lives in `tyro-web` via `WebBundle.inFrame(...)` rather than `tyro-core`. Any Tyro DSL calls (selectors, actions, assertions, registered scripts) run inside the target iframe and automatically return to the parent frame when the block exits — including for arbitrarily nested iframes (`iframe` inside `iframe`) or when an exception is thrown:
+
+[source,groovy]
+----
+import sc.tyro.bundle.html5.Span
+import static sc.tyro.core.Tyro.*
+import static sc.tyro.web.WebBundle.inFrame
+
+inFrame('#outer-frame') {
+    fill field('Outer Input') with 'hello'
+    clickOn button('Continue')
+
+    // Nested iframe (iframe inside iframe)
+    String result = inFrame('#inner-frame') {
+        fill field('Card') with '4242...'
+        clickOn button('Pay')
+        return ($('#status') as Span).text()
+    }
+    // Automatically back in #outer-frame
+}
+// Automatically back in top-level document
+----
+
+`inFrame` supports three overloads and returns the closure's value:
+
+* `inFrame(String selector, Closure<T> action)` — waits until the iframe matching the CSS selector is available, then switches into it.
+* `inFrame(Component frame, Closure<T> action)` — waits until a previously located iframe `Component` (e.g. `$('#outer-frame')`) is available, then switches into it.
+* `inFrame(int index, Closure<T> action)` — switches into the 0-based child iframe by index.
+
 === Taking screenshots
 
 Capture a full-page screenshot or a screenshot scoped to a specific component (scrolled into view automatically) using `takeScreenshot`:

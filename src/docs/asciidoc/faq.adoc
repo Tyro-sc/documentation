@@ -117,3 +117,20 @@ Yes — use `browser()` to access the `Browser` API:
 * Close the second window: `browser().windows[1].close()`
 * Navigate history: `browser().back()`, `browser().forward()`, `browser().refresh()`
 ====
+
+=== Working with iframes
+
+[quote]
+____
+How do I run Tyro actions and assertions inside an `<iframe>` (or nested iframes)?
+____
+
+[TIP]
+====
+Use `WebBundle.inFrame(...)` from `tyro-web` (`import static sc.tyro.web.WebBundle.inFrame`):
+
+* By CSS selector: `inFrame('#checkout-frame') { clickOn button('Pay') }`
+* By `Component`: `inFrame($('#checkout-frame')) { ... }`
+* By 0-based index: `inFrame(0) { ... }`
+* Nested iframes: nest `inFrame(...)` calls directly — each block unwinds one level via `parentFrame()` in a `finally` block, even if an exception is thrown.
+====
