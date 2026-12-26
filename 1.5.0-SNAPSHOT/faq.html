@@ -359,13 +359,13 @@
 </td>
 <td class="content">
 <div class="ulist">
-<div class="title">You can configure the number of seconds (3 by default) that Tyro tries to check the condition :</div>
+<div class="title">You can configure the number of seconds (2 by default) that Tyro tries to check the condition :</div>
 <ul>
 <li>
-<p>Config.waitUntil = 5 seconds</p>
+<p><code>Tyro.configure { waitUntil = 5.seconds }</code> (or <code>WebBundle.init(webDriver) { waitUntil = 5.seconds }</code>) where you configure Tyro (e.g. <code>TyroExtension</code> in the Tyro starters for JUnit5)</p>
 </li>
 <li>
-<p>can be added where your configure Tyro (ex:TyroExtension in the Tyro starters for JUnit5)</p>
+<p>or temporarily for a single assertion block with <code>Tyro.withConfig({ waitUntil = 5.seconds }) { &#8230;&#8203; }</code></p>
 </li>
 </ul>
 </div>
@@ -425,7 +425,7 @@
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-25 23:18:29 UTC
+Last updated 2026-12-26 04:13:32 UTC
 </div>
 </div>
 <script>

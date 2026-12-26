@@ -128,6 +128,7 @@
 <li><a href="#_getting_started">Getting started</a>
 <ul class="sectlevel2">
 <li><a href="#_quick_start_from_a_template">Quick start from a template</a></li>
+<li><a href="#_configuration">Configuration</a></li>
 </ul>
 </li>
 <li><a href="#_first_examples">First examples</a>
@@ -305,6 +306,51 @@ Our experience has taught us that this path is a dead-end.</p>
 </div>
 <div class="paragraph">
 <p>These starters give you a good taste of the power and flexibility of <strong>Tyro</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_configuration">Configuration</h3>
+<div class="paragraph">
+<p><strong>Tyro</strong> uses a thread-scoped <code>TyroConfig</code> (replacing the deprecated static <code>Config</code> fields) so parallel test threads stay isolated.</p>
+</div>
+<div class="paragraph">
+<p>Initialize the web bundle with a <code>WebDriver</code> and an optional configuration closure:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">WebBundle.init(webDriver) {
+    waitUntil = <span class="integer">5</span>.seconds
+    addPackages <span class="string"><span class="delimiter">'</span><span class="content">com.myapp.ui</span><span class="delimiter">'</span></span>
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Or configure <strong>Tyro</strong> directly with <code>Tyro.configure { &#8230;&#8203; }</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Tyro.configure {
+    waitUntil = <span class="integer">5</span>.seconds
+    provider = <span class="keyword">new</span> SeleniumProvider(webDriver)
+    screenshotProvider = <span class="keyword">new</span> SeleniumScreenshotProvider(webDriver)
+    identifiers = <span class="keyword">new</span> WebIdentifiers()
+    scan <span class="string"><span class="delimiter">'</span><span class="content">sc.tyro.bundle</span><span class="delimiter">'</span></span>
+    addPackages <span class="string"><span class="delimiter">'</span><span class="content">com.myapp.ui</span><span class="delimiter">'</span></span>
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To temporarily override settings for a single step or test (automatically restored afterward), use <code>withConfig</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Tyro.withConfig({ waitUntil = <span class="integer">10</span>.seconds }) {
+    dialog.should { be visible }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Call <code>Tyro.resetConfig()</code> in teardown hooks to restore default settings for the current thread.</p>
 </div>
 </div>
 </div>
@@ -3435,7 +3481,7 @@ summary.should {
 <div id="footer">
 <div id="footer-text">
 Version 1.5.0-SNAPSHOT<br>
-Last updated 2026-12-25 23:18:29 UTC
+Last updated 2026-12-26 04:13:32 UTC
 </div>
 </div>
 <script>
