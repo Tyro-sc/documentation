@@ -92,9 +92,9 @@ ____
 
 [TIP]
 ====
-.You can configure the number of seconds (3 by default) that Tyro tries to check the condition :
-** Config.waitUntil = 5 seconds
-** can be added where your configure Tyro (ex:TyroExtension in the Tyro starters for JUnit5)
+.You can configure the number of seconds (2 by default) that Tyro tries to check the condition :
+** `Tyro.configure { waitUntil = 5.seconds }` (or `WebBundle.init(webDriver) { waitUntil = 5.seconds }`) where you configure Tyro (e.g. `TyroExtension` in the Tyro starters for JUnit5)
+** or temporarily for a single assertion block with `Tyro.withConfig({ waitUntil = 5.seconds }) { ... }`
 
 .Sometimes you really need to wait for a few seconds (ex: url redirection) :
 ** in this case, use sleep method  (should be exceptional)
