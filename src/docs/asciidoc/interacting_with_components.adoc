@@ -35,6 +35,7 @@ Because iframes are a browser-specific concern, frame scoping lives in `tyro-web
 
 [source,groovy]
 ----
+import sc.tyro.bundle.html5.Span
 import static sc.tyro.core.Tyro.*
 import static sc.tyro.web.WebBundle.inFrame
 
