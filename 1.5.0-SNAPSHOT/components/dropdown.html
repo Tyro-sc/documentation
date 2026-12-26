@@ -127,9 +127,7 @@
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>dropdown</strong> allows the user to choose one value from a list. When a dropdown is inactive, it displays a
-single value. When activated, it displays (drops down) a list of values, that can be eventually grouped by a theme, from which the user may select one.
-When the user selects a new value, the control reverts to its inactive state, displaying the selected value.
+A <strong>dropdown</strong> allows the user to choose one value from a list. When a dropdown is inactive, it displays a single value. When activated, it displays (drops down) a list of values, optionally grouped by a theme, from which the user may select one. When the user selects a new value, the control reverts to its inactive state, displaying the selected value.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -150,18 +148,28 @@ When the user selects a new value, the control reverts to its inactive state, di
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">[select]</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">selectedItem</p></td>
 <td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">groups</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -177,7 +185,7 @@ When the user selects a new value, the control reverts to its inactive state, di
     have <span class="integer">2</span>.items
     have items(<span class="string"><span class="delimiter">'</span><span class="content">EN</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">FR</span><span class="delimiter">'</span></span>)
     have selectedItem(<span class="string"><span class="delimiter">'</span><span class="content">EN</span><span class="delimiter">'</span></span>)
-    <span class="integer">0</span>.groups
+    have <span class="integer">0</span>.groups
 }</code></pre>
 </div>
 </div>
@@ -185,7 +193,7 @@ When the user selects a new value, the control reverts to its inactive state, di
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-26 04:28:52 UTC
+Last updated 2026-12-26 05:34:22 UTC
 </div>
 </div>
 <script>

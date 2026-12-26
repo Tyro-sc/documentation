@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.23">
+<title>Extending Tyro: Custom Components, Matchers &amp; Bundles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
+<link rel="stylesheet" href="./asciidoctor.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="./coderay-asciidoctor.css">
+<script src="https://code.jquery.com/jquery-3.6.3.min.js" integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.18.2/tocbot.min.js"></script>
+<style>
+    html,
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif !important;
+    }
+
+    #header {
+        top: 0;
+        background: white;
+        z-index: 9;
+    }
+
+    #header .details {
+        padding-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    #header .details #revnumber {
+        display: flex;
+        flex: 1;
+    }
+
+    #header .details #select-container {
+        margin-left: 30em;
+        flex: 0;
+        position: relative;
+    }
+
+    #header .details #select-container:after {
+        content: "▶";
+        font-size: 10px;
+        font-family: sans-serif;
+        font-weight: 500;
+        color: #a6a6a6;
+        -webkit-transform: rotate(90deg);
+        -moz-transform: rotate(90deg);
+        -ms-transform: rotate(90deg);
+        transform: rotate(90deg);
+        right: 12px;
+        top: 8px;
+        padding: 0 0 2px;
+        position: absolute;
+        pointer-events: none;
+    }
+
+    #header .details #select-container #select-dropdown {
+        display: flex;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        padding: 5px 25px 5px 10px;
+        width: auto;
+        left: 25em;
+    }
+
+    #tocbot a.toc-link.node-name--H1 {
+        font-style: italic
+    }
+
+    @media screen {
+        #tocbot > ul.toc-list {
+            margin-bottom: 0.5em;
+            margin-left: 0.125em
+        }
+
+        #tocbot ul.sectlevel0, #tocbot a.toc-link.node-name--H1 + ul {
+            padding-left: 0
+        }
+
+        #tocbot a.toc-link {
+            height: 100%
+        }
+
+        .is-collapsible {
+            max-height: 3000px;
+            overflow: hidden;
+        }
+
+        .is-collapsed {
+            max-height: 0
+        }
+
+        .is-active-link {
+            font-weight: 700
+        }
+    }
+
+    @media print {
+        #tocbot a.toc-link.node-name--H4 {
+            display: none
+        }
+    }
+</style>
+</head>
+<body class="article toc2 toc-left">
+<div id="header">
+<div id="toc" class="toc2">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#extending-tyro">Extending Tyro: Custom Components, Matchers &amp; Bundles</a>
+<ul class="sectlevel2">
+<li><a href="#_architecture_overview">Architecture overview</a></li>
+<li><a href="#_creating_custom_components">Creating custom components</a></li>
+<li><a href="#_support_interfaces_reference">Support interfaces reference</a></li>
+<li><a href="#_writing_custom_matchers">Writing custom matchers</a></li>
+<li><a href="#_packaging_registering_a_bundle">Packaging &amp; registering a bundle</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="extending-tyro">Extending Tyro: Custom Components, Matchers &amp; Bundles</h2>
+<div class="sectionbody">
+<hr>
+<div class="paragraph">
+<p>This section is for developers building <strong>custom UI components</strong> (for an internal design system, a component library like Material/Bootstrap/Prime, or reusable application widgets), <strong>custom matchers</strong>, or <strong>reusable Tyro bundles</strong>.</p>
+</div>
+<div class="sect2">
+<h3 id="_architecture_overview">Architecture overview</h3>
+<div class="paragraph">
+<p>Tyro separates UI semantics from browser automation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code>┌──────────────────────────────────────────────────────────┐
+│  Your Tests  (import static sc.tyro.core.Tyro.*)         │
+└───────────────────────────┬──────────────────────────────┘
+                            │ uses Domain Components, Actions &amp; Matchers
+┌───────────────────────────▼──────────────────────────────┐
+│  tyro-core  (100% WebDriver-independent)                 │
+│  • Component, Button, Field, DataGrid, Switch, ...       │
+│  • Support interfaces (CheckSupport, TextSupport, ...)   │
+│  • StateMatcher, PropertyMatcher, Wait, TyroConfig       │
+│  • Provider, Identifiers, ScreenshotProvider interfaces  │
+└───────────────────────────┬──────────────────────────────┘
+                            │ implemented by
+┌───────────────────────────▼──────────────────────────────┐
+│  tyro-web  (Selenium WebDriver adapter)                  │
+│  • SeleniumProvider, WebIdentifiers, @CssIdentifier      │
+│  • WebBundle + built-in HTML5 bundle (sc.tyro.bundle.*)  │
+└───────────────────────────▲──────────────────────────────┘
+                            │ extended by
+┌───────────────────────────┴──────────────────────────────┐
+│  Your Custom Bundle  (e.g. com.acme.tyro.*)              │
+│  • Custom Components (@CssIdentifier / custom @Identifier)│
+│  • Custom Support Interfaces &amp; Matchers                  │
+│  • Bundle initializer (addPackages / scan)               │
+└──────────────────────────────────────────────────────────┘</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Because <code>tyro-core</code> has zero Selenium dependencies, your domain abstractions and matchers remain decoupled from the underlying automation engine.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_creating_custom_components">Creating custom components</h3>
+<div class="paragraph">
+<p>There are two common ways to create a custom component:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Implement an existing Tyro domain abstraction</strong> (e.g., extend <code>Switch</code>, <code>Dropdown</code>, <code>DataGrid</code>, <code>Button</code>, or <code>Field</code>) so your widget works seamlessly with all built-in Tyro actions, factories, and matchers.</p>
+</li>
+<li>
+<p><strong>Extend <code>Component</code> directly</strong> when modeling a brand-new widget (e.g., an <code>AlertBanner</code>, <code>DateRangePicker</code>, or <code>ModalDialog</code>) or a composite page component.</p>
+</li>
+</ol>
+</div>
+<div class="sect3">
+<h4 id="_example_1_implementing_an_existing_domain_component_switch">Example 1: Implementing an existing domain component (<code>Switch</code>)</h4>
+<div class="paragraph">
+<p>Suppose your design system renders toggle switches as <code>&lt;div class="acme-switch" role="switch" aria-checked="true"&gt;</code> with a nested <code>&lt;span class="acme-switch-label"&gt;</code>. By extending <code>sc.tyro.core.component.Switch</code>, you automatically inherit <code>SwitchSupport</code>, <code>Switchable</code>, <code>UnSwitchable</code>, and <code>LabelSupport</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro.component
+
+<span class="keyword">import</span> <span class="include">sc.tyro.core.component.Switch</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.CssIdentifier</span>
+
+<span class="annotation">@CssIdentifier</span>(<span class="string"><span class="delimiter">'</span><span class="content">.acme-switch[role=&quot;switch&quot;]</span><span class="delimiter">'</span></span>)
+<span class="type">class</span> <span class="class">AcmeSwitch</span> <span class="directive">extends</span> Switch {
+
+    <span class="annotation">@Override</span>
+    <span class="type">boolean</span> on() {
+        provider.check(id(), <span class="string"><span class="delimiter">&quot;</span><span class="content">it.getAttribute('aria-checked') === 'true'</span><span class="delimiter">&quot;</span></span>)
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="predefined-type">String</span> label() {
+        provider.eval(id(), <span class="string"><span class="delimiter">&quot;</span><span class="content">it.querySelector('.acme-switch-label')?.textContent?.trim() || ''</span><span class="delimiter">&quot;</span></span>)
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With just those two methods, tests can immediately use the full Tyro DSL:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Switch darkMode = findByLabel(<span class="string"><span class="delimiter">'</span><span class="content">Dark mode</span><span class="delimiter">'</span></span>, Switch)
+darkMode.should { be off }
+switchOn darkMode
+darkMode.should { be on }</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_example_2_building_a_composite_component_with_a_custom_capability">Example 2: Building a composite component with a custom capability</h4>
+<div class="paragraph">
+<p>For a domain-specific widget like a notification banner (<code>&lt;div class="acme-alert" data-severity="warning"&gt;</code>), define a small support interface and extend <code>Component</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro.component
+
+<span class="keyword">import</span> <span class="include">sc.tyro.core.By</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.component.Button</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.component.Component</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.support.property.TextSupport</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.CssIdentifier</span>
+
+<span class="type">interface</span> SeveritySupport {
+    <span class="predefined-type">String</span> severity()
+}
+
+<span class="annotation">@CssIdentifier</span>(<span class="string"><span class="delimiter">'</span><span class="content">.acme-alert</span><span class="delimiter">'</span></span>)
+<span class="type">class</span> <span class="class">AlertBanner</span> <span class="directive">extends</span> <span class="predefined-type">Component</span> <span class="directive">implements</span> TextSupport, SeveritySupport {
+
+    <span class="annotation">@Override</span>
+    <span class="predefined-type">String</span> text() {
+        provider.eval(id(), <span class="string"><span class="delimiter">&quot;</span><span class="content">it.querySelector('.acme-alert-message')?.textContent?.trim() || ''</span><span class="delimiter">&quot;</span></span>)
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="predefined-type">String</span> severity() {
+        provider.eval(id(), <span class="string"><span class="delimiter">&quot;</span><span class="content">it.dataset.severity || 'info'</span><span class="delimiter">&quot;</span></span>)
+    }
+
+    <span class="predefined-type">Button</span> dismissButton() {
+        provider.find(sc.tyro.bundle.html5.Button, By.expression(<span class="string"><span class="delimiter">&quot;</span><span class="content">#</span><span class="inline"><span class="inline-delimiter">${</span>id()<span class="inline-delimiter">}</span></span><span class="content"> button.acme-alert-close</span><span class="delimiter">&quot;</span></span>))
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_rules_mechanics_to_know">Rules &amp; mechanics to know</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong><code>@CssIdentifier</code> on concrete classes</strong>: Place <code>@CssIdentifier('&#8230;&#8203;')</code> directly on every concrete component class. While <code>WebIdentifiers</code> falls back to inherited annotations, <code>SeleniumProvider</code> inspects <code>declaredAnnotations</code> when collecting CSS selectors for <code>findAll(Class)</code>.</p>
+</li>
+<li>
+<p><strong>No-arg constructor</strong>: Every component must have a no-argument constructor (Groovy&#8217;s default constructor is sufficient).</p>
+</li>
+<li>
+<p><strong>Groovy <code>as</code> casting (<code>Component.asType(Class)</code>)</strong>: Casting with <code>$('#banner') as AlertBanner</code> instantiates the target class via <code>clazz.metaClass.invokeConstructor()</code> (so even non-static Groovy inner classes defined inside tests work) and copies <code>provider</code> and <code>meta</code>. On first access to <code>id()</code> or any DOM query, <code>CachedMetaData</code> validates that the DOM element matches the target class&#8217;s <code>@Identifier</code> expression and throws a <code>ComponentException</code> if it does not.</p>
+</li>
+<li>
+<p><strong>Querying the DOM through <code>provider</code></strong>: Inside component methods, use the protected <code>provider</code> field and <code>id()</code>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>provider.eval(id(), jsExpr)</code> — evaluates a JS expression where <code>it</code> is <code>document.getElementById(id())</code>.</p>
+</li>
+<li>
+<p><code>provider.check(id(), jsExpr)</code> — evaluates a boolean JS expression with <code>it</code>.</p>
+</li>
+<li>
+<p><code>provider.find(SubType, By.expression(&#8230;&#8203;))</code> / <code>provider.findAll(SubType, By.expression(&#8230;&#8203;))</code> — locates child components.</p>
+</li>
+<li>
+<p><code>provider.runScript(js)</code> / <code>provider.getJson(js)</code> — runs arbitrary JS or parses a JSON result.</p>
+</li>
+<li>
+<p><code>provider.registerScripts(String&#8230;&#8203; scripts)</code> — registers helper JS snippets that are automatically re-injected after page navigations.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_support_interfaces_reference">Support interfaces reference</h3>
+<div class="paragraph">
+<p>Implementing Tyro&#8217;s support interfaces plugs your custom components directly into built-in factories, actions, and matchers — no custom matcher code required.</p>
+</div>
+<div class="sect3">
+<h4 id="_action_interfaces_sc_tyro_core_support">Action interfaces (<code>sc.tyro.core.support</code>)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface</th>
+<th class="tableblock halign-left valign-top">Required methods / peers</th>
+<th class="tableblock halign-left valign-top">Unlocks in DSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Checkable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>CheckSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>check component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UnCheckable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>CheckSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uncheck component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Switchable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>SwitchSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>switchOn component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UnSwitchable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>SwitchSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>switchOff component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Selectable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>ItemSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on component select 'val'</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UnSelectable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>ItemSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on component unselect 'val'</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CustomSelectable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean selectSelf()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Custom selection hook called by <code>select(Item&#8230;&#8203;)</code> before falling back to <code>withOsModifierClickOn</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Clearable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void clear()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>clear component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Resettable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void reset()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reset component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Submissible</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void submit()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>submit component</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_state_support_interfaces_sc_tyro_core_support_state">State support interfaces (<code>sc.tyro.core.support.state</code>)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface</th>
+<th class="tableblock halign-left valign-top">Methods</th>
+<th class="tableblock halign-left valign-top">Unlocks in <code>should { be &#8230;&#8203; }</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean checked()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>checked</code>, <code>unchecked</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CollapseSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean collapsed()</code>, <code>boolean expanded()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>collapsed</code>, <code>expanded</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EmptySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean empty()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>empty</code>, <code>filled</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FocusSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean focused()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>focused</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LevelSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean low()</code>, <code>boolean high()</code>, <code>boolean optimum()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>low</code>, <code>high</code>, <code>optimum</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RangeSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean inRange()</code> (+ <code>MaximumSupport</code>, <code>MinimumSupport</code>, <code>StepSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>inRange</code>, <code>outOfRange</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReadOnlySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean readOnly()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>readOnly</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RequiredSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean required()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>required</code>, <code>optional</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SelectSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean selected()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>selected</code>, <code>unselected</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SwitchSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean on()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on</code>, <code>off</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValiditySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean valid()</code>, <code>String errorMessage()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>valid</code>, <code>invalid</code>, plus <code>have errorMessage(&#8230;&#8203;)</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_property_support_interfaces_sc_tyro_core_support_property">Property support interfaces (<code>sc.tyro.core.support.property</code>)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface</th>
+<th class="tableblock halign-left valign-top">Methods</th>
+<th class="tableblock halign-left valign-top">Unlocks in DSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TextSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String text()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have text(&#8230;&#8203;)</code>, <code>findByText(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LabelSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String label()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have label(&#8230;&#8203;)</code>, <code>findByLabel(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PlaceholderSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String placeholder()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have placeholder(&#8230;&#8203;)</code>, <code>findByLabel(&#8230;&#8203;)</code> fallback</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TitleSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String title()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have title(&#8230;&#8203;)</code>, <code>findByTitle(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValueSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Object value()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have value(&#8230;&#8203;)</code>, <code>findByValue(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReferenceSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String reference()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have reference(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MinimumSupport</code> / <code>MaximumSupport</code> / <code>StepSupport</code> / <code>LengthSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Object minimum()</code> / <code>maximum()</code> / <code>step()</code> / <code>length()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have minimum(&#8230;&#8203;)</code>, <code>maximum(&#8230;&#8203;)</code>, <code>step(&#8230;&#8203;)</code>, <code>length(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ItemSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>List&lt;Item&gt; items()</code>, <code>Item item(String)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have items(&#8230;&#8203;)</code>, <code>selectedItem(s)</code>, <code>unSelectedItem(s)</code>, <code>disabledItem(s)</code>, <code>visibleItem(s)</code>, <code>N.items</code>, <code>N.selectedItems</code>, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GroupSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>List&lt;Group&gt; groups()</code>, <code>Group group(String)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have groups(&#8230;&#8203;)</code>, <code>N.groups</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ColumnSupport</code> / <code>RowSupport</code> / <code>FooterSupport</code> / <code>CellSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>columns()</code>, <code>rows()</code>, <code>footerRows()</code>, <code>cells()</code> (+ single lookup)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have columns(&#8230;&#8203;)</code>, <code>rows(&#8230;&#8203;)</code>, <code>footerRows(&#8230;&#8203;)</code>, <code>cells(&#8230;&#8203;)</code>, <code>N.columns</code>, <code>N.rows</code>, <code>N.footerRows</code>, <code>N.cells</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_writing_custom_matchers">Writing custom matchers</h3>
+<div class="paragraph">
+<p>When your custom components introduce domain states or properties not covered by the built-in support interfaces, create custom matchers by extending Tyro&#8217;s Hamcrest base classes.</p>
+</div>
+<div class="sect3">
+<h4 id="_custom_statematcher_for_should_be">Custom <code>StateMatcher</code> (for <code>should { be &#8230;&#8203; }</code>)</h4>
+<div class="paragraph">
+<p>Extend <code>sc.tyro.core.hamcrest.StateMatcher&lt;T&gt;</code> (which extends Hamcrest&#8217;s <code>TypeSafeDiagnosingMatcher&lt;T&gt;</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro.matcher
+
+<span class="keyword">import</span> <span class="include">com.acme.tyro.component.SeveritySupport</span>
+<span class="keyword">import</span> <span class="include">org.hamcrest.Description</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.hamcrest.StateMatcher</span>
+
+<span class="type">class</span> <span class="class">CriticalSeverityMatcher</span> <span class="directive">extends</span> StateMatcher&lt;SeveritySupport&gt; {
+
+    CriticalSeverityMatcher() {
+        <span class="local-variable">super</span>(SeveritySupport)
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="directive">protected</span> <span class="type">boolean</span> matchesSafely(SeveritySupport component, Description mismatchDescription) {
+        <span class="predefined-type">String</span> actual = component.severity()
+        <span class="keyword">if</span> (<span class="string"><span class="delimiter">'</span><span class="content">critical</span><span class="delimiter">'</span></span> == actual) {
+            <span class="keyword">return</span> <span class="predefined-constant">true</span>
+        }
+        mismatchDescription.appendText(<span class="string"><span class="delimiter">&quot;</span><span class="content">severity was </span><span class="delimiter">&quot;</span></span>).appendValue(actual)
+        <span class="keyword">return</span> <span class="predefined-constant">false</span>
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="type">void</span> describeTo(Description description) {
+        description.appendText(<span class="string"><span class="delimiter">&quot;</span><span class="content">a component with critical severity</span><span class="delimiter">&quot;</span></span>)
+    }
+}</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>Component.be(Class&lt;StateMatcher&gt;)</code> instantiates the matcher via <code>matcher.getDeclaredConstructor().newInstance()</code>. Always provide a public <strong>no-argument constructor</strong> on every <code>StateMatcher</code> subclass.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_custom_propertymatcher_stringpropertymatcher_for_should_have">Custom <code>PropertyMatcher</code> &amp; <code>StringPropertyMatcher</code> (for <code>should { have &#8230;&#8203; }</code>)</h4>
+<div class="paragraph">
+<p>For string properties that should support both exact strings and composable matchers (<code>startsWith</code>, <code>contains</code>, <code>matchesRegex</code>, <code>not(&#8230;&#8203;)</code>), extend <code>sc.tyro.core.hamcrest.matcher.property.StringPropertyMatcher&lt;S&gt;</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro.matcher
+
+<span class="keyword">import</span> <span class="include">com.acme.tyro.component.SeveritySupport</span>
+<span class="keyword">import</span> <span class="include">org.hamcrest.Matcher</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.hamcrest.matcher.property.StringPropertyMatcher</span>
+
+<span class="type">class</span> <span class="class">SeverityMatcher</span> <span class="directive">extends</span> StringPropertyMatcher&lt;SeveritySupport&gt; {
+
+    SeverityMatcher(<span class="predefined-type">String</span> expected) {
+        <span class="local-variable">super</span>(SeveritySupport, expected)
+    }
+
+    SeverityMatcher(<span class="predefined-type">Matcher</span>&lt;? <span class="local-variable">super</span> <span class="predefined-type">String</span>&gt; expected) {
+        <span class="local-variable">super</span>(SeveritySupport, expected)
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="directive">protected</span> <span class="predefined-type">String</span> actualValue(SeveritySupport item) {
+        item.severity()
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="directive">protected</span> <span class="predefined-type">String</span> propertyName() {
+        <span class="string"><span class="delimiter">'</span><span class="content">severity</span><span class="delimiter">'</span></span>
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For collection properties (order-independent multiset comparison), extend <code>sc.tyro.core.hamcrest.matcher.property.CollectionPropertyMatcher&lt;S, E&gt;</code> and implement <code>actualElements(S)</code>, <code>elementLabel(E)</code>, and <code>propertyName()</code>.</p>
+</div>
+<div class="paragraph">
+<p>For general non-string properties, extend <code>sc.tyro.core.hamcrest.PropertyMatcher&lt;S&gt;</code> directly.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_two_critical_matcher_pitfalls">Two critical matcher pitfalls</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Hamcrest <code>TypeSafeMatcher</code> type erasure</strong>: Generic subclasses of <code>PropertyMatcher&lt;S&gt;</code> or <code>StateMatcher&lt;S&gt;</code> <strong>must</strong> pass the concrete <code>Class&lt;S&gt;</code> to <code>super(expectedType)</code> (as shown above). Otherwise, Hamcrest&#8217;s reflective type lookup erases <code>S</code> to <code>Object</code> at runtime.</p>
+</li>
+<li>
+<p><strong>Stateless retry safety</strong>: <code>Wait.waitUntil</code> re-evaluates your matcher every 200 ms until timeout, and callers may reuse a matcher across multiple components. Keep expected values immutable (defensively copy collections) and <strong>never</strong> cache per-component evaluation results in instance fields.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_exposing_your_custom_dsl">Exposing your custom DSL</h4>
+<div class="paragraph">
+<p>Group your custom factories, state matcher classes, and property matcher methods in a single static facade class — mirroring <code>sc.tyro.core.Tyro</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro
+
+<span class="keyword">import</span> <span class="include">com.acme.tyro.component.AlertBanner</span>
+<span class="keyword">import</span> <span class="include">com.acme.tyro.matcher.CriticalSeverityMatcher</span>
+<span class="keyword">import</span> <span class="include">com.acme.tyro.matcher.SeverityMatcher</span>
+<span class="keyword">import</span> <span class="include">org.hamcrest.Matcher</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.Tyro</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.hamcrest.PropertyMatcher</span>
+
+<span class="type">class</span> <span class="class">AcmeDsl</span> {
+    <span class="directive">static</span> <span class="directive">final</span> <span class="predefined-type">Class</span> critical = CriticalSeverityMatcher
+
+    <span class="directive">static</span> PropertyMatcher severity(<span class="predefined-type">String</span> expected) {
+        <span class="keyword">new</span> SeverityMatcher(expected)
+    }
+
+    <span class="directive">static</span> PropertyMatcher severity(<span class="predefined-type">Matcher</span>&lt;? <span class="local-variable">super</span> <span class="predefined-type">String</span>&gt; expected) {
+        <span class="keyword">new</span> SeverityMatcher(expected)
+    }
+
+    <span class="directive">static</span> AlertBanner alertBanner(<span class="predefined-type">String</span> text) {
+        Tyro.findByText(text, AlertBanner)
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Tests then combine Tyro&#8217;s DSL with yours seamlessly:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">import</span> <span class="include">static</span> <span class="include">sc.tyro.core.Tyro.*</span>
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">com.acme.tyro.AcmeDsl.*</span>
+
+alertBanner(<span class="string"><span class="delimiter">'</span><span class="content">Disk almost full</span><span class="delimiter">'</span></span>).should {
+    be visible
+    be critical
+    have severity(<span class="string"><span class="delimiter">'</span><span class="content">critical</span><span class="delimiter">'</span></span>)
+    have text(contains(<span class="string"><span class="delimiter">'</span><span class="content">Disk</span><span class="delimiter">'</span></span>))
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_packaging_registering_a_bundle">Packaging &amp; registering a bundle</h3>
+<div class="sect3">
+<h4 id="_registering_your_component_package">Registering your component package</h4>
+<div class="paragraph">
+<p>To make your custom components discoverable by <code>findAll(&#8230;&#8203;)</code> and semantic factories (<code>button(&#8230;&#8203;)</code>, <code>field(&#8230;&#8203;)</code>, <code>findByLabel(&#8230;&#8203;)</code>, etc.), add your package(s) during configuration:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">WebBundle.init(webDriver) {
+    addPackages <span class="string"><span class="delimiter">'</span><span class="content">com.acme.tyro.component</span><span class="delimiter">'</span></span>
+    waitUntil = <span class="integer">5</span>.seconds
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Under the hood, <code>TyroConfig.scan(&#8230;&#8203;)</code> (replaces packages) and <code>TyroConfig.addPackages(&#8230;&#8203;)</code> (appends packages) scan for every concrete, non-abstract <code>Component</code> subclass annotated with an <code>@Identifier</code> annotation.</p>
+</div>
+<div class="paragraph">
+<p>If you publish a reusable bundle library for multiple teams, wrap initialization in your own bundle class:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro
+
+<span class="keyword">import</span> <span class="include">org.openqa.selenium.WebDriver</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.TyroConfig</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.WebBundle</span>
+
+<span class="type">class</span> <span class="class">AcmeBundle</span> {
+    <span class="directive">static</span> TyroConfig init(WebDriver webDriver,
+                           <span class="annotation">@DelegatesTo</span>(value = TyroConfig, strategy = Closure.DELEGATE_FIRST) Closure customizer = <span class="predefined-constant">null</span>) {
+        WebBundle.init(webDriver) {
+            addPackages <span class="string"><span class="delimiter">'</span><span class="content">com.acme.tyro.component</span><span class="delimiter">'</span></span>
+            <span class="keyword">if</span> (customizer != <span class="predefined-constant">null</span>) {
+                customizer.delegate = delegate
+                customizer.resolveStrategy = Closure.DELEGATE_FIRST
+                customizer.call()
+            }
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_custom_identifier_annotations">Custom <code>@Identifier</code> annotations</h4>
+<div class="paragraph">
+<p>If your frontend uses a custom identification convention (for example, <code>data-testid</code>), you can define your own identifier annotation meta-annotated with <code>@sc.tyro.core.Identifier</code> and register a JS predicate factory in <code>WebIdentifiers.factories</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro
+
+<span class="keyword">import</span> <span class="include">groovy.json.JsonOutput</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.Identifier</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.internal.WebIdentifiers</span>
+
+<span class="keyword">import</span> <span class="include">java.lang.annotation.ElementType</span>
+<span class="keyword">import</span> <span class="include">java.lang.annotation.Retention</span>
+<span class="keyword">import</span> <span class="include">java.lang.annotation.RetentionPolicy</span>
+<span class="keyword">import</span> <span class="include">java.lang.annotation.Target</span>
+
+<span class="annotation">@Identifier</span>
+<span class="annotation">@Retention</span>(<span class="predefined-type">RetentionPolicy</span>.RUNTIME)
+<span class="annotation">@Target</span>(<span class="predefined-type">ElementType</span>.TYPE)
+<span class="annotation">@interface</span> TestId {
+    <span class="predefined-type">String</span> value()
+}
+
+<span class="comment">// Register during bundle init (before package scanning runs):</span>
+WebIdentifiers.factories[TestId] = { TestId ann -&gt;
+    <span class="string"><span class="delimiter">&quot;</span><span class="content">it.getAttribute('data-testid') === </span><span class="inline"><span class="inline-delimiter">${</span>JsonOutput.toJson(ann.value())<span class="inline-delimiter">}</span></span><span class="delimiter">&quot;</span></span>
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_custom_provider_or_screenshotprovider">Custom <code>Provider</code> or <code>ScreenshotProvider</code></h4>
+<div class="paragraph">
+<p>To integrate Tyro with a non-Selenium driver or custom screenshot storage:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Implement <code>sc.tyro.core.ScreenshotProvider</code> (<code>void takeScreenshot(String name, Component component)</code>) and assign it in <code>Tyro.configure { screenshotProvider = &#8230;&#8203; }</code>.</p>
+</li>
+<li>
+<p>Implement <code>sc.tyro.core.Provider</code> (element lookup, interactions, visibility/enabled checks, navigation, windows, script execution) and <code>sc.tyro.core.Identifiers</code>, then wire them in <code>Tyro.configure { provider = &#8230;&#8203;; identifiers = &#8230;&#8203;; scan &#8230;&#8203; }</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2026-12-26 05:34:22 UTC
+</div>
+</div>
+<script>
+    $(document).ready(function () {
+        function compare(a, b) {
+            const versiona = a.version.toUpperCase();
+            const versionb = b.version.toUpperCase();
+            return versiona > versionb ? 1 : versiona < versionb ? -1 : 0;
+        }
+
+        $.getJSON("../versions.json").done(data => {
+            const selectContainer = document.createElement("div");
+            selectContainer.setAttribute("id", "select-container");
+
+            const selectDropdown = document.createElement("select");
+            selectDropdown.setAttribute("id", "select-dropdown");
+
+            const currentVersionDisplayed = $("#revnumber")
+                .text()
+                .replace("version ", "");
+
+            selectContainer.append(selectDropdown);
+
+            $("#header .details").append(selectContainer);
+
+            data.sort(compare);
+            data.reverse();
+
+            $.each(data, (index, value) => {
+                selectDropdown.append(
+                    new Option(
+                        value.version,
+                        value.version,
+                        false,
+                        currentVersionDisplayed === value.version
+                    )
+                );
+            });
+
+            $("#select-dropdown").on("change", event => {
+                window.location.href = `../${event.target.value}`;
+            });
+        });
+    });
+
+    /* Tocbot dynamic TOC */
+    let oldtoc = document.getElementById('toctitle').nextElementSibling;
+    let newtoc = document.createElement('div');
+    newtoc.setAttribute('id', 'tocbot');
+    newtoc.setAttribute('class', 'js-toc');
+    oldtoc.parentNode.replaceChild(newtoc, oldtoc);
+    tocbot.init(
+        {
+            contentSelector: '#content',
+            headingSelector: 'h1, h2, h3, h4',
+            smoothScroll: false
+        }
+    );
+    let handleTocOnResize = function () {
+        let width = window.innerWidth
+            || document.documentElement.clientWidth
+            || document.body.clientWidth;
+        if (width < 768) {
+            tocbot.refresh({
+                contentSelector: '#content',
+                headingSelector: 'h1, h2, h3, h4',
+                collapseDepth: 6,
+                activeLinkClass: 'ignoreactive',
+                throttleTimeout: 1000,
+                smoothScroll: false
+            });
+        } else {
+            tocbot.refresh({
+                contentSelector: '#content',
+                headingSelector: 'h1, h2, h3, h4',
+                smoothScroll: false
+            });
+        }
+    };
+    window.addEventListener('resize', handleTocOnResize);
+    handleTocOnResize();
+</script>
+</body>
+</html>

@@ -123,43 +123,53 @@
 <ul class="sectlevel2">
 <li><a href="#_introduction">Introduction</a></li>
 <li><a href="#_why_tyro_is_unique">Why Tyro is unique</a></li>
+<li><a href="#_how_to_read_this_documentation">How to read this documentation</a></li>
 </ul>
 </li>
-<li><a href="#_getting_started">Getting started</a>
+<li><a href="#getting-started">Getting Started</a>
 <ul class="sectlevel2">
+<li><a href="#_prerequisites_installation">Prerequisites &amp; Installation</a></li>
 <li><a href="#_quick_start_from_a_template">Quick start from a template</a></li>
 <li><a href="#_configuration">Configuration</a></li>
-</ul>
-</li>
 <li><a href="#_first_examples">First examples</a>
-<ul class="sectlevel2">
+<ul class="sectlevel3">
 <li><a href="#_a_simple_specification_test">A simple specification test</a></li>
 <li><a href="#_a_simple_functional_test">A simple functional test</a></li>
 </ul>
 </li>
-<li><a href="#_functional_vs_specification_tests">Functional vs Specification tests</a>
-<ul class="sectlevel2">
-<li><a href="#_the_functional_tests">The Functional tests</a></li>
-<li><a href="#_the_specification_tests">The Specification tests</a></li>
+<li><a href="#_functional_vs_specification_tests">Functional vs. Specification tests</a>
+<ul class="sectlevel3">
+<li><a href="#_functional_tests">Functional tests</a></li>
+<li><a href="#_specification_tests">Specification tests</a></li>
 </ul>
 </li>
-<li><a href="#_finding_components">Finding components</a>
+</ul>
+</li>
+<li><a href="#finding-components">Finding Components</a>
 <ul class="sectlevel2">
-<li><a href="#_the_function">The $ function</a>
+<li><a href="#_using_semantic_factories_recommended">Using semantic factories (recommended)</a>
+<ul class="sectlevel3">
+<li><a href="#_generic_semantic_helpers">Generic semantic helpers</a></li>
+<li><a href="#_scoping_searches_to_a_parent_component">Scoping searches to a parent component</a></li>
+</ul>
+</li>
+<li><a href="#_finding_all_components_of_a_type_findall">Finding all components of a type (<code>findAll</code>)</a></li>
+<li><a href="#_the_function">The <code>$</code> function</a>
 <ul class="sectlevel3">
 <li><a href="#_examples">Examples</a></li>
 </ul>
 </li>
-<li><a href="#_the_function_2">The $$ function</a>
+<li><a href="#_the_function_2">The <code>$$</code> function</a>
 <ul class="sectlevel3">
 <li><a href="#_examples_2">Examples</a></li>
 </ul>
 </li>
-<li><a href="#_using_factories">Using factories</a></li>
 </ul>
 </li>
-<li><a href="#_interacting_with_components">Interacting with components</a>
+<li><a href="#interacting-with-components">Interacting with Components &amp; Browser</a>
 <ul class="sectlevel2">
+<li><a href="#_browser_navigation_windows">Browser navigation &amp; windows</a></li>
+<li><a href="#_taking_screenshots">Taking screenshots</a></li>
 <li><a href="#_with_mouse">With Mouse</a></li>
 <li><a href="#_with_keyboard">With Keyboard</a></li>
 <li><a href="#_with_actions">With Actions</a>
@@ -175,16 +185,71 @@
 <li><a href="#switchOff">switchOff</a></li>
 <li><a href="#select">select</a></li>
 <li><a href="#unselect">unselect</a></li>
-<li><a href="#_on">on</a></li>
+<li><a href="#on">on</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#_domain_components">Domain Components</a>
+<li><a href="#assertions-and-matchers">Assertions, Matchers &amp; Waiting</a>
+<ul class="sectlevel2">
+<li><a href="#_the_should_block">The <code>should</code> block</a></li>
+<li><a href="#_built_in_state_matchers_be">Built-in State Matchers (<code>be</code>)</a></li>
+<li><a href="#_built_in_property_string_matchers_have">Built-in Property &amp; String Matchers (<code>have</code>)</a>
+<ul class="sectlevel3">
+<li><a href="#_scalar_property_matchers">Scalar property matchers</a></li>
+<li><a href="#_composable_string_matchers_negation">Composable string matchers &amp; negation</a></li>
+</ul>
+</li>
+<li><a href="#_collection_size_matchers">Collection &amp; Size Matchers</a>
+<ul class="sectlevel3">
+<li><a href="#_collection_content_matchers">Collection content matchers</a></li>
+<li><a href="#_integer_size_dsl">Integer size DSL</a></li>
+</ul>
+</li>
+<li><a href="#waiting-and-polling">Waiting &amp; Polling</a></li>
+<li><a href="#_standalone_hamcrest_usage">Standalone Hamcrest Usage</a></li>
+</ul>
+</li>
+<li><a href="#extending-tyro">Extending Tyro: Custom Components, Matchers &amp; Bundles</a>
+<ul class="sectlevel2">
+<li><a href="#_architecture_overview">Architecture overview</a></li>
+<li><a href="#_creating_custom_components">Creating custom components</a>
+<ul class="sectlevel3">
+<li><a href="#_example_1_implementing_an_existing_domain_component_switch">Example 1: Implementing an existing domain component (<code>Switch</code>)</a></li>
+<li><a href="#_example_2_building_a_composite_component_with_a_custom_capability">Example 2: Building a composite component with a custom capability</a></li>
+<li><a href="#_rules_mechanics_to_know">Rules &amp; mechanics to know</a></li>
+</ul>
+</li>
+<li><a href="#_support_interfaces_reference">Support interfaces reference</a>
+<ul class="sectlevel3">
+<li><a href="#_action_interfaces_sc_tyro_core_support">Action interfaces (<code>sc.tyro.core.support</code>)</a></li>
+<li><a href="#_state_support_interfaces_sc_tyro_core_support_state">State support interfaces (<code>sc.tyro.core.support.state</code>)</a></li>
+<li><a href="#_property_support_interfaces_sc_tyro_core_support_property">Property support interfaces (<code>sc.tyro.core.support.property</code>)</a></li>
+</ul>
+</li>
+<li><a href="#_writing_custom_matchers">Writing custom matchers</a>
+<ul class="sectlevel3">
+<li><a href="#_custom_statematcher_for_should_be">Custom <code>StateMatcher</code> (for <code>should { be &#8230;&#8203; }</code>)</a></li>
+<li><a href="#_custom_propertymatcher_stringpropertymatcher_for_should_have">Custom <code>PropertyMatcher</code> &amp; <code>StringPropertyMatcher</code> (for <code>should { have &#8230;&#8203; }</code>)</a></li>
+<li><a href="#_two_critical_matcher_pitfalls">Two critical matcher pitfalls</a></li>
+<li><a href="#_exposing_your_custom_dsl">Exposing your custom DSL</a></li>
+</ul>
+</li>
+<li><a href="#_packaging_registering_a_bundle">Packaging &amp; registering a bundle</a>
+<ul class="sectlevel3">
+<li><a href="#_registering_your_component_package">Registering your component package</a></li>
+<li><a href="#_custom_identifier_annotations">Custom <code>@Identifier</code> annotations</a></li>
+<li><a href="#_custom_provider_or_screenshotprovider">Custom <code>Provider</code> or <code>ScreenshotProvider</code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#domain-components">Domain Components</a>
 <ul class="sectlevel2">
 <li><a href="#_button">Button</a></li>
 <li><a href="#_checkbox">CheckBox</a></li>
 <li><a href="#_radio">Radio</a></li>
+<li><a href="#_switch">Switch</a></li>
 <li><a href="#_dropdown">Dropdown</a></li>
 <li><a href="#_group">Group</a></li>
 <li><a href="#_listbox">ListBox</a></li>
@@ -199,16 +264,16 @@
 <li><a href="#_form">Form</a></li>
 <li><a href="#_field">Field</a>
 <ul class="sectlevel3">
-<li><a href="#_textfield_and_all_its_variations_emailfield_passwordfield_urlfield_searchfield">TextField and all its variations (EmailField, PasswordField, URLField, SearchField)</a></li>
+<li><a href="#_textfield_and_its_variations_emailfield_passwordfield_urlfield_searchfield">TextField and its variations (EmailField, PasswordField, URLField, SearchField)</a></li>
 <li><a href="#_rangefield_and_its_variations_datefield_numberfield">RangeField and its variations (DateField, NumberField)</a></li>
-<li><a href="#_other_fields_colorfield_datetimefield_monthfield_weekfield_timefield_phonefield">Other fields (ColorField, DateTimeField, MonthField, WeekField, TimeField, PhoneField)</a></li>
+<li><a href="#_other_fields_colorfield_datetimefield_filefield_monthfield_phonefield_timefield_weekfield">Other fields (ColorField, DateTimeField, FileField, MonthField, PhoneField, TimeField, WeekField)</a></li>
 </ul>
 </li>
 <li><a href="#_panel">Panel</a></li>
 <li><a href="#_image">Image</a></li>
 <li><a href="#_heading">Heading</a></li>
 <li><a href="#_paragraph">Paragraph</a></li>
-<li><a href="#_datagrid">Datagrid</a>
+<li><a href="#_datagrid">DataGrid</a>
 <ul class="sectlevel3">
 <li><a href="#_column">Column</a></li>
 <li><a href="#_row">Row</a></li>
@@ -221,13 +286,21 @@
 <li><a href="#_descriptionlist">DescriptionList</a></li>
 </ul>
 </li>
-<li><a href="#_html5_tyro_equivalence">Html5 - Tyro equivalence</a>
+<li><a href="#html5-bundle">Html5 - Tyro equivalence</a>
 <ul class="sectlevel2">
-<li><a href="#_html5_tyro_equivalence_2">Html5 - Tyro equivalence</a>
+<li><a href="#_html5_tyro_equivalence">Html5 - Tyro equivalence</a>
 <ul class="sectlevel3">
 <li><a href="#_html5_input_tags">Html5 input tags</a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li><a href="#faq">Frequently Asked Questions</a>
+<ul class="sectlevel2">
+<li><a href="#_test_granularity">Test granularity</a></li>
+<li><a href="#_multi_language_applications">Multi-language applications</a></li>
+<li><a href="#_environments_configuration_and_test_data">Environments, configuration, and test data</a></li>
+<li><a href="#_working_with_multiple_browser_windows">Working with multiple browser windows</a></li>
 </ul>
 </li>
 </ul>
@@ -248,88 +321,155 @@
 <div class="sectionbody">
 <hr>
 <div class="paragraph">
-<p>The goal of this document is to provide comprehensive reference documentation for developers, analysts or QA who want to write User Interface tests with <strong>Tyro</strong>.
-It also explains how to write good UI tests scenarios.</p>
+<p>This reference documentation is for developers, QA engineers, and technical analysts who write functional UI tests with <strong>Tyro</strong>, as well as library and design-system authors who extend Tyro with custom UI components, matchers, and bundles.</p>
 </div>
 <div class="sect2">
 <h3 id="_introduction">Introduction</h3>
 <div class="paragraph">
-<p><strong>Tyro</strong> is a web user interface testing tool to test any web application.</p>
+<p><strong>Tyro</strong> is an open-source functional web UI testing framework written in Groovy (targeting Java 17+).</p>
 </div>
 <div class="paragraph">
-<p>What makes it stand out from the crowd is its beautiful and highly expressive language.</p>
+<p>What sets <strong>Tyro</strong> apart is its expressive, domain-driven DSL:</p>
 </div>
-<div class="paragraph">
-<p><strong>Tyro</strong> provides, on one hand, an abstraction of the UI business domain through an expressive API and, on the other hand, a way to express this domain via a DSL (a button semantically stays a button, whatever the technology).</p>
-</div>
-<div class="paragraph">
-<p>With <strong>Tyro</strong>, you can therefore write tests with a seldom achieved level of expressiveness and make those tests INDEPENDENT of the underlying technology.</p>
-</div>
-<div class="paragraph">
-<p><strong>Tyro</strong> is built on top of the <a href="https://www.selenium.dev/">WebDriver</a> browser automation library, which means that Tyro can work with any browser that WebDriver supports.</p>
-</div>
-<div class="paragraph">
-<p><strong>Tyro</strong> plays very well with <a href="https://junit.org/junit4/">JUnit4</a> <a href="https://junit.org/junit5/">JUnit5</a>, <a href="https://cucumber.io/">Cucumber</a>, <a href="https://gauge.org/">Gauge</a> and many others testing tools.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>UI domain abstraction</strong>: Tyro models web interfaces as semantic, technology-independent UI components (<code>Button</code>, <code>Field</code>, <code>Dropdown</code>, <code>ListBox</code>, <code>DataGrid</code>, <code>ComboBox</code>, <code>Switch</code>, etc.) rather than raw DOM nodes. A button remains a button regardless of the underlying HTML or UI framework.</p>
+</li>
+<li>
+<p><strong>Expressive DSL</strong>: Tests read like user intentions and UI specifications (<code>fill field('Email') with '<a href="mailto:alice@example.com">alice@example.com</a>'</code>, <code>submitButton.should { be visible; be enabled }</code>).</p>
+</li>
+<li>
+<p><strong>Built on WebDriver</strong>: <code>tyro-web</code> runs on top of <a href="https://www.selenium.dev/">Selenium WebDriver</a>, so your tests work across any browser WebDriver supports, while <code>tyro-core</code> stays 100% WebDriver-independent.</p>
+</li>
+<li>
+<p><strong>Test-runner agnostic</strong>: Tyro integrates cleanly with <a href="https://junit.org/">JUnit 6</a> (and JUnit 5), <a href="https://cucumber.io/">Cucumber</a>, <a href="https://gauge.org/">Gauge</a>, or any JVM testing framework.</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_why_tyro_is_unique">Why Tyro is unique</h3>
 <div class="paragraph">
-<p><strong>Tyro</strong> is the result of numerous real-world observations of developers in the trenches in the area of GUI testing.</p>
+<p><strong>Tyro</strong> grew out of real-world experience practicing <strong>TDD</strong> and <strong>BDD</strong> on the UI layer:</p>
 </div>
-<div class="paragraph">
-<p>Working for many years to promote the <strong>TDD/BDD</strong> approaches, we often faced difficulties in their implementation for the graphical layer of applications.</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Test-first friendly</strong>: Scenario recorders only let you write tests after the UI exists. Tyro lets you express UI specifications and user workflows before a single line of frontend markup is written.</p>
+</li>
+<li>
+<p><strong>Resilient by abstraction</strong>: UI tests become brittle when they couple directly to CSS paths and framework internals. Because Tyro tests interact with semantic domain components, refactors to markup or widget libraries stay isolated inside component implementations rather than breaking your entire test suite.</p>
+</li>
+<li>
+<p><strong>Opinionated composition</strong>: In Tyro, everything is a UI component. Screens and widgets are modeled as composable domain abstractions with clear states, properties, and actions.</p>
+</li>
+</ul>
 </div>
-<div class="paragraph">
-<p>The <strong>"TEST FIRST"</strong> principle excludes all scenario recorder based approaches that only allow you to write tests as a second thought.
-Our experience has taught us that this path is a dead-end.</p>
 </div>
+<div class="sect2">
+<h3 id="_how_to_read_this_documentation">How to read this documentation</h3>
 <div class="paragraph">
-<p>Another problem is UI tests are brittle and costly! We do think that this is due to the lack of abstraction in existing UI testing tools.</p>
+<p>This guide is organized around <strong>two perspectives</strong>:</p>
 </div>
-<div class="paragraph">
-<p>Therefore, <strong>Tyro</strong> can transform tests in real assets, present throughout the lifecycle of the application and always in tune with the latest version of the application.</p>
-</div>
-<div class="paragraph">
-<p><strong>Tyro</strong> is an opinionated tool. It forces the user to see and use the domain layer as a composition and aggregation of UI components (in Tyro, everything is a UI component).</p>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>DSL User Guide</strong> (<a href="#getting-started">Getting Started</a>, <a href="#finding-components">Finding Components</a>, <a href="#interacting-with-components">Interacting with Components &amp; Browser</a>, <a href="#assertions-and-matchers">Assertions, Matchers &amp; Waiting</a>) — for test authors writing functional and specification tests using Tyro&#8217;s DSL and built-in HTML5 bundle.</p>
+</li>
+<li>
+<p><strong>Extending Tyro: Custom Components, Matchers &amp; Bundles</strong> (<a href="#extending-tyro">Extending Tyro: Custom Components, Matchers &amp; Bundles</a>) — for developers building custom UI components (design systems, component libraries, page widgets), custom Hamcrest/DSL matchers, or reusable Tyro bundles.</p>
+</li>
+<li>
+<p><strong>Reference &amp; FAQ</strong> (<a href="#domain-components">Domain Components</a>, <a href="#html5-bundle">Html5 - Tyro equivalence</a>, <a href="#faq">Frequently Asked Questions</a>) — complete catalogs of domain components, HTML5 mappings, and practical testing advice.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_getting_started">Getting started</h2>
+<h2 id="getting-started">Getting Started</h2>
 <div class="sectionbody">
+<hr>
+<div class="sect2">
+<h3 id="_prerequisites_installation">Prerequisites &amp; Installation</h3>
+<div class="paragraph">
+<p><strong>Tyro</strong> targets <strong>Java 17+</strong> and <strong>Groovy 6</strong>.</p>
+</div>
+<div class="paragraph">
+<p>Add <code>sc.tyro:tyro-web</code> (which brings in <code>tyro-core</code>, Selenium WebDriver support, and the built-in HTML5 bundle) to your test dependencies:</p>
+</div>
+<div class="listingblock">
+<div class="title">Maven (<code>pom.xml</code>)</div>
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;dependency&gt;</span>
+    <span class="tag">&lt;groupId&gt;</span>sc.tyro<span class="tag">&lt;/groupId&gt;</span>
+    <span class="tag">&lt;artifactId&gt;</span>tyro-web<span class="tag">&lt;/artifactId&gt;</span>
+    <span class="tag">&lt;version&gt;</span>1.7.0<span class="tag">&lt;/version&gt;</span>
+    <span class="tag">&lt;scope&gt;</span>test<span class="tag">&lt;/scope&gt;</span>
+<span class="tag">&lt;/dependency&gt;</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Gradle (<code>build.gradle</code>)</div>
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">testImplementation <span class="string"><span class="delimiter">'</span><span class="content">sc.tyro:tyro-web:1.7.0</span><span class="delimiter">'</span></span></code></pre>
+</div>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If you are authoring a technology-agnostic domain layer or a custom non-WebDriver bundle, depend on <code>sc.tyro:tyro-core</code> directly.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
 <div class="sect2">
 <h3 id="_quick_start_from_a_template">Quick start from a template</h3>
 <div class="paragraph">
-<p><strong>Tyro</strong> comes with a <a href="https://github.com/Tyro-sc/tyro-starters">bunch of starters</a> for different combinations of testing tools (<strong>JUnit5, Cucumber&#8230;&#8203;</strong>).</p>
-</div>
-<div class="paragraph">
-<p>These starters give you a good taste of the power and flexibility of <strong>Tyro</strong>.</p>
+<p><strong>Tyro</strong> also provides <a href="https://github.com/Tyro-sc/tyro-starters">starter templates</a> combining Tyro with popular test runners (<strong>JUnit, Cucumber, &#8230;&#8203;</strong>) so you can run a working test suite in minutes.</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_configuration">Configuration</h3>
 <div class="paragraph">
-<p><strong>Tyro</strong> uses a thread-scoped <code>TyroConfig</code> (replacing the deprecated static <code>Config</code> fields) so parallel test threads stay isolated.</p>
+<p><strong>Tyro</strong> uses a thread-scoped <code>TyroConfig</code> (replacing the deprecated static <code>Config</code> fields) so parallel test threads stay completely isolated.</p>
 </div>
 <div class="paragraph">
 <p>Initialize the web bundle with a <code>WebDriver</code> and an optional configuration closure:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">WebBundle.init(webDriver) {
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">import</span> <span class="include">sc.tyro.web.WebBundle</span>
+
+WebBundle.init(webDriver) {
     waitUntil = <span class="integer">5</span>.seconds
     addPackages <span class="string"><span class="delimiter">'</span><span class="content">com.myapp.ui</span><span class="delimiter">'</span></span>
 }</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Or configure <strong>Tyro</strong> directly with <code>Tyro.configure { &#8230;&#8203; }</code>:</p>
+<p><code>WebBundle.init(webDriver)</code> automatically registers <code>SeleniumProvider</code>, <code>SeleniumScreenshotProvider</code>, <code>WebIdentifiers</code>, and scans <code>sc.tyro.bundle</code> for the built-in HTML5 components.</p>
+</div>
+<div class="paragraph">
+<p>If you prefer full manual control, configure <strong>Tyro</strong> directly with <code>Tyro.configure { &#8230;&#8203; }</code>:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">Tyro.configure {
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">import</span> <span class="include">sc.tyro.core.Tyro</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.SeleniumProvider</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.SeleniumScreenshotProvider</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.internal.WebIdentifiers</span>
+
+Tyro.configure {
     waitUntil = <span class="integer">5</span>.seconds
     provider = <span class="keyword">new</span> SeleniumProvider(webDriver)
     screenshotProvider = <span class="keyword">new</span> SeleniumScreenshotProvider(webDriver)
@@ -340,7 +480,7 @@ Our experience has taught us that this path is a dead-end.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>To temporarily override settings for a single step or test (automatically restored afterward), use <code>withConfig</code>:</p>
+<p>To temporarily override settings for a single step or assertion (automatically restored afterward in a <code>finally</code> block), use <code>Tyro.withConfig</code>:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -350,21 +490,33 @@ Our experience has taught us that this path is a dead-end.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Call <code>Tyro.resetConfig()</code> in teardown hooks to restore default settings for the current thread.</p>
+<p>Call <code>Tyro.resetConfig()</code> in teardown hooks (such as JUnit <code>@AfterEach</code> / <code>@AfterAll</code>) to restore default settings for the current thread.</p>
 </div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_first_examples">First examples</h2>
-<div class="sectionbody">
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
 <div class="paragraph">
-<p>Let&#8217;s have a look at some simple examples of <strong>Tyro</strong> use.</p>
+<p><code>Tyro.configure { &#8230;&#8203; }</code> defers package scanning (<code>scan</code> / <code>addPackages</code>) until the end of the closure, so the order of assignments inside the block (for example, setting <code>identifiers</code> before or after <code>scan</code>) does not matter.
+The default <code>waitUntil</code> timeout is <code>2.seconds</code>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
 </div>
 <div class="sect2">
-<h3 id="_a_simple_specification_test">A simple specification test</h3>
+<h3 id="_first_examples">First examples</h3>
 <div class="paragraph">
-<p>A simple form like this :</p>
+<p>Import the static DSL facade (<code>import static sc.tyro.core.Tyro.*</code>) in your Groovy test classes to access component factories, actions, and matchers.</p>
+</div>
+<div class="sect3">
+<h4 id="_a_simple_specification_test">A simple specification test</h4>
+<div class="paragraph">
+<p>A simple form like this:</p>
 </div>
 <div class="imageblock text-left">
 <div class="content">
@@ -372,7 +524,7 @@ Our experience has taught us that this path is a dead-end.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>can be specified like this :</p>
+<p>can be specified like this:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -414,10 +566,10 @@ dropdown(<span class="string"><span class="delimiter">'</span><span class="conte
 </div>
 </div>
 </div>
-<div class="sect2">
-<h3 id="_a_simple_functional_test">A simple functional test</h3>
+<div class="sect3">
+<h4 id="_a_simple_functional_test">A simple functional test</h4>
 <div class="paragraph">
-<p>The check/uncheck behavior of the following choice :</p>
+<p>The check/uncheck behavior of the following choice:</p>
 </div>
 <div class="imageblock text-left">
 <div class="content">
@@ -425,7 +577,7 @@ dropdown(<span class="string"><span class="delimiter">'</span><span class="conte
 </div>
 </div>
 <div class="paragraph">
-<p>can be tested like this :</p>
+<p>can be tested like this:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -450,476 +602,180 @@ radio(<span class="string"><span class="delimiter">&quot;</span><span class="con
 </div>
 </div>
 </div>
-</div>
-<div class="sect1">
-<h2 id="_functional_vs_specification_tests">Functional vs Specification tests</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>In the UI test area you need to face with two type of tests: Functional tests and Specification tests.</p>
-</div>
 <div class="sect2">
-<h3 id="_the_functional_tests">The Functional tests</h3>
+<h3 id="_functional_vs_specification_tests">Functional vs. Specification tests</h3>
 <div class="paragraph">
-<p>This type of tests describes the user intention.</p>
+<p>In UI testing, you typically write two complementary kinds of tests: <strong>Functional tests</strong> and <strong>Specification tests</strong>.</p>
 </div>
+<div class="sect3">
+<h4 id="_functional_tests">Functional tests</h4>
 <div class="paragraph">
-<p>For example:</p>
+<p>Functional tests describe <strong>user intentions</strong> and end-to-end workflows:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>As a user I want to log in my application</p>
+<p>As a user, I want to log in to my application.</p>
 </li>
 <li>
-<p>As a user I want to send a message</p>
+<p>As a user, I want to send a message.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>These tests focus on the interaction between the user and the UI.</p>
+<p>They focus on interactions between the user and the UI (for example: fill username, fill password, click login) and verify the resulting state. This black-box style pairs naturally with the <a href="https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_language">Gherkin</a> <strong>Given-When-Then</strong> pattern.</p>
 </div>
+</div>
+<div class="sect3">
+<h4 id="_specification_tests">Specification tests</h4>
 <div class="paragraph">
-<p>In the case of a login scenario you want to describe something like :</p>
+<p>Specification tests describe the <strong>contract and visual structure</strong> of a screen:</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p>User fills his username.</p>
+<p>A field should be visible.</p>
 </li>
 <li>
-<p>User fills his password.</p>
+<p>A submit button should be disabled by default.</p>
 </li>
 <li>
-<p>User clicks on login button.</p>
+<p>A field should have the expected label and placeholder.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Generally it&#8217;s black box testing.
-You have a state before the action and a state after.
-The well-known pattern used is the famous <a href="https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_language">Gherkin language</a> <strong>Given-When-Then</strong></p>
+<p>These tests are ideal for verifying the initial state, validation rules, and layout invariants of a screen.</p>
 </div>
-</div>
-<div class="sect2">
-<h3 id="_the_specification_tests">The Specification tests</h3>
-<div class="paragraph">
-<p>This type of test describes the design language between the user and the application.</p>
-</div>
-<div class="paragraph">
-<p>For example:</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p>A field should be visible</p>
-</li>
-<li>
-<p>A field should be disabled by default</p>
-</li>
-<li>
-<p>A field should have expected label</p>
-</li>
-<li>
-<p>&#8230;&#8203;</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>This type of tests are very useful to check the expected state of the screen.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_finding_components">Finding components</h2>
+<h2 id="finding-components">Finding Components</h2>
 <div class="sectionbody">
 <hr>
 <div class="paragraph">
-<p>One of the most important Tyro&#8217;s features is its flexibility and power to find UI components.
-As we discussed earlier, Tyro is based on an abstraction of the UI. So to give you the best experience Tyro has many ways
-to find components. It&#8217;s yours to use what suits your case.</p>
+<p>One of <strong>Tyro</strong>'s core strengths is how cleanly it locates UI components. Because Tyro models the UI as semantic domain abstractions, you can choose between <strong>semantic factories</strong> (recommended first), <strong>type-based lookup</strong> (<code>findAll</code>), or <strong>CSS selector queries</strong> (<code>$</code> and <code>$$</code>).</p>
 </div>
 <div class="sect2">
-<h3 id="_the_function">The $ function</h3>
+<h3 id="_using_semantic_factories_recommended">Using semantic factories (recommended)</h3>
 <div class="paragraph">
-<p>The $ function is the access point for fetching components on the page. The $ function accepts a selector to target your component.</p>
+<p>Tyro provides factory methods on <code>Tyro</code> for common UI domain components. Prefer factories over raw CSS selectors whenever possible: in a test-first workflow, they naturally guide your pages toward clear labels, titles, and semantic markup.</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 42.8571%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Factory</th>
+<th class="tableblock halign-left valign-top">Matches by</th>
+<th class="tableblock halign-left valign-top">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>button(text, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Button text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Button btn = button('Submit')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>field(label, [clazz], [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label or placeholder (optionally narrowed to a <code>Field</code> subtype)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Field f = field('Email')</code><br>
+  <code>TextField tf = field('Email', TextField)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>checkbox(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckBox cb = checkbox('Remember me')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>radio(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Radio r = radio('Male')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dropdown(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dropdown dd = dropdown('Country')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>listBox(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ListBox lb = listBox('Skills')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>comboBox(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label or placeholder</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ComboBox cb = comboBox('Browser')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>group(value, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Group value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group g = group('Europe')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>item(value, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Item value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Item i = item('Paris')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>heading(text, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Heading text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Heading h = heading('Welcome')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>panel(title, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Panel title</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Panel p = panel('Billing')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>link(text, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Link text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Link l = link('Privacy Policy')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gauge(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Gauge g = gauge('Disk usage')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>progressBar(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ProgressBar pb = progressBar('Upload')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dataGrid(title, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Caption / title</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DataGrid dg = dataGrid('Orders')</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_generic_semantic_helpers">Generic semantic helpers</h4>
 <div class="paragraph">
-<p>The expression is pretty simple and always follows the same pattern:</p>
+<p>When working with custom components (or any component implementing <code>TextSupport</code>, <code>LabelSupport</code>, <code>ValueSupport</code>, or <code>TitleSupport</code>), you can use the generic lookup helpers directly:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Abstraction component = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">*the selector*</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Implementation</code></pre>
+<pre class="CodeRay highlight"><code data-lang="groovy">MyComponent byText  = findByText(<span class="string"><span class="delimiter">'</span><span class="content">Save</span><span class="delimiter">'</span></span>, MyComponent)
+MyComponent byLabel = findByLabel(<span class="string"><span class="delimiter">'</span><span class="content">Status</span><span class="delimiter">'</span></span>, MyComponent)
+MyComponent byValue = findByValue(<span class="string"><span class="delimiter">'</span><span class="content">Active</span><span class="delimiter">'</span></span>, MyComponent)
+MyComponent byTitle = findByTitle(<span class="string"><span class="delimiter">'</span><span class="content">Summary</span><span class="delimiter">'</span></span>, MyComponent)</code></pre>
 </div>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p><strong>Tyro</strong> is typed.</p>
 </div>
 <div class="paragraph">
-<p>The <strong>$</strong> selector is to find/locate the component, the <strong>as</strong> is to verify that the component is the expected type.</p>
+<p>Each helper also accepts an optional <code>parent</code> component as its third argument.</p>
 </div>
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>Tyro is based on an abstraction but comes with a default implementation: the Web implementation based on Selenium.</p>
-</div>
-<div class="paragraph">
-<p>This base implementation accepts standard <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors">CSS selectors</a> (via <code>document.querySelectorAll</code>) to find components in your page.</p>
-</div>
-<div class="paragraph">
-<p>Our experience demonstrated that <strong>we never need complex selector.</strong> Especially if you write tests first, a simple finding expression will push you to write clean html components (example : only one button with a given label in the same page).</p>
-</div>
-<div class="paragraph">
-<p>In the code, this is reflected by a custom tag, the sequence in the page, a role attribute, or an id. In all these cases, a css3 selector is more than enough.</p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>The $ function <strong>NEEDS</strong> to target a <strong>UNIQUE</strong> component. If Tyro finds several components for the selector, it simply fails!
-For multiple selection use $$ function.</p>
-</div>
-</td>
-</tr>
-</table>
 </div>
 <div class="sect3">
-<h4 id="_examples">Examples</h4>
+<h4 id="_scoping_searches_to_a_parent_component">Scoping searches to a parent component</h4>
 <div class="paragraph">
-<p><strong>A TextField by id.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[id=&quot;myId&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
-    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">#myId</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText <span class="comment">// Shortcut</span></code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong><span class="green">TextField</span></strong> is the abstraction and <strong><span class="blue">InputTypeText</span></strong> is the implementation for the targeted technology (in this case Html5)</p>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>the shortcut <strong># cannot be used for ids with '.' inside</strong> unless escaped (use <code>[id="my.id"]</code> instead)</p>
-</div>
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p><strong>A TextField by class.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[class=&quot;myClass&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
-    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">.myClass</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText <span class="comment">// Shortcut</span></code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>A TextField by name.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[name=&quot;myName&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>A TextField by data-role.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[data-role=&quot;myRole&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>The second TextField in the page corresponding to an input html tag with type = 'text'.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> last_name = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">input</span><span class="delimiter">'</span></span>, InputTypeText)[<span class="integer">1</span>]</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>The first Heading element in the page corresponding to an h3 html tag.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Heading sectionSubTitle = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">h3</span><span class="delimiter">'</span></span>, H3)[<span class="integer">0</span>]</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>The third Button in the page with 'myName' name.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">     <span class="predefined-type">Button</span> go_button =  <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[name=&quot;myName&quot;]</span><span class="delimiter">'</span></span>, sc.tyro.bundle.html5.Button)[<span class="integer">2</span>]</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>The first DataGrid in the form with 'myName' name.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">      DataGrid getOperationTable = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">form[name=&quot;myName&quot;] &gt; table:first-of-type</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Table</code></pre>
-</div>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>The selected component <strong>MUST BE TYPED</strong> through the <strong>"as"</strong> keyword.</p>
-</div>
-</td>
-</tr>
-</table>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_the_function_2">The $$ function</h3>
-<div class="paragraph">
-<p>The $$ function follows the sames rules of $ function except it returns a list of components.</p>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>These components need to be of the same type.</p>
-</div>
-</td>
-</tr>
-</table>
-</div>
-<div class="sect3">
-<h4 id="_examples_2">Examples</h4>
-<div class="paragraph">
-<p><strong>A List of Items.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="html">  <span class="tag">&lt;html&gt;</span>
-    <span class="tag">&lt;select&gt;</span>
-      <span class="tag">&lt;option&gt;</span>New-York<span class="tag">&lt;/option&gt;</span>
-      <span class="tag">&lt;option&gt;</span>Montpellier<span class="tag">&lt;/option&gt;</span>
-      <span class="tag">&lt;option&gt;</span>Chicago<span class="tag">&lt;/option&gt;</span>
-    <span class="tag">&lt;/select&gt;</span>
-  <span class="tag">&lt;/html&gt;</span></code></pre>
-</div>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">List</span>&lt;Item&gt; items = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">select option</span><span class="delimiter">'</span></span>, <span class="predefined-type">Option</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>In this example we take the list of Html5 Option components under the Html5 Select component (the 3 towns) and we return them as a list of Items.</p>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_using_factories">Using factories</h3>
-<div class="paragraph">
-<p>Tyro comes with a bunch of components factories.
-Factories should be used as the first way to find components.
-In TDD approach this will drive your page design with the best semantic and structure.</p>
-</div>
-<div class="paragraph">
-<p><strong>Find Button using its text.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Button</span> button = button(<span class="string"><span class="delimiter">'</span><span class="content">Submit</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Radio using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Radio radio = radio(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find CheckBox using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    CheckBox checkbox = checkbox(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Dropdown using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Dropdown dropdown = dropdown(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Field using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Field</span> field = field(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)
-    <span class="predefined-type">TextField</span> field = field(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>, <span class="predefined-type">TextField</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find ListBox using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    ListBox listBox = listBox(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Group using its value.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Group</span> group = group(<span class="string"><span class="delimiter">'</span><span class="content">value</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Item using its value.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Item item = item(<span class="string"><span class="delimiter">'</span><span class="content">value</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Heading using its text.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Heading heading = heading(<span class="string"><span class="delimiter">'</span><span class="content">text</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Panel using its title.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Panel</span> panel = panel(<span class="string"><span class="delimiter">'</span><span class="content">title</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Link using its text.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Link link = link(<span class="string"><span class="delimiter">'</span><span class="content">text</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Gauge using its label.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Gauge gauge = gauge(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find ProgressBar using its label.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    ProgressBar progressBar = progressBar(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find ComboBox using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    ComboBox comboBox = comboBox(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find DataGrid using its title.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    DataGrid dataGrid = dataGrid(<span class="string"><span class="delimiter">'</span><span class="content">title</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its text.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Component</span> myComponent = findByText(<span class="string"><span class="delimiter">'</span><span class="content">text</span><span class="delimiter">'</span></span>, <span class="predefined-type">Component</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its label.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Component</span> myComponent = findByLabel(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>, <span class="predefined-type">Component</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its value.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Component</span> myComponent = findByValue(<span class="string"><span class="delimiter">'</span><span class="content">value</span><span class="delimiter">'</span></span>, <span class="predefined-type">Component</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its title.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Component</span> myComponent = findByTitle(<span class="string"><span class="delimiter">'</span><span class="content">value</span><span class="delimiter">'</span></span>, <span class="predefined-type">Component</span>)</code></pre>
-</div>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>Sometimes the UI can contain more than one item with the same test/value/label &#8230;&#8203;</p>
-</div>
-<div class="paragraph">
-<p><strong>Example: Two button with text 'Ok'</strong></p>
-</div>
-<div class="paragraph">
-<p>In this case you can scope your search by passing the parent context to the factory method.</p>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its title scoped in parent context</strong></p>
+<p>Sometimes a page contains multiple components with the same text, label, or value — for example, two <code>Ok</code> buttons in different sections. Pass a parent component as the last argument to scope the search to descendants of that container:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -934,19 +790,49 @@ button.should { be visible }</pre></td>
 </tr></table></code></pre>
 </div>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_finding_all_components_of_a_type_findall">Finding all components of a type (<code>findAll</code>)</h3>
+<div class="paragraph">
+<p>Use <code>findAll(Class)</code> to retrieve every instance of a domain or custom component currently on the page, resolved via the <code>@CssIdentifier</code> annotations discovered during package scanning:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">List</span>&lt;<span class="predefined-type">Button</span>&gt; allButtons = findAll(<span class="predefined-type">Button</span>)
+<span class="predefined-type">List</span>&lt;<span class="predefined-type">TextField</span>&gt; allTextFields = findAll(<span class="predefined-type">TextField</span>)</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_function">The <code>$</code> function</h3>
+<div class="paragraph">
+<p>When you need to target an element directly by CSS selector, use <code>$</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Abstraction component = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">css-selector</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Implementation</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Tyro is typed.</strong></p>
+</div>
+<div class="paragraph">
+<p>The <code>$</code> function locates the element; Groovy&#8217;s <code>as</code> operator casts and validates that the matched element corresponds to the expected component implementation (using its <code>@CssIdentifier</code>).</p>
+</div>
 </td>
 </tr>
 </table>
 </div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_interacting_with_components">Interacting with components</h2>
-<div class="sectionbody">
-<hr>
 <div class="paragraph">
-<p>In Tyro, interacting with components is very easy and powerful.</p>
+<p>In <code>tyro-web</code>, <code>$</code> accepts standard <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors">CSS selectors</a> (evaluated via <code>document.querySelectorAll</code>).</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -956,15 +842,174 @@ button.should { be visible }</pre></td>
 </td>
 <td class="content">
 <div class="paragraph">
-<div class="title">The following actions are shared by all Tyro components :</div>
-<p>click, rightClick, doubleClick, mouseOver, drag</p>
+<p><code>$</code> <strong>must</strong> match a <strong>unique</strong> element. If zero or multiple elements match the selector, Tyro throws a <code>ComponentException</code>. For multiple elements, use <code>$$</code>.</p>
 </div>
 </td>
 </tr>
 </table>
 </div>
+<div class="sect3">
+<h4 id="_examples">Examples</h4>
+<div class="paragraph">
+<p><strong>A TextField by id:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[id=&quot;myId&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
+<span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">#myId</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText <span class="comment">// Shortcut</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Here, <code>TextField</code> is the UI domain abstraction and <code>InputTypeText</code> is the HTML5 implementation.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>#</code> shortcut cannot be used for IDs containing <code>.</code> unless escaped — use <code>[id="my.id"]</code> instead.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>By class, name, or data attribute:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">TextField</span> byClass = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">.myClass</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
+<span class="predefined-type">TextField</span> byName  = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[name=&quot;myName&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
+<span class="predefined-type">TextField</span> byRole  = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[data-role=&quot;myRole&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>First DataGrid inside a named form:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">DataGrid operationTable = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">form[name=&quot;myName&quot;] &gt; table:first-of-type</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Table</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_function_2">The <code>$$</code> function</h3>
+<div class="paragraph">
+<p>The <code>$$</code> function follows the same rules as <code>$</code>, except it returns a <code>List&lt;T&gt;</code> of matching components of the specified type:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">List</span>&lt;T&gt; components = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">css-selector</span><span class="delimiter">'</span></span>, Implementation)</code></pre>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_examples_2">Examples</h4>
+<div class="paragraph">
+<p>Given the following HTML:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="html"><span class="tag">&lt;select&gt;</span>
+  <span class="tag">&lt;option&gt;</span>New-York<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option&gt;</span>Montpellier<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option&gt;</span>Chicago<span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can fetch all options as <code>Item</code> instances, or index into a list of matching elements:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">List</span>&lt;Item&gt; items       = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">select option</span><span class="delimiter">'</span></span>, <span class="predefined-type">Option</span>)
+<span class="predefined-type">TextField</span> lastName     = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">input</span><span class="delimiter">'</span></span>, InputTypeText)[<span class="integer">1</span>]
+Heading sectionTitle   = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">h3</span><span class="delimiter">'</span></span>, H3)[<span class="integer">0</span>]
+<span class="predefined-type">Button</span> thirdNamedBtn   = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[name=&quot;myName&quot;]</span><span class="delimiter">'</span></span>, sc.tyro.bundle.html5.Button)[<span class="integer">2</span>]</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="interacting-with-components">Interacting with Components &amp; Browser</h2>
+<div class="sectionbody">
+<hr>
+<div class="paragraph">
+<p><strong>Tyro</strong> provides high-level browser controls, mouse and keyboard interactions, and semantic component actions that automatically verify preconditions before acting.</p>
+</div>
+<div class="sect2">
+<h3 id="_browser_navigation_windows">Browser navigation &amp; windows</h3>
+<div class="paragraph">
+<p>Use <code>visit(url)</code> or <code>browser()</code> to navigate and manage browser windows:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">visit <span class="string"><span class="delimiter">'</span><span class="content">https://example.com/login</span><span class="delimiter">'</span></span>
+
+<span class="comment">// Navigation &amp; page metadata</span>
+browser().navigateTo <span class="string"><span class="delimiter">'</span><span class="content">https://example.com/dashboard</span><span class="delimiter">'</span></span>
+browser().back()
+browser().forward()
+browser().refresh()
+
+<span class="predefined-type">String</span> title = browser().title
+<span class="predefined-type">String</span> url   = browser().url
+
+<span class="comment">// Working with multiple windows / tabs</span>
+<span class="predefined-type">List</span>&lt;<span class="predefined-type">Window</span>&gt; windows = browser().windows
+browser().switchTo windows.last()
+windows.last().close()
+browser().switchTo windows.first()</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_taking_screenshots">Taking screenshots</h3>
+<div class="paragraph">
+<p>Capture a full-page screenshot or a screenshot scoped to a specific component (scrolled into view automatically) using <code>takeScreenshot</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">takeScreenshot <span class="string"><span class="delimiter">'</span><span class="content">login-page</span><span class="delimiter">'</span></span>
+takeScreenshot <span class="string"><span class="delimiter">'</span><span class="content">login-form</span><span class="delimiter">'</span></span>, loginForm</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With <code>SeleniumScreenshotProvider</code> (configured automatically by <code>WebBundle.init</code>), PNG files are saved to <code>${user.dir}/target/screenshots/&lt;name&gt;.png</code> by default.</p>
+</div>
+</div>
 <div class="sect2">
 <h3 id="_with_mouse">With Mouse</h3>
+<div class="paragraph">
+<p>Every Tyro component supports mouse interactions (<code>click</code>, <code>doubleClick</code>, <code>rightClick</code>, <code>mouseOver</code>, <code>drag</code>), exposed through readable DSL verbs:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>clickOn(component)</code> — waits until the component is <code>available</code>, <code>enabled</code>, and <code>visible</code>, then clicks it.</p>
+</li>
+<li>
+<p><code>doubleClickOn(component)</code> — waits until <code>available</code>, <code>enabled</code>, and <code>visible</code>, then double-clicks it.</p>
+</li>
+<li>
+<p><code>rightClickOn(component)</code> — opens the context menu on the component.</p>
+</li>
+<li>
+<p><code>hoveringMouseOn(component)</code> — moves the mouse cursor over the component.</p>
+</li>
+<li>
+<p><code>drag(source).on(target)</code> — drags <code>source</code> onto <code>target</code>.</p>
+</li>
+<li>
+<p><code>withOsModifierClickOn(component)</code> — clicks while holding <code>COMMAND</code> on macOS or <code>CTRL</code> on Linux/Windows.</p>
+</li>
+</ul>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">clickOn component
@@ -973,9 +1018,18 @@ rightClickOn component
 drag panel on dropZone</code></pre>
 </div>
 </div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">hoveringMouseOn menuTrigger
+withOsModifierClickOn secondItem</code></pre>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_with_keyboard">With Keyboard</h3>
+<div class="paragraph">
+<p>Use <code>type(&#8230;&#8203;)</code> to send text, special keys (<code>sc.tyro.core.input.Key</code>), or modifier key chords (<code>+</code> operator):</p>
+</div>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">Field</span> emailField = field(<span class="string"><span class="delimiter">'</span><span class="content">Email</span><span class="delimiter">'</span></span>, EmailField)
@@ -986,21 +1040,41 @@ type SHIFT + <span class="string"><span class="delimiter">'</span><span class="c
 emailField.should { have value(<span class="string"><span class="delimiter">'</span><span class="content">TYRO</span><span class="delimiter">'</span></span>) }</code></pre>
 </div>
 </div>
+<div class="paragraph">
+<p>You can also combine modifier keys with characters, other keys, or mouse clicks:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">import</span> <span class="include">static</span> <span class="include">sc.tyro.core.input.Key.*</span>
+
+type CTRL + <span class="string"><span class="delimiter">'</span><span class="content">a</span><span class="delimiter">'</span></span>
+type CTRL + SHIFT + <span class="string"><span class="delimiter">'</span><span class="content">z</span><span class="delimiter">'</span></span>
+type SHIFT + TAB
+
+<span class="comment">// OS-aware shortcut (COMMAND on macOS, CTRL on Linux/Windows)</span>
+withOsModifierType <span class="string"><span class="delimiter">'</span><span class="content">c</span><span class="delimiter">'</span></span>
+
+<span class="comment">// Modifier + click</span>
+(SHIFT).click(row)
+(CTRL + SHIFT).rightClick(cell)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Available <code>Key</code> constants include <code>ENTER</code>, <code>RETURN</code>, <code>TAB</code>, <code>ESCAPE</code>, <code>SPACE</code>, <code>BACK_SPACE</code>, <code>DELETE</code>, <code>INSERT</code>, <code>HOME</code>, <code>END</code>, <code>PAGE_UP</code>, <code>PAGE_DOWN</code>, <code>LEFT</code>/<code>UP</code>/<code>RIGHT</code>/<code>DOWN</code> (and <code>ARROW_*</code>), <code>F1</code>–<code>F12</code>, <code>NUMPAD0</code>–<code>NUMPAD9</code>, <code>SHIFT</code>, <code>CTRL</code>, <code>ALT</code>, <code>META</code>, and <code>COMMAND</code>.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_with_actions">With Actions</h3>
 <div class="paragraph">
-<p>Tyro offers an advanced interaction feature. It allows a functional way to interact with components.
-It&#8217;s a good way to minimize common side effects on UI tests.</p>
+<p>Semantic actions express user intent while guarding against common test flakiness by checking component state before interacting.</p>
 </div>
 <div class="sect3">
 <h4 id="check">check</h4>
 <div class="paragraph">
-<p>This action does some assertions and verifies that the component is <strong>visible</strong>, <strong>not deactivated</strong> and <strong>not already in the expected state</strong>.
-So for example, if you try to check a component already checked, an exception is thrown.</p>
+<p>Verifies that the component is <strong>visible</strong>, <strong>enabled</strong>, and <strong>not already checked</strong>, then checks it. Attempting to check an already checked component fails immediately.</p>
 </div>
 <div class="paragraph">
-<p>This action applies on <strong>Checkable</strong> components.</p>
+<p>Applies to <code>Checkable</code> components.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1010,7 +1084,7 @@ So for example, if you try to check a component already checked, an exception is
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>check &lt;<em>component</em>&gt;</strong></p>
+<p>Syntax: <code>check &lt;component&gt;</code> (accepts one or more components)</p>
 </div>
 </td>
 </tr>
@@ -1030,11 +1104,10 @@ checkBox.should { be checked }</code></pre>
 <div class="sect3">
 <h4 id="uncheck">uncheck</h4>
 <div class="paragraph">
-<p>This action does some assertions and verifies that the component is <strong>visible</strong>, <strong>not deactivated</strong> and <strong>not already in the expected state</strong>.
-So for example, if you try to uncheck a component already unchecked, an exception is thrown.</p>
+<p>Verifies that the component is <strong>visible</strong>, <strong>enabled</strong>, and <strong>currently checked</strong>, then unchecks it.</p>
 </div>
 <div class="paragraph">
-<p>This action applies on <strong>UnCheckable</strong> components.</p>
+<p>Applies to <code>UnCheckable</code> components.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1044,7 +1117,7 @@ So for example, if you try to uncheck a component already unchecked, an exceptio
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>uncheck &lt;<em>component</em>&gt;</strong></p>
+<p>Syntax: <code>uncheck &lt;component&gt;</code> (accepts one or more components)</p>
 </div>
 </td>
 </tr>
@@ -1063,12 +1136,10 @@ checkBox.should { be unchecked }</code></pre>
 <div class="sect3">
 <h4 id="fill">fill</h4>
 <div class="paragraph">
-<p>With this action you can fill a field directly without passing by the keyboard.
-This must be the preferred way to set value on a field in a form, because most of the time the validation is needed when you leave the field.
-In the case you want a validation when entering characters in the field, you must use the keyboard action "type".</p>
+<p>Sets a field&#8217;s value directly rather than simulating individual keystrokes. Prefer <code>fill</code> for standard form input; use <code>type</code> only when you specifically want to test per-keystroke behavior (such as live search or input masks).</p>
 </div>
 <div class="paragraph">
-<p>This action applies on <strong>Field</strong> Components.</p>
+<p>Applies to <code>Field</code> components.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1078,7 +1149,7 @@ In the case you want a validation when entering characters in the field, you mus
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>fill &lt;<em>field</em>&gt; with &lt;<em>value</em>&gt;</strong></p>
+<p>Syntax: <code>fill &lt;field&gt; with &lt;value&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1102,10 +1173,10 @@ emailField.should {
 <div class="sect3">
 <h4 id="clear">clear</h4>
 <div class="paragraph">
-<p>This action is used to clear a field. Here again it&#8217;s done directly without passing by the keyboard (just changing the value of the field).</p>
+<p>Clears a field&#8217;s value directly without simulating backspace keystrokes.</p>
 </div>
 <div class="paragraph">
-<p>This action applies on <strong>Field</strong> Components.</p>
+<p>Applies to <code>Clearable</code> components (all <code>Field</code> subtypes).</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1115,7 +1186,7 @@ emailField.should {
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>clear &lt;<em>field</em>&gt;</strong></p>
+<p>Syntax: <code>clear &lt;field&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1137,10 +1208,10 @@ emailField.should { be empty }</code></pre>
 <div class="sect3">
 <h4 id="set">set</h4>
 <div class="paragraph">
-<p>This is the same action as <a href="#fill">fill</a>. It&#8217;s just a better word for suite components like Range, DatePicker, ColorPicker&#8230;&#8203;</p>
+<p>Alias for <a href="#fill">fill</a> that reads more naturally for non-text inputs such as <code>RangeField</code>, <code>DateField</code>, or <code>ColorField</code>.</p>
 </div>
 <div class="paragraph">
-<p>This action applies to some <strong>Field</strong> Components.</p>
+<p>Applies to <code>Field</code> components.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1150,7 +1221,7 @@ emailField.should { be empty }</code></pre>
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>set &lt;<em>field</em>&gt; to &lt;<em>value</em>&gt;</strong></p>
+<p>Syntax: <code>set &lt;field&gt; to &lt;value&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1171,10 +1242,10 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 <div class="sect3">
 <h4 id="submit">submit</h4>
 <div class="paragraph">
-<p>This action is used to <strong>submit</strong> a form. It tries to find the expected submit button attached to the form and clicks on it if it&#8217;s available or fails if it&#8217;s not.</p>
+<p>Submits a form (in HTML5, locates the form&#8217;s submit button and clicks it, failing if none is available).</p>
 </div>
 <div class="paragraph">
-<p>This action applies on <strong>Submissible</strong> Components.</p>
+<p>Applies to <code>Submissible</code> components (such as <code>Form</code>).</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1184,7 +1255,7 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>submit &lt;<em>component</em>&gt;</strong></p>
+<p>Syntax: <code>submit &lt;component&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1199,10 +1270,10 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 <div class="sect3">
 <h4 id="reset">reset</h4>
 <div class="paragraph">
-<p>This action is used to <strong>reset</strong> a form. It tries to find the expected reset button attached to the form and clicks on it if it&#8217;s available or fails if it&#8217;s not.</p>
+<p>Resets a form (in HTML5, locates the form&#8217;s reset button and clicks it, failing if none is available).</p>
 </div>
 <div class="paragraph">
-<p>This action applies on <strong>Resettable</strong> Components.</p>
+<p>Applies to <code>Resettable</code> components (such as <code>Form</code>).</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1212,7 +1283,7 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>reset &lt;<em>component</em>&gt;</strong></p>
+<p>Syntax: <code>reset &lt;component&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1227,10 +1298,10 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 <div class="sect3">
 <h4 id="switchOn">switchOn</h4>
 <div class="paragraph">
-<p>This is the same action as <a href="#check">check</a>. It&#8217;s just a better word to suite components like Switch &#8230;&#8203;</p>
+<p>Turns a toggle switch on, verifying it is visible, enabled, and currently off (analogous to <a href="#check">check</a> for <code>Switch</code> components).</p>
 </div>
 <div class="paragraph">
-<p>This action applies on <strong>Switchable</strong> components.</p>
+<p>Applies to <code>Switchable</code> components.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1240,7 +1311,7 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>switchOn &lt;<em>component</em>&gt;</strong></p>
+<p>Syntax: <code>switchOn &lt;component&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1255,10 +1326,10 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 <div class="sect3">
 <h4 id="switchOff">switchOff</h4>
 <div class="paragraph">
-<p>This is the same action as <a href="#uncheck">uncheck</a>. It&#8217;s just a better word to suite components like Switch &#8230;&#8203;</p>
+<p>Turns a toggle switch off, verifying it is visible, enabled, and currently on (analogous to <a href="#uncheck">uncheck</a> for <code>Switch</code> components).</p>
 </div>
 <div class="paragraph">
-<p>This action applies on <strong>UnSwitchable</strong> components.</p>
+<p>Applies to <code>UnSwitchable</code> components.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1268,7 +1339,7 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>switchOff &lt;<em>component</em>&gt;</strong></p>
+<p>Syntax: <code>switchOff &lt;component&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1283,11 +1354,7 @@ range.should { have value(<span class="integer">20</span>) }</code></pre>
 <div class="sect3">
 <h4 id="select">select</h4>
 <div class="paragraph">
-<p>This action does some assertions and verifies that the item is <strong>visible</strong>, <strong>not deactivated</strong> and <strong>not already selected</strong>.
-So for example if you try to select an item already selected an exception is thrown.</p>
-</div>
-<div class="paragraph">
-<p>This action applies on <strong>Item</strong>.</p>
+<p>Selects one or more <code>Item</code> components (verifying each is visible, enabled, and not already selected), or selects items by value on a <code>Selectable</code> container via <a href="#on">on</a>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1297,7 +1364,7 @@ So for example if you try to select an item already selected an exception is thr
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>select &lt;<em>item</em>&gt;</strong></p>
+<p>Syntax: <code>select &lt;item1&gt;, &lt;item2&gt;</code> or <code>on &lt;component&gt; select &lt;value&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1305,18 +1372,15 @@ So for example if you try to select an item already selected an exception is thr
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">select myItem_1, myItem_2</code></pre>
+<pre class="CodeRay highlight"><code data-lang="groovy">select myItem_1, myItem_2
+on countryDropdown select <span class="string"><span class="delimiter">'</span><span class="content">Canada</span><span class="delimiter">'</span></span></code></pre>
 </div>
 </div>
 </div>
 <div class="sect3">
 <h4 id="unselect">unselect</h4>
 <div class="paragraph">
-<p>This action does some assertions and verifies that the item is <strong>visible</strong>, <strong>not deactivated</strong> and <strong>not already unselected</strong>.
-So for example if you try to unselect an item already unselected an exception is thrown.</p>
-</div>
-<div class="paragraph">
-<p>This action applies on <strong>Item</strong>.</p>
+<p>Unselects one or more <code>Item</code> components (verifying each is visible, enabled, and currently selected), or unselects items by value on an <code>UnSelectable</code> container (such as <code>ListBox</code>) via <a href="#on">on</a>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1326,7 +1390,7 @@ So for example if you try to unselect an item already unselected an exception is
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>unselect &lt;<em>item</em>&gt;</strong></p>
+<p>Syntax: <code>unselect &lt;item1&gt;, &lt;item2&gt;</code> or <code>on &lt;component&gt; unselect &lt;value&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1334,15 +1398,15 @@ So for example if you try to unselect an item already unselected an exception is
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">unselect myItem_1, myItem_2</code></pre>
+<pre class="CodeRay highlight"><code data-lang="groovy">unselect myItem_1, myItem_2
+on skillsListBox unselect <span class="string"><span class="delimiter">'</span><span class="content">Java</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">Groovy</span><span class="delimiter">'</span></span></code></pre>
 </div>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_on">on</h4>
+<h4 id="on">on</h4>
 <div class="paragraph">
-<p>This action is just a pass through (a function who returns the passed component).
-It&#8217;s here to improve readability of a test.</p>
+<p>A readability pass-through helper (<code>on(component)</code> returns <code>component</code>) used with container actions such as <code>select</code> and <code>unselect</code>.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -1352,7 +1416,7 @@ It&#8217;s here to improve readability of a test.</p>
 </td>
 <td class="content">
 <div class="paragraph">
-<p>Syntax is : <strong>on &lt;<em>component</em>&gt; select &lt;<em>item</em>&gt;</strong>   or    <strong>on &lt;<em>component</em>&gt; unselect &lt;<em>item</em>&gt;</strong></p>
+<p>Syntax: <code>on &lt;component&gt; select &lt;item&gt;</code> or <code>on &lt;component&gt; unselect &lt;item&gt;</code></p>
 </div>
 </td>
 </tr>
@@ -1373,7 +1437,1104 @@ language.should { have selectedItem(<span class="string"><span class="delimiter"
 </div>
 </div>
 <div class="sect1">
-<h2 id="_domain_components">Domain Components</h2>
+<h2 id="assertions-and-matchers">Assertions, Matchers &amp; Waiting</h2>
+<div class="sectionbody">
+<hr>
+<div class="paragraph">
+<p><strong>Tyro</strong> provides an expressive assertion DSL built on top of Hamcrest matchers and automatic polling, so your tests stay readable and resilient to asynchronous UI updates.</p>
+</div>
+<div class="sect2">
+<h3 id="_the_should_block">The <code>should</code> block</h3>
+<div class="paragraph">
+<p>Every Tyro <code>Component</code> has a <code>should { &#8230;&#8203; }</code> extension method. Inside a <code>should</code> block, combine:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>be &lt;state&gt;</code> — asserts a boolean component state (<code>StateMatcher</code>).</p>
+</li>
+<li>
+<p><code>have &lt;property&gt;</code> — asserts a component property or collection (<code>PropertyMatcher</code> or any Hamcrest <code>Matcher</code>).</p>
+</li>
+<li>
+<p><code>contain &lt;components&#8230;&#8203;&gt;</code> / <code>notContain &lt;components&#8230;&#8203;&gt;</code> — asserts DOM/component containment.</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">form.should {
+    be visible
+    be valid
+    contain emailField, submitButton
+    notContain cancelButton
+}
+
+emailField.should {
+    be enabled
+    be required
+    have label(<span class="string"><span class="delimiter">'</span><span class="content">Email</span><span class="delimiter">'</span></span>)
+    have placeholder(startsWith(<span class="string"><span class="delimiter">'</span><span class="content">name@</span><span class="delimiter">'</span></span>))
+    have value(not(contains(<span class="string"><span class="delimiter">'</span><span class="content"> </span><span class="delimiter">'</span></span>)))
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each assertion inside <code>should { &#8230;&#8203; }</code> is automatically polled until it passes or times out (see <a href="#waiting-and-polling">Waiting &amp; Polling</a>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_built_in_state_matchers_be">Built-in State Matchers (<code>be</code>)</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">States</th>
+<th class="tableblock halign-left valign-top">Support Interface</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>available</code>, <code>missing</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Component</code> (all)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Element exists in the DOM / does not exist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>visible</code>, <code>hidden</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Component</code> (all)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Element is visible to the user / hidden</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>enabled</code>, <code>disabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Component</code> (all)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Element can be interacted with / is disabled</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>checked</code>, <code>unchecked</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckBox</code> or <code>Radio</code> is checked / unchecked</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>empty</code>, <code>filled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EmptySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Field</code>, <code>Dropdown</code>, <code>ListBox</code>, <code>ListView</code>, <code>DataGrid</code>, or <code>DescriptionList</code> is empty / non-empty</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>focused</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FocusSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Field</code> or <code>ComboBox</code> currently holds input focus</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>valid</code>, <code>invalid</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValiditySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component passes / fails constraint validation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>required</code>, <code>optional</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RequiredSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Field is required / optional</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>readOnly</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReadOnlySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Field is read-only</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>selected</code>, <code>unselected</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SelectSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Item</code> is selected / unselected</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>inRange</code>, <code>outOfRange</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RangeSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value is within / outside <code>[min, max]</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>expanded</code>, <code>collapsed</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CollapseSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collapsible component is expanded / collapsed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on</code>, <code>off</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SwitchSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Switch</code> is turned on / off</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>low</code>, <code>high</code>, <code>optimum</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LevelSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Gauge</code> (<code>&lt;meter&gt;</code>) value is in the low, high, or optimum region</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>When a boolean state has an explicit opposite pair, prefer the semantic pair (for example, <code>be hidden</code>, <code>be disabled</code>, <code>be missing</code>, <code>be empty</code>) over <code>not(&#8230;&#8203;)</code>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_built_in_property_string_matchers_have">Built-in Property &amp; String Matchers (<code>have</code>)</h3>
+<div class="sect3">
+<h4 id="_scalar_property_matchers">Scalar property matchers</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Matcher</th>
+<th class="tableblock halign-left valign-top">Support Interface</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>label(String | Matcher)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LabelSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supports exact string or composable string matcher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>placeholder(String | Matcher)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PlaceholderSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supports exact string or composable string matcher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text(String | Matcher)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TextSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supports exact string or composable string matcher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>title(String | Matcher)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TitleSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supports exact string or composable string matcher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reference(String | Matcher)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReferenceSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">URL / <code>href</code> / <code>src</code> — supports exact string or matcher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>errorMessage(String | Matcher)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValiditySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Validation error message — supports exact string or matcher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>value(Object | Matcher)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValueSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exact value or any Hamcrest <code>Matcher&lt;?&gt;</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>minimum(Object)</code> / <code>maximum(Object)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MinimumSupport</code> / <code>MaximumSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum / maximum bound</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>length(Object)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LengthSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum character length</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>step(Object)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StepSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric / range step increment</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_composable_string_matchers_negation">Composable string matchers &amp; negation</h4>
+<div class="paragraph">
+<p>All string-based property matchers accept Tyro&#8217;s composable string matchers and <code>not(&#8230;&#8203;)</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>startsWith(String)</code></p>
+</li>
+<li>
+<p><code>endsWith(String)</code></p>
+</li>
+<li>
+<p><code>contains(String)</code></p>
+</li>
+<li>
+<p><code>matchesRegex(String)</code> / <code>matchesRegex(Pattern)</code></p>
+</li>
+<li>
+<p><code>equalToIgnoringCase(String)</code></p>
+</li>
+<li>
+<p><code>not(Matcher)</code></p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">heading(<span class="string"><span class="delimiter">'</span><span class="content">Dashboard</span><span class="delimiter">'</span></span>).should {
+    have text(startsWith(<span class="string"><span class="delimiter">'</span><span class="content">Dash</span><span class="delimiter">'</span></span>))
+    have text(equalToIgnoringCase(<span class="string"><span class="delimiter">'</span><span class="content">dashboard</span><span class="delimiter">'</span></span>))
+    have text(not(contains(<span class="string"><span class="delimiter">'</span><span class="content">Error</span><span class="delimiter">'</span></span>)))
+}
+
+emailField.should {
+    be invalid
+    have errorMessage(matchesRegex(<span class="string"><span class="delimiter">'</span><span class="content">.*valid email.*</span><span class="delimiter">'</span></span>))
+}
+
+profileLink.should {
+    have reference(endsWith(<span class="string"><span class="delimiter">'</span><span class="content">/profile</span><span class="delimiter">'</span></span>))
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_collection_size_matchers">Collection &amp; Size Matchers</h3>
+<div class="sect3">
+<h4 id="_collection_content_matchers">Collection content matchers</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Matcher</th>
+<th class="tableblock halign-left valign-top">Support Interface</th>
+<th class="tableblock halign-left valign-top">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>items(String&#8230;&#8203; | Item&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ItemSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have items('Red', 'Green', 'Blue')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>selectedItem(String | Item)</code> / <code>selectedItems(&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ItemSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have selectedItem('Canada')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>unSelectedItem(String | Item)</code> / <code>unSelectedItems(&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ItemSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have unSelectedItems('USA', 'Mexico')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>disabledItem(String | Item)</code> / <code>disabledItems(&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ItemSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have disabledItem('Archived')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>visibleItem(String | Item)</code> / <code>visibleItems(&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ItemSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have visibleItems('Active', 'Pending')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>groups(String&#8230;&#8203; | Group&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GroupSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have groups('Europe', 'Americas')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>columns(String&#8230;&#8203; | Column&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ColumnSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have columns('Name', 'Price', 'Stock')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rows(String&#8230;&#8203; | Row&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RowSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have rows('Row 1', 'Row 2')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>footerRows(String&#8230;&#8203; | Row&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FooterSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have footerRows('Total')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cells(String&#8230;&#8203; | Cell&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CellSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have cells('Widget', '$9.99', '12')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>terms(String&#8230;&#8203; | DescriptionTerm&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DescriptionList</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have terms('Host', 'Port')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>description(term, value)</code> / <code>descriptions(term, values&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DescriptionList</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have description('Port', '8080')</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_integer_size_dsl">Integer size DSL</h4>
+<div class="paragraph">
+<p>Groovy integer extension properties let you assert collection sizes fluently inside <code>should { have &#8230;&#8203; }</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">countryDropdown.should {
+    have <span class="integer">3</span>.items
+    have <span class="integer">2</span>.visibleItems
+    have <span class="integer">1</span>.disabledItems
+    have <span class="integer">1</span>.selectedItems
+    have <span class="integer">2</span>.unSelectedItems
+    have <span class="integer">0</span>.groups
+}
+
+ordersTable.should {
+    have <span class="integer">4</span>.columns
+    have <span class="integer">10</span>.rows
+    have <span class="integer">1</span>.footerRows
+}
+
+ordersTable.row(<span class="string"><span class="delimiter">'</span><span class="content">Order #1</span><span class="delimiter">'</span></span>).should {
+    have <span class="integer">4</span>.cells
+}
+
+metadataList.should {
+    have <span class="integer">2</span>.terms
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="waiting-and-polling">Waiting &amp; Polling</h3>
+<div class="paragraph">
+<p>Modern web UIs update asynchronously. Tyro automatically polls every assertion inside <code>should { &#8230;&#8203; }</code> every <strong>200 ms</strong> up to <code>TyroConfig.current().waitUntil</code> (default: <code>2.seconds</code>), swallowing transient exceptions until the condition is satisfied or the timeout expires.</p>
+</div>
+<div class="paragraph">
+<p>Use <code>Number.seconds</code> (e.g., <code>5.seconds</code>, <code>10.seconds</code>) for readable <code>Duration</code> literals:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Global / thread default</strong>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">WebBundle.init(webDriver) {
+    waitUntil = <span class="integer">5</span>.seconds
+}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Scoped override for a slow step</strong>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Tyro.withConfig({ waitUntil = <span class="integer">15</span>.seconds }) {
+    reportTable.should { be visible; have <span class="integer">50</span>.rows }
+}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Explicit <code>waitUntil</code> for arbitrary conditions</strong>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="comment">// Wait for a boolean condition</span>
+waitUntil({ browser().title == <span class="string"><span class="delimiter">'</span><span class="content">Dashboard</span><span class="delimiter">'</span></span> }, <span class="integer">5</span>.seconds)
+
+<span class="comment">// Wait for a value to satisfy any Hamcrest matcher</span>
+waitUntil({ browser().url }, endsWith(<span class="string"><span class="delimiter">'</span><span class="content">/dashboard</span><span class="delimiter">'</span></span>), <span class="integer">5</span>.seconds)</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_standalone_hamcrest_usage">Standalone Hamcrest Usage</h3>
+<div class="paragraph">
+<p>Outside of <code>should { &#8230;&#8203; }</code>, every Tyro matcher is also a standard Hamcrest <code>Matcher</code> available via <code>sc.tyro.core.hamcrest.Matchers</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">import</span> <span class="include">static</span> <span class="include">org.hamcrest.MatcherAssert.assertThat</span>
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">org.hamcrest.Matchers.is</span>
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">sc.tyro.core.hamcrest.Matchers.*</span>
+
+assertThat(submitButton, is(visible()))
+assertThat(submitButton, has(text(<span class="string"><span class="delimiter">'</span><span class="content">Submit</span><span class="delimiter">'</span></span>)))</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="extending-tyro">Extending Tyro: Custom Components, Matchers &amp; Bundles</h2>
+<div class="sectionbody">
+<hr>
+<div class="paragraph">
+<p>This section is for developers building <strong>custom UI components</strong> (for an internal design system, a component library like Material/Bootstrap/Prime, or reusable application widgets), <strong>custom matchers</strong>, or <strong>reusable Tyro bundles</strong>.</p>
+</div>
+<div class="sect2">
+<h3 id="_architecture_overview">Architecture overview</h3>
+<div class="paragraph">
+<p>Tyro separates UI semantics from browser automation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code>┌──────────────────────────────────────────────────────────┐
+│  Your Tests  (import static sc.tyro.core.Tyro.*)         │
+└───────────────────────────┬──────────────────────────────┘
+                            │ uses Domain Components, Actions &amp; Matchers
+┌───────────────────────────▼──────────────────────────────┐
+│  tyro-core  (100% WebDriver-independent)                 │
+│  • Component, Button, Field, DataGrid, Switch, ...       │
+│  • Support interfaces (CheckSupport, TextSupport, ...)   │
+│  • StateMatcher, PropertyMatcher, Wait, TyroConfig       │
+│  • Provider, Identifiers, ScreenshotProvider interfaces  │
+└───────────────────────────┬──────────────────────────────┘
+                            │ implemented by
+┌───────────────────────────▼──────────────────────────────┐
+│  tyro-web  (Selenium WebDriver adapter)                  │
+│  • SeleniumProvider, WebIdentifiers, @CssIdentifier      │
+│  • WebBundle + built-in HTML5 bundle (sc.tyro.bundle.*)  │
+└───────────────────────────▲──────────────────────────────┘
+                            │ extended by
+┌───────────────────────────┴──────────────────────────────┐
+│  Your Custom Bundle  (e.g. com.acme.tyro.*)              │
+│  • Custom Components (@CssIdentifier / custom @Identifier)│
+│  • Custom Support Interfaces &amp; Matchers                  │
+│  • Bundle initializer (addPackages / scan)               │
+└──────────────────────────────────────────────────────────┘</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Because <code>tyro-core</code> has zero Selenium dependencies, your domain abstractions and matchers remain decoupled from the underlying automation engine.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_creating_custom_components">Creating custom components</h3>
+<div class="paragraph">
+<p>There are two common ways to create a custom component:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Implement an existing Tyro domain abstraction</strong> (e.g., extend <code>Switch</code>, <code>Dropdown</code>, <code>DataGrid</code>, <code>Button</code>, or <code>Field</code>) so your widget works seamlessly with all built-in Tyro actions, factories, and matchers.</p>
+</li>
+<li>
+<p><strong>Extend <code>Component</code> directly</strong> when modeling a brand-new widget (e.g., an <code>AlertBanner</code>, <code>DateRangePicker</code>, or <code>ModalDialog</code>) or a composite page component.</p>
+</li>
+</ol>
+</div>
+<div class="sect3">
+<h4 id="_example_1_implementing_an_existing_domain_component_switch">Example 1: Implementing an existing domain component (<code>Switch</code>)</h4>
+<div class="paragraph">
+<p>Suppose your design system renders toggle switches as <code>&lt;div class="acme-switch" role="switch" aria-checked="true"&gt;</code> with a nested <code>&lt;span class="acme-switch-label"&gt;</code>. By extending <code>sc.tyro.core.component.Switch</code>, you automatically inherit <code>SwitchSupport</code>, <code>Switchable</code>, <code>UnSwitchable</code>, and <code>LabelSupport</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro.component
+
+<span class="keyword">import</span> <span class="include">sc.tyro.core.component.Switch</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.CssIdentifier</span>
+
+<span class="annotation">@CssIdentifier</span>(<span class="string"><span class="delimiter">'</span><span class="content">.acme-switch[role=&quot;switch&quot;]</span><span class="delimiter">'</span></span>)
+<span class="type">class</span> <span class="class">AcmeSwitch</span> <span class="directive">extends</span> Switch {
+
+    <span class="annotation">@Override</span>
+    <span class="type">boolean</span> on() {
+        provider.check(id(), <span class="string"><span class="delimiter">&quot;</span><span class="content">it.getAttribute('aria-checked') === 'true'</span><span class="delimiter">&quot;</span></span>)
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="predefined-type">String</span> label() {
+        provider.eval(id(), <span class="string"><span class="delimiter">&quot;</span><span class="content">it.querySelector('.acme-switch-label')?.textContent?.trim() || ''</span><span class="delimiter">&quot;</span></span>)
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With just those two methods, tests can immediately use the full Tyro DSL:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Switch darkMode = findByLabel(<span class="string"><span class="delimiter">'</span><span class="content">Dark mode</span><span class="delimiter">'</span></span>, Switch)
+darkMode.should { be off }
+switchOn darkMode
+darkMode.should { be on }</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_example_2_building_a_composite_component_with_a_custom_capability">Example 2: Building a composite component with a custom capability</h4>
+<div class="paragraph">
+<p>For a domain-specific widget like a notification banner (<code>&lt;div class="acme-alert" data-severity="warning"&gt;</code>), define a small support interface and extend <code>Component</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro.component
+
+<span class="keyword">import</span> <span class="include">sc.tyro.core.By</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.component.Button</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.component.Component</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.support.property.TextSupport</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.CssIdentifier</span>
+
+<span class="type">interface</span> SeveritySupport {
+    <span class="predefined-type">String</span> severity()
+}
+
+<span class="annotation">@CssIdentifier</span>(<span class="string"><span class="delimiter">'</span><span class="content">.acme-alert</span><span class="delimiter">'</span></span>)
+<span class="type">class</span> <span class="class">AlertBanner</span> <span class="directive">extends</span> <span class="predefined-type">Component</span> <span class="directive">implements</span> TextSupport, SeveritySupport {
+
+    <span class="annotation">@Override</span>
+    <span class="predefined-type">String</span> text() {
+        provider.eval(id(), <span class="string"><span class="delimiter">&quot;</span><span class="content">it.querySelector('.acme-alert-message')?.textContent?.trim() || ''</span><span class="delimiter">&quot;</span></span>)
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="predefined-type">String</span> severity() {
+        provider.eval(id(), <span class="string"><span class="delimiter">&quot;</span><span class="content">it.dataset.severity || 'info'</span><span class="delimiter">&quot;</span></span>)
+    }
+
+    <span class="predefined-type">Button</span> dismissButton() {
+        provider.find(sc.tyro.bundle.html5.Button, By.expression(<span class="string"><span class="delimiter">&quot;</span><span class="content">#</span><span class="inline"><span class="inline-delimiter">${</span>id()<span class="inline-delimiter">}</span></span><span class="content"> button.acme-alert-close</span><span class="delimiter">&quot;</span></span>))
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_rules_mechanics_to_know">Rules &amp; mechanics to know</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><strong><code>@CssIdentifier</code> on concrete classes</strong>: Place <code>@CssIdentifier('&#8230;&#8203;')</code> directly on every concrete component class. While <code>WebIdentifiers</code> falls back to inherited annotations, <code>SeleniumProvider</code> inspects <code>declaredAnnotations</code> when collecting CSS selectors for <code>findAll(Class)</code>.</p>
+</li>
+<li>
+<p><strong>No-arg constructor</strong>: Every component must have a no-argument constructor (Groovy&#8217;s default constructor is sufficient).</p>
+</li>
+<li>
+<p><strong>Groovy <code>as</code> casting (<code>Component.asType(Class)</code>)</strong>: Casting with <code>$('#banner') as AlertBanner</code> instantiates the target class via <code>clazz.metaClass.invokeConstructor()</code> (so even non-static Groovy inner classes defined inside tests work) and copies <code>provider</code> and <code>meta</code>. On first access to <code>id()</code> or any DOM query, <code>CachedMetaData</code> validates that the DOM element matches the target class&#8217;s <code>@Identifier</code> expression and throws a <code>ComponentException</code> if it does not.</p>
+</li>
+<li>
+<p><strong>Querying the DOM through <code>provider</code></strong>: Inside component methods, use the protected <code>provider</code> field and <code>id()</code>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>provider.eval(id(), jsExpr)</code> — evaluates a JS expression where <code>it</code> is <code>document.getElementById(id())</code>.</p>
+</li>
+<li>
+<p><code>provider.check(id(), jsExpr)</code> — evaluates a boolean JS expression with <code>it</code>.</p>
+</li>
+<li>
+<p><code>provider.find(SubType, By.expression(&#8230;&#8203;))</code> / <code>provider.findAll(SubType, By.expression(&#8230;&#8203;))</code> — locates child components.</p>
+</li>
+<li>
+<p><code>provider.runScript(js)</code> / <code>provider.getJson(js)</code> — runs arbitrary JS or parses a JSON result.</p>
+</li>
+<li>
+<p><code>provider.registerScripts(String&#8230;&#8203; scripts)</code> — registers helper JS snippets that are automatically re-injected after page navigations.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_support_interfaces_reference">Support interfaces reference</h3>
+<div class="paragraph">
+<p>Implementing Tyro&#8217;s support interfaces plugs your custom components directly into built-in factories, actions, and matchers — no custom matcher code required.</p>
+</div>
+<div class="sect3">
+<h4 id="_action_interfaces_sc_tyro_core_support">Action interfaces (<code>sc.tyro.core.support</code>)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface</th>
+<th class="tableblock halign-left valign-top">Required methods / peers</th>
+<th class="tableblock halign-left valign-top">Unlocks in DSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Checkable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>CheckSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>check component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UnCheckable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>CheckSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>uncheck component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Switchable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>SwitchSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>switchOn component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UnSwitchable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>SwitchSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>switchOff component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Selectable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>ItemSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on component select 'val'</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UnSelectable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marker (pair with <code>ItemSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on component unselect 'val'</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CustomSelectable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean selectSelf()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Custom selection hook called by <code>select(Item&#8230;&#8203;)</code> before falling back to <code>withOsModifierClickOn</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Clearable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void clear()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>clear component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Resettable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void reset()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reset component</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Submissible</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>void submit()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>submit component</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_state_support_interfaces_sc_tyro_core_support_state">State support interfaces (<code>sc.tyro.core.support.state</code>)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface</th>
+<th class="tableblock halign-left valign-top">Methods</th>
+<th class="tableblock halign-left valign-top">Unlocks in <code>should { be &#8230;&#8203; }</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean checked()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>checked</code>, <code>unchecked</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CollapseSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean collapsed()</code>, <code>boolean expanded()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>collapsed</code>, <code>expanded</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EmptySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean empty()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>empty</code>, <code>filled</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FocusSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean focused()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>focused</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LevelSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean low()</code>, <code>boolean high()</code>, <code>boolean optimum()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>low</code>, <code>high</code>, <code>optimum</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RangeSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean inRange()</code> (+ <code>MaximumSupport</code>, <code>MinimumSupport</code>, <code>StepSupport</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>inRange</code>, <code>outOfRange</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReadOnlySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean readOnly()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>readOnly</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RequiredSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean required()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>required</code>, <code>optional</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SelectSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean selected()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>selected</code>, <code>unselected</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SwitchSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean on()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>on</code>, <code>off</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValiditySupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>boolean valid()</code>, <code>String errorMessage()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>valid</code>, <code>invalid</code>, plus <code>have errorMessage(&#8230;&#8203;)</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_property_support_interfaces_sc_tyro_core_support_property">Property support interfaces (<code>sc.tyro.core.support.property</code>)</h4>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Interface</th>
+<th class="tableblock halign-left valign-top">Methods</th>
+<th class="tableblock halign-left valign-top">Unlocks in DSL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TextSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String text()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have text(&#8230;&#8203;)</code>, <code>findByText(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LabelSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String label()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have label(&#8230;&#8203;)</code>, <code>findByLabel(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>PlaceholderSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String placeholder()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have placeholder(&#8230;&#8203;)</code>, <code>findByLabel(&#8230;&#8203;)</code> fallback</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>TitleSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String title()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have title(&#8230;&#8203;)</code>, <code>findByTitle(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValueSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Object value()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have value(&#8230;&#8203;)</code>, <code>findByValue(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ReferenceSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String reference()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have reference(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MinimumSupport</code> / <code>MaximumSupport</code> / <code>StepSupport</code> / <code>LengthSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Object minimum()</code> / <code>maximum()</code> / <code>step()</code> / <code>length()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have minimum(&#8230;&#8203;)</code>, <code>maximum(&#8230;&#8203;)</code>, <code>step(&#8230;&#8203;)</code>, <code>length(&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ItemSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>List&lt;Item&gt; items()</code>, <code>Item item(String)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have items(&#8230;&#8203;)</code>, <code>selectedItem(s)</code>, <code>unSelectedItem(s)</code>, <code>disabledItem(s)</code>, <code>visibleItem(s)</code>, <code>N.items</code>, <code>N.selectedItems</code>, etc.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GroupSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>List&lt;Group&gt; groups()</code>, <code>Group group(String)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have groups(&#8230;&#8203;)</code>, <code>N.groups</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ColumnSupport</code> / <code>RowSupport</code> / <code>FooterSupport</code> / <code>CellSupport</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>columns()</code>, <code>rows()</code>, <code>footerRows()</code>, <code>cells()</code> (+ single lookup)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>have columns(&#8230;&#8203;)</code>, <code>rows(&#8230;&#8203;)</code>, <code>footerRows(&#8230;&#8203;)</code>, <code>cells(&#8230;&#8203;)</code>, <code>N.columns</code>, <code>N.rows</code>, <code>N.footerRows</code>, <code>N.cells</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_writing_custom_matchers">Writing custom matchers</h3>
+<div class="paragraph">
+<p>When your custom components introduce domain states or properties not covered by the built-in support interfaces, create custom matchers by extending Tyro&#8217;s Hamcrest base classes.</p>
+</div>
+<div class="sect3">
+<h4 id="_custom_statematcher_for_should_be">Custom <code>StateMatcher</code> (for <code>should { be &#8230;&#8203; }</code>)</h4>
+<div class="paragraph">
+<p>Extend <code>sc.tyro.core.hamcrest.StateMatcher&lt;T&gt;</code> (which extends Hamcrest&#8217;s <code>TypeSafeDiagnosingMatcher&lt;T&gt;</code>):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro.matcher
+
+<span class="keyword">import</span> <span class="include">com.acme.tyro.component.SeveritySupport</span>
+<span class="keyword">import</span> <span class="include">org.hamcrest.Description</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.hamcrest.StateMatcher</span>
+
+<span class="type">class</span> <span class="class">CriticalSeverityMatcher</span> <span class="directive">extends</span> StateMatcher&lt;SeveritySupport&gt; {
+
+    CriticalSeverityMatcher() {
+        <span class="local-variable">super</span>(SeveritySupport)
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="directive">protected</span> <span class="type">boolean</span> matchesSafely(SeveritySupport component, Description mismatchDescription) {
+        <span class="predefined-type">String</span> actual = component.severity()
+        <span class="keyword">if</span> (<span class="string"><span class="delimiter">'</span><span class="content">critical</span><span class="delimiter">'</span></span> == actual) {
+            <span class="keyword">return</span> <span class="predefined-constant">true</span>
+        }
+        mismatchDescription.appendText(<span class="string"><span class="delimiter">&quot;</span><span class="content">severity was </span><span class="delimiter">&quot;</span></span>).appendValue(actual)
+        <span class="keyword">return</span> <span class="predefined-constant">false</span>
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="type">void</span> describeTo(Description description) {
+        description.appendText(<span class="string"><span class="delimiter">&quot;</span><span class="content">a component with critical severity</span><span class="delimiter">&quot;</span></span>)
+    }
+}</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>Component.be(Class&lt;StateMatcher&gt;)</code> instantiates the matcher via <code>matcher.getDeclaredConstructor().newInstance()</code>. Always provide a public <strong>no-argument constructor</strong> on every <code>StateMatcher</code> subclass.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_custom_propertymatcher_stringpropertymatcher_for_should_have">Custom <code>PropertyMatcher</code> &amp; <code>StringPropertyMatcher</code> (for <code>should { have &#8230;&#8203; }</code>)</h4>
+<div class="paragraph">
+<p>For string properties that should support both exact strings and composable matchers (<code>startsWith</code>, <code>contains</code>, <code>matchesRegex</code>, <code>not(&#8230;&#8203;)</code>), extend <code>sc.tyro.core.hamcrest.matcher.property.StringPropertyMatcher&lt;S&gt;</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro.matcher
+
+<span class="keyword">import</span> <span class="include">com.acme.tyro.component.SeveritySupport</span>
+<span class="keyword">import</span> <span class="include">org.hamcrest.Matcher</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.hamcrest.matcher.property.StringPropertyMatcher</span>
+
+<span class="type">class</span> <span class="class">SeverityMatcher</span> <span class="directive">extends</span> StringPropertyMatcher&lt;SeveritySupport&gt; {
+
+    SeverityMatcher(<span class="predefined-type">String</span> expected) {
+        <span class="local-variable">super</span>(SeveritySupport, expected)
+    }
+
+    SeverityMatcher(<span class="predefined-type">Matcher</span>&lt;? <span class="local-variable">super</span> <span class="predefined-type">String</span>&gt; expected) {
+        <span class="local-variable">super</span>(SeveritySupport, expected)
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="directive">protected</span> <span class="predefined-type">String</span> actualValue(SeveritySupport item) {
+        item.severity()
+    }
+
+    <span class="annotation">@Override</span>
+    <span class="directive">protected</span> <span class="predefined-type">String</span> propertyName() {
+        <span class="string"><span class="delimiter">'</span><span class="content">severity</span><span class="delimiter">'</span></span>
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>For collection properties (order-independent multiset comparison), extend <code>sc.tyro.core.hamcrest.matcher.property.CollectionPropertyMatcher&lt;S, E&gt;</code> and implement <code>actualElements(S)</code>, <code>elementLabel(E)</code>, and <code>propertyName()</code>.</p>
+</div>
+<div class="paragraph">
+<p>For general non-string properties, extend <code>sc.tyro.core.hamcrest.PropertyMatcher&lt;S&gt;</code> directly.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_two_critical_matcher_pitfalls">Two critical matcher pitfalls</h4>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Hamcrest <code>TypeSafeMatcher</code> type erasure</strong>: Generic subclasses of <code>PropertyMatcher&lt;S&gt;</code> or <code>StateMatcher&lt;S&gt;</code> <strong>must</strong> pass the concrete <code>Class&lt;S&gt;</code> to <code>super(expectedType)</code> (as shown above). Otherwise, Hamcrest&#8217;s reflective type lookup erases <code>S</code> to <code>Object</code> at runtime.</p>
+</li>
+<li>
+<p><strong>Stateless retry safety</strong>: <code>Wait.waitUntil</code> re-evaluates your matcher every 200 ms until timeout, and callers may reuse a matcher across multiple components. Keep expected values immutable (defensively copy collections) and <strong>never</strong> cache per-component evaluation results in instance fields.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_exposing_your_custom_dsl">Exposing your custom DSL</h4>
+<div class="paragraph">
+<p>Group your custom factories, state matcher classes, and property matcher methods in a single static facade class — mirroring <code>sc.tyro.core.Tyro</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro
+
+<span class="keyword">import</span> <span class="include">com.acme.tyro.component.AlertBanner</span>
+<span class="keyword">import</span> <span class="include">com.acme.tyro.matcher.CriticalSeverityMatcher</span>
+<span class="keyword">import</span> <span class="include">com.acme.tyro.matcher.SeverityMatcher</span>
+<span class="keyword">import</span> <span class="include">org.hamcrest.Matcher</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.Tyro</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.hamcrest.PropertyMatcher</span>
+
+<span class="type">class</span> <span class="class">AcmeDsl</span> {
+    <span class="directive">static</span> <span class="directive">final</span> <span class="predefined-type">Class</span> critical = CriticalSeverityMatcher
+
+    <span class="directive">static</span> PropertyMatcher severity(<span class="predefined-type">String</span> expected) {
+        <span class="keyword">new</span> SeverityMatcher(expected)
+    }
+
+    <span class="directive">static</span> PropertyMatcher severity(<span class="predefined-type">Matcher</span>&lt;? <span class="local-variable">super</span> <span class="predefined-type">String</span>&gt; expected) {
+        <span class="keyword">new</span> SeverityMatcher(expected)
+    }
+
+    <span class="directive">static</span> AlertBanner alertBanner(<span class="predefined-type">String</span> text) {
+        Tyro.findByText(text, AlertBanner)
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Tests then combine Tyro&#8217;s DSL with yours seamlessly:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">import</span> <span class="include">static</span> <span class="include">sc.tyro.core.Tyro.*</span>
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">com.acme.tyro.AcmeDsl.*</span>
+
+alertBanner(<span class="string"><span class="delimiter">'</span><span class="content">Disk almost full</span><span class="delimiter">'</span></span>).should {
+    be visible
+    be critical
+    have severity(<span class="string"><span class="delimiter">'</span><span class="content">critical</span><span class="delimiter">'</span></span>)
+    have text(contains(<span class="string"><span class="delimiter">'</span><span class="content">Disk</span><span class="delimiter">'</span></span>))
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_packaging_registering_a_bundle">Packaging &amp; registering a bundle</h3>
+<div class="sect3">
+<h4 id="_registering_your_component_package">Registering your component package</h4>
+<div class="paragraph">
+<p>To make your custom components discoverable by <code>findAll(&#8230;&#8203;)</code> and semantic factories (<code>button(&#8230;&#8203;)</code>, <code>field(&#8230;&#8203;)</code>, <code>findByLabel(&#8230;&#8203;)</code>, etc.), add your package(s) during configuration:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">WebBundle.init(webDriver) {
+    addPackages <span class="string"><span class="delimiter">'</span><span class="content">com.acme.tyro.component</span><span class="delimiter">'</span></span>
+    waitUntil = <span class="integer">5</span>.seconds
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Under the hood, <code>TyroConfig.scan(&#8230;&#8203;)</code> (replaces packages) and <code>TyroConfig.addPackages(&#8230;&#8203;)</code> (appends packages) scan for every concrete, non-abstract <code>Component</code> subclass annotated with an <code>@Identifier</code> annotation.</p>
+</div>
+<div class="paragraph">
+<p>If you publish a reusable bundle library for multiple teams, wrap initialization in your own bundle class:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro
+
+<span class="keyword">import</span> <span class="include">org.openqa.selenium.WebDriver</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.TyroConfig</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.WebBundle</span>
+
+<span class="type">class</span> <span class="class">AcmeBundle</span> {
+    <span class="directive">static</span> TyroConfig init(WebDriver webDriver,
+                           <span class="annotation">@DelegatesTo</span>(value = TyroConfig, strategy = Closure.DELEGATE_FIRST) Closure customizer = <span class="predefined-constant">null</span>) {
+        WebBundle.init(webDriver) {
+            addPackages <span class="string"><span class="delimiter">'</span><span class="content">com.acme.tyro.component</span><span class="delimiter">'</span></span>
+            <span class="keyword">if</span> (customizer != <span class="predefined-constant">null</span>) {
+                customizer.delegate = delegate
+                customizer.resolveStrategy = Closure.DELEGATE_FIRST
+                customizer.call()
+            }
+        }
+    }
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_custom_identifier_annotations">Custom <code>@Identifier</code> annotations</h4>
+<div class="paragraph">
+<p>If your frontend uses a custom identification convention (for example, <code>data-testid</code>), you can define your own identifier annotation meta-annotated with <code>@sc.tyro.core.Identifier</code> and register a JS predicate factory in <code>WebIdentifiers.factories</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">package</span> com.acme.tyro
+
+<span class="keyword">import</span> <span class="include">groovy.json.JsonOutput</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.core.Identifier</span>
+<span class="keyword">import</span> <span class="include">sc.tyro.web.internal.WebIdentifiers</span>
+
+<span class="keyword">import</span> <span class="include">java.lang.annotation.ElementType</span>
+<span class="keyword">import</span> <span class="include">java.lang.annotation.Retention</span>
+<span class="keyword">import</span> <span class="include">java.lang.annotation.RetentionPolicy</span>
+<span class="keyword">import</span> <span class="include">java.lang.annotation.Target</span>
+
+<span class="annotation">@Identifier</span>
+<span class="annotation">@Retention</span>(<span class="predefined-type">RetentionPolicy</span>.RUNTIME)
+<span class="annotation">@Target</span>(<span class="predefined-type">ElementType</span>.TYPE)
+<span class="annotation">@interface</span> TestId {
+    <span class="predefined-type">String</span> value()
+}
+
+<span class="comment">// Register during bundle init (before package scanning runs):</span>
+WebIdentifiers.factories[TestId] = { TestId ann -&gt;
+    <span class="string"><span class="delimiter">&quot;</span><span class="content">it.getAttribute('data-testid') === </span><span class="inline"><span class="inline-delimiter">${</span>JsonOutput.toJson(ann.value())<span class="inline-delimiter">}</span></span><span class="delimiter">&quot;</span></span>
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_custom_provider_or_screenshotprovider">Custom <code>Provider</code> or <code>ScreenshotProvider</code></h4>
+<div class="paragraph">
+<p>To integrate Tyro with a non-Selenium driver or custom screenshot storage:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Implement <code>sc.tyro.core.ScreenshotProvider</code> (<code>void takeScreenshot(String name, Component component)</code>) and assign it in <code>Tyro.configure { screenshotProvider = &#8230;&#8203; }</code>.</p>
+</li>
+<li>
+<p>Implement <code>sc.tyro.core.Provider</code> (element lookup, interactions, visibility/enabled checks, navigation, windows, script execution) and <code>sc.tyro.core.Identifiers</code>, then wire them in <code>Tyro.configure { provider = &#8230;&#8203;; identifiers = &#8230;&#8203;; scan &#8230;&#8203; }</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="domain-components">Domain Components</h2>
 <div class="sectionbody">
 <hr>
 <div class="paragraph">
@@ -1406,7 +2567,7 @@ With them, you have the most useful components to write a UI test.</p>
     have not(title(<span class="string"><span class="delimiter">'</span><span class="content">Deprecated</span><span class="delimiter">'</span></span>))
 }
 
-field.should {
+heading.should {
     have text(not(contains(<span class="string"><span class="delimiter">'</span><span class="content">Error</span><span class="delimiter">'</span></span>)))
 }</code></pre>
 </div>
@@ -1480,8 +2641,7 @@ like searching for a query at a search engine, or to interact with dialog boxes,
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>checkBox</strong> is a small box that, when selected by the user, shows that a particular feature has been enabled
-  or a particular option chosen. Check boxes are commonly used when more than one option may need to be selected.
+A <strong>checkBox</strong> is a small box that, when selected by the user, shows that a particular feature has been enabled or a particular option chosen. Check boxes are commonly used when more than one option may need to be selected.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Oxford dictionaries definition
@@ -1508,8 +2668,18 @@ a <strong>checkBox</strong> is a small box that, when selected by the user, show
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">unchecked</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uncheck">uncheck</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
 </table>
@@ -1547,12 +2717,8 @@ checkbox_3.should {
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>radio button</strong> allows the user to choose only one of a predefined set of options. Radio buttons are
-arranged in groups of two or more and displayed on screen as, for example, a list of circular holes that can contain
-white space (for unselected) or a dot (for selected). Each radio button is normally accompanied by a label describing
-the choice that the radio button represents.
-The choices are mutually exclusive; when the user selects a radio button, any previously selected radio button in the
-same group becomes deselected (making it so only one can be selected).
+A <strong>radio button</strong> allows the user to choose only one of a predefined set of options. Radio buttons are arranged in groups of two or more and displayed on screen as, for example, a list of circular holes that can contain white space (for unselected) or a dot (for selected). Each radio button is normally accompanied by a label describing the choice that the radio button represents.
+The choices are mutually exclusive; when the user selects a radio button, any previously selected radio button in the same group becomes deselected (making it so only one can be selected).
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -1579,6 +2745,16 @@ same group becomes deselected (making it so only one can be selected).
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">unchecked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
@@ -1610,6 +2786,71 @@ radio_3.should {
 </div>
 </div>
 <div class="sect2">
+<h3 id="_switch">Switch</h3>
+<div class="paragraph">
+<p><em>Definition</em>: a <strong>switch</strong> is a toggle control that lets the user turn a single setting on or off.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">States</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+<th class="tableblock halign-left valign-top">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">on</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#switchOn">switchOn</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">off</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#switchOff">switchOff</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>HTML5 has no native <code>&lt;switch&gt;</code> element; <code>Switch</code> is provided as a core domain abstraction for custom design-system toggles (see <a href="#extending-tyro">Extending Tyro: Custom Components, Matchers &amp; Bundles</a> for a complete custom <code>Switch</code> implementation).</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong><em>Usage</em></strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Switch darkTheme = findByLabel(<span class="string"><span class="delimiter">'</span><span class="content">Dark theme</span><span class="delimiter">'</span></span>, Switch)
+darkTheme.should {
+    be visible
+    be off
+    have label(<span class="string"><span class="delimiter">'</span><span class="content">Dark theme</span><span class="delimiter">'</span></span>)
+}
+
+switchOn darkTheme
+darkTheme.should { be on }
+
+switchOff darkTheme
+darkTheme.should { be off }</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_dropdown">Dropdown</h3>
 <div class="imageblock">
 <div class="content">
@@ -1618,9 +2859,7 @@ radio_3.should {
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>dropdown</strong> allows the user to choose one value from a list. When a dropdown is inactive, it displays a
-single value. When activated, it displays (drops down) a list of values, that can be eventually grouped by a theme, from which the user may select one.
-When the user selects a new value, the control reverts to its inactive state, displaying the selected value.
+A <strong>dropdown</strong> allows the user to choose one value from a list. When a dropdown is inactive, it displays a single value. When activated, it displays (drops down) a list of values, optionally grouped by a theme, from which the user may select one. When the user selects a new value, the control reverts to its inactive state, displaying the selected value.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -1641,18 +2880,28 @@ When the user selects a new value, the control reverts to its inactive state, di
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">select</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">selectedItem</p></td>
 <td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">groups</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -1668,7 +2917,7 @@ When the user selects a new value, the control reverts to its inactive state, di
     have <span class="integer">2</span>.items
     have items(<span class="string"><span class="delimiter">'</span><span class="content">EN</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">FR</span><span class="delimiter">'</span></span>)
     have selectedItem(<span class="string"><span class="delimiter">'</span><span class="content">EN</span><span class="delimiter">'</span></span>)
-    <span class="integer">0</span>.groups
+    have <span class="integer">0</span>.groups
 }</code></pre>
 </div>
 </div>
@@ -1734,14 +2983,14 @@ os.group(<span class="string"><span class="delimiter">'</span><span class="conte
 </div>
 <div class="sect2">
 <h3 id="_listbox">ListBox</h3>
-<div class="paragraph">
-<p><span class="image"><img src="images/components/ListBox.png" alt="ListBox"></span></p>
+<div class="imageblock">
+<div class="content">
+<img src="images/components/ListBox.png" alt="ListBox">
+</div>
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>listBox</strong> allows the user to select one or more items from a list contained within a static, multiple line
-text box. The user clicks inside the box on an item to select it, sometimes in combination with the ⇧ Shift or Ctrl
-in order to make multiple selections. "Control-clicking" an item that has already been selected, unselects it.
+A <strong>listBox</strong> allows the user to select one or more items from a list contained within a static, multi-line box. The user clicks inside the box on an item to select it, sometimes in combination with Shift or Ctrl in order to make multiple selections. Control-clicking an item that has already been selected unselects it.
 </blockquote>
 <div class="attribution">
 &#8212; Wikipedia definition
@@ -1762,23 +3011,33 @@ in order to make multiple selections. "Control-clicking" an item that has alread
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">select</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#unselect">unselect</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">selectedItems</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">visibleItems</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">groups</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -1802,11 +3061,13 @@ cities.item(<span class="string"><span class="delimiter">'</span><span class="co
 </div>
 <div class="sect2">
 <h3 id="_listview">ListView</h3>
-<div class="paragraph">
-<p><span class="image"><img src="images/components/ListView.png" alt="ListView"></span></p>
+<div class="imageblock">
+<div class="content">
+<img src="images/components/ListView.png" alt="ListView">
+</div>
 </div>
 <div class="paragraph">
-<p><em>Definition</em>: a <strong>listView</strong> allows the user to display items in a list format (with bullet points or numbers, indentation,&#8230;&#8203;).</p>
+<p><em>Definition</em>: a <strong>listView</strong> allows the user to display items in a list format (with bullet points or numbers, indentation, &#8230;&#8203;).</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1823,8 +3084,13 @@ cities.item(<span class="string"><span class="delimiter">'</span><span class="co
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
+<td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -2039,22 +3305,27 @@ Form elements are filled with different types of input elements, checkboxes, rad
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#fill">fill</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">placeholder</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#clear">clear</a></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">focused</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">readOnly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">placeholder</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">required</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">value</p></td>
+<td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
@@ -2082,14 +3353,14 @@ Form elements are filled with different types of input elements, checkboxes, rad
 </td>
 <td class="content">
 <div class="paragraph">
-<p><strong>All following types of fields inherit these states, properties and actions.</strong></p>
+<p><strong>All following types of fields inherit these states, properties, and actions.</strong></p>
 </div>
 </td>
 </tr>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_textfield_and_all_its_variations_emailfield_passwordfield_urlfield_searchfield">TextField and all its variations (EmailField, PasswordField, URLField, SearchField)</h4>
+<h4 id="_textfield_and_its_variations_emailfield_passwordfield_urlfield_searchfield">TextField and its variations (EmailField, PasswordField, URLField, SearchField)</h4>
 <div class="imageblock">
 <div class="content">
 <img src="images/components/TextField.png" alt="TextField">
@@ -2097,9 +3368,8 @@ Form elements are filled with different types of input elements, checkboxes, rad
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>textfield</strong> allows the user to enter text information to be used by the program.
-It can be a single-line text box when only one line of input is required, and a multi-lines text box if more than one line
-of input may be required.
+A <strong>textfield</strong> allows the user to enter text information to be used by the program.
+It can be a single-line text box when only one line of input is required, and a multi-line text box if more than one line of input may be required.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -2192,9 +3462,9 @@ of input may be required.
 </div>
 </div>
 <div class="sect3">
-<h4 id="_other_fields_colorfield_datetimefield_monthfield_weekfield_timefield_phonefield">Other fields (ColorField, DateTimeField, MonthField, WeekField, TimeField, PhoneField)</h4>
+<h4 id="_other_fields_colorfield_datetimefield_filefield_monthfield_phonefield_timefield_weekfield">Other fields (ColorField, DateTimeField, FileField, MonthField, PhoneField, TimeField, WeekField)</h4>
 <div class="paragraph">
-<p>No specific states, properties or actions for these.</p>
+<p>These fields inherit all base <code>Field</code> states, properties, and actions. Concrete HTML5 implementations may also expose technology-specific properties (for example, <code>InputTypeFile</code> provides <code>accept()</code>, <code>multiple()</code>, and <code>files()</code>, and <code>InputTypeTel</code> provides <code>pattern()</code>).</p>
 </div>
 </div>
 </div>
@@ -2202,7 +3472,7 @@ of input may be required.
 <h3 id="_panel">Panel</h3>
 <div class="quoteblock">
 <blockquote>
-a <strong>panel</strong> is a particular arrangement of information grouped together for presentation to the user.
+A <strong>panel</strong> is a particular arrangement of information grouped together for presentation to the user.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -2229,6 +3499,19 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p><strong><em>Usage</em></strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">Panel</span> billingPanel = panel(<span class="string"><span class="delimiter">'</span><span class="content">Billing</span><span class="delimiter">'</span></span>)
+billingPanel.should {
+    be visible
+    have title(<span class="string"><span class="delimiter">'</span><span class="content">Billing</span><span class="delimiter">'</span></span>)
+    contain button(<span class="string"><span class="delimiter">'</span><span class="content">Pay now</span><span class="delimiter">'</span></span>)
+}</code></pre>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_image">Image</h3>
@@ -2351,7 +3634,7 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </div>
 </div>
 <div class="sect2">
-<h3 id="_datagrid">Datagrid</h3>
+<h3 id="_datagrid">DataGrid</h3>
 <div class="imageblock">
 <div class="content">
 <img src="images/components/DataGrid.png" alt="DataGrid">
@@ -2723,7 +4006,7 @@ summary.should {
 </div>
 </div>
 <div class="sect1">
-<h2 id="_html5_tyro_equivalence">Html5 - Tyro equivalence</h2>
+<h2 id="html5-bundle">Html5 - Tyro equivalence</h2>
 <div class="sectionbody">
 <hr>
 <table class="tableblock frame-all grid-all stretch">
@@ -2737,12 +4020,12 @@ summary.should {
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">enabled, available, visible, contain, notContain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enabled, disabled, available, missing, visible, hidden, contain, notContain</p></td>
 </tr>
 </tbody>
 </table>
 <div class="sect2">
-<h3 id="_html5_tyro_equivalence_2">Html5 - Tyro equivalence</h3>
+<h3 id="_html5_tyro_equivalence">Html5 - Tyro equivalence</h3>
 <div class="admonitionblock note">
 <table>
 <tr>
@@ -2788,17 +4071,17 @@ summary.should {
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">select</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_dropdown">Dropdown</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">empty, valid, invalid</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">label, <em>number of items</em>, items, <em>number of groups</em>, groups, selectedItem</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty, filled, valid, invalid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label, <em>number of items</em>, items, <em>number of groups</em>, groups, selectedItem, errorMessage</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">select</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Select</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">select (multiple)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_listbox">ListBox</a></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">empty, valid, invalid</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">label, <em>number of items</em>, items, <em>number of groups</em>, groups, selectedItems, <em>number of visible items</em></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">select</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty, filled, valid, invalid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label, <em>number of items</em>, items, <em>number of groups</em>, groups, selectedItems, <em>number of visible items</em>, errorMessage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">select</a>, <a href="#unselect">unselect</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">MultiSelect</p></td>
 </tr>
 <tr>
@@ -2923,7 +4206,7 @@ summary.should {
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">table, caption, thead, tbody, tfoot</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_datagrid">Datagrid</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#_datagrid">DataGrid</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">title, <em>number of columns</em>, columns, <em>number of rows</em>, rows, <em>number of footer rows</em>, footerRows</p></td>
 <td class="tableblock halign-left valign-top"></td>
@@ -3343,8 +4626,8 @@ summary.should {
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock"><strong>All below components inherit from Field</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">empty, filled, readOnly, required, optional, valid, invalid</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">text, label, placeholder, value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty, filled, focused, readOnly, required, optional, valid, invalid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label, placeholder, value, errorMessage</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#fill">fill</a>, <a href="#clear">clear</a></p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
@@ -3375,7 +4658,7 @@ summary.should {
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">date</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">DateField</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">inRange, outofRange</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">inRange, outOfRange</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">maximum, minimum, step</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#set">set</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeDate</p></td>
@@ -3431,7 +4714,7 @@ summary.should {
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">number</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">NumberField</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">inRange, outofRange</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">inRange, outOfRange</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">maximum, minimum, step</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#set">set</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeNumber</p></td>
@@ -3439,7 +4722,7 @@ summary.should {
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">range</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">RangeField</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">inRange, outofRange</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">inRange, outOfRange</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">maximum, minimum, step</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#set">set</a></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">InputTypeRange</p></td>
@@ -3474,11 +4757,281 @@ summary.should {
 </div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="faq">Frequently Asked Questions</h2>
+<div class="sectionbody">
+<hr>
+<div class="paragraph">
+<p>Practical answers and best practices for using <strong>Tyro</strong> in real-world projects.</p>
+</div>
+<div class="sect2">
+<h3 id="_test_granularity">Test granularity</h3>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>What kinds of tests should I write with Tyro when testing a CRUD application?</p>
+</div>
+</blockquote>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>You can test almost anything with Tyro, but focus your effort on tests that deliver the highest value on critical parts of the application (trivial static label or pixel-size checks are often faster to review manually).</p>
+</div>
+<div class="paragraph">
+<p>Typical high-value checks on a creation screen:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Initial state of the page</strong>: empty fields, default dropdown values, helper messages, button enabled/disabled states.</p>
+</li>
+<li>
+<p><strong>Field constraints</strong>: <code>maxlength</code>, accepted formats, allowed options in dropdowns.</p>
+</li>
+<li>
+<p><strong>Interactive behavior</strong>: conditional visibility when toggling a radio/checkbox, cascading dropdown updates, validation on blur.</p>
+</li>
+<li>
+<p><strong>Error messages</strong>: individual validation errors, combined errors, and recovery when corrected.</p>
+</li>
+<li>
+<p><strong>Happy path</strong>: submitting valid data and verifying the resulting state (for example, returning to a list containing the newly created item).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Multi-screen user journeys pair well with Cucumber on top of Tyro.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>Should I write scenarios directly in Tyro or with Cucumber?</p>
+</div>
+</blockquote>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>It depends on your team&#8217;s workflow:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>If you want the fastest feedback loop with minimal ceremony, writing tests directly with Tyro + JUnit is quicker.</p>
+</li>
+<li>
+<p>If you collaborate on living specifications with a Product Owner or QA analysts, Cucumber feature files are easier for non-developers to read.</p>
+</li>
+<li>
+<p>Many teams use Cucumber + Tyro for a fast smoke/regression suite of core end-to-end journeys, and direct Tyro + JUnit tests for deeper component/screen specifications.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_multi_language_applications">Multi-language applications</h3>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>If my application supports multiple languages, should I run the full test suite in every language?</p>
+</div>
+</blockquote>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>We do <strong>not</strong> recommend duplicating every test across all languages:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Application behavior is independent of the UI language.</p>
+</li>
+<li>
+<p>Run your main functional and specification test suite in one primary language.</p>
+</li>
+<li>
+<p>Optionally add a lightweight smoke test verifying language switching and key navigation paths in the remaining locales.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_environments_configuration_and_test_data">Environments, configuration, and test data</h3>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>How should I handle tests across environments with different test data?</p>
+</div>
+</blockquote>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Ideally every test environment shares the same seed data. When that is not possible:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Externalize environment-specific values into per-environment properties files.</p>
+</li>
+<li>
+<p>For environment-specific tests, use JUnit conditional annotations such as <code>@EnabledIfSystemProperty(named = "TEST_ENV", matches = "staging")</code>.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>How should I prepare or reset data for my Tyro tests?</p>
+</div>
+</blockquote>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Ideally, reset or seed test data cleanly before each test. When a full reset is impractical:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Create or update the exact data each test needs at the beginning of the test.</p>
+</li>
+<li>
+<p>Clean up in <code>@AfterEach</code> / <code>@AfterAll</code> hooks (which run even when a test fails) and call <code>Tyro.resetConfig()</code> to restore default thread configuration.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>My Tyro tests run too fast for my asynchronous UI — what can I do?</p>
+</div>
+</blockquote>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Tyro automatically polls assertions inside <code>should { &#8230;&#8203; }</code> up to <code>waitUntil</code> (2 seconds by default):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Increase the default timeout during setup:
+<code>WebBundle.init(webDriver) { waitUntil = 5.seconds }</code> (or <code>Tyro.configure { waitUntil = 5.seconds }</code>).</p>
+</li>
+<li>
+<p>Override the timeout for a single slow step:
+<code>Tyro.withConfig({ waitUntil = 15.seconds }) { &#8230;&#8203; }</code>.</p>
+</li>
+<li>
+<p>For non-component conditions (such as URL redirects or page titles), use <code>waitUntil({ browser().url.endsWith('/dashboard') }, 5.seconds)</code> instead of <code>Thread.sleep</code>.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_working_with_multiple_browser_windows">Working with multiple browser windows</h3>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>Can I switch between browser windows or tabs in Tyro tests?</p>
+</div>
+</blockquote>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Yes — use <code>browser()</code> to access the <code>Browser</code> API:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Wait for a second window to open: <code>waitUntil({ browser().windows.size() == 2 })</code></p>
+</li>
+<li>
+<p>Switch to the second window: <code>browser().switchTo(browser().windows[1])</code></p>
+</li>
+<li>
+<p>Close the second window: <code>browser().windows[1].close()</code></p>
+</li>
+<li>
+<p>Navigate history: <code>browser().back()</code>, <code>browser().forward()</code>, <code>browser().refresh()</code></p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div id="footer">
 <div id="footer-text">
 Version 1.5.0-SNAPSHOT<br>
-Last updated 2026-12-26 04:28:52 UTC
+Last updated 2026-12-26 05:34:22 UTC
 </div>
 </div>
 <script>

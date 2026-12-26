@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="Asciidoctor 2.0.23">
-<title>Finding components</title>
+<title>Finding Components</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <link rel="stylesheet" href="./asciidoctor.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -113,11 +113,12 @@
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#_finding_components">Finding components</a>
+<li><a href="#finding-components">Finding Components</a>
 <ul class="sectlevel2">
-<li><a href="#_the_function">The $ function</a></li>
-<li><a href="#_the_function_2">The $$ function</a></li>
-<li><a href="#_using_factories">Using factories</a></li>
+<li><a href="#_using_semantic_factories_recommended">Using semantic factories (recommended)</a></li>
+<li><a href="#_finding_all_components_of_a_type_findall">Finding all components of a type (<code>findAll</code>)</a></li>
+<li><a href="#_the_function">The <code>$</code> function</a></li>
+<li><a href="#_the_function_2">The <code>$$</code> function</a></li>
 </ul>
 </li>
 </ul>
@@ -125,395 +126,130 @@
 </div>
 <div id="content">
 <div class="sect1">
-<h2 id="_finding_components">Finding components</h2>
+<h2 id="finding-components">Finding Components</h2>
 <div class="sectionbody">
 <hr>
 <div class="paragraph">
-<p>One of the most important Tyro&#8217;s features is its flexibility and power to find UI components.
-As we discussed earlier, Tyro is based on an abstraction of the UI. So to give you the best experience Tyro has many ways
-to find components. It&#8217;s yours to use what suits your case.</p>
+<p>One of <strong>Tyro</strong>'s core strengths is how cleanly it locates UI components. Because Tyro models the UI as semantic domain abstractions, you can choose between <strong>semantic factories</strong> (recommended first), <strong>type-based lookup</strong> (<code>findAll</code>), or <strong>CSS selector queries</strong> (<code>$</code> and <code>$$</code>).</p>
 </div>
 <div class="sect2">
-<h3 id="_the_function">The $ function</h3>
+<h3 id="_using_semantic_factories_recommended">Using semantic factories (recommended)</h3>
 <div class="paragraph">
-<p>The $ function is the access point for fetching components on the page. The $ function accepts a selector to target your component.</p>
+<p>Tyro provides factory methods on <code>Tyro</code> for common UI domain components. Prefer factories over raw CSS selectors whenever possible: in a test-first workflow, they naturally guide your pages toward clear labels, titles, and semantic markup.</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 42.8571%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Factory</th>
+<th class="tableblock halign-left valign-top">Matches by</th>
+<th class="tableblock halign-left valign-top">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>button(text, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Button text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Button btn = button('Submit')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>field(label, [clazz], [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label or placeholder (optionally narrowed to a <code>Field</code> subtype)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Field f = field('Email')</code><br>
+  <code>TextField tf = field('Email', TextField)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>checkbox(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CheckBox cb = checkbox('Remember me')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>radio(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Radio r = radio('Male')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dropdown(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Dropdown dd = dropdown('Country')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>listBox(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ListBox lb = listBox('Skills')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>comboBox(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label or placeholder</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ComboBox cb = comboBox('Browser')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>group(value, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Group value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Group g = group('Europe')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>item(value, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Item value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Item i = item('Paris')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>heading(text, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Heading text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Heading h = heading('Welcome')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>panel(title, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Panel title</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Panel p = panel('Billing')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>link(text, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Link text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Link l = link('Privacy Policy')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gauge(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Gauge g = gauge('Disk usage')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>progressBar(label, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ProgressBar pb = progressBar('Upload')</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dataGrid(title, [parent])</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Caption / title</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DataGrid dg = dataGrid('Orders')</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="sect3">
+<h4 id="_generic_semantic_helpers">Generic semantic helpers</h4>
 <div class="paragraph">
-<p>The expression is pretty simple and always follows the same pattern:</p>
+<p>When working with custom components (or any component implementing <code>TextSupport</code>, <code>LabelSupport</code>, <code>ValueSupport</code>, or <code>TitleSupport</code>), you can use the generic lookup helpers directly:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Abstraction component = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">*the selector*</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Implementation</code></pre>
+<pre class="CodeRay highlight"><code data-lang="groovy">MyComponent byText  = findByText(<span class="string"><span class="delimiter">'</span><span class="content">Save</span><span class="delimiter">'</span></span>, MyComponent)
+MyComponent byLabel = findByLabel(<span class="string"><span class="delimiter">'</span><span class="content">Status</span><span class="delimiter">'</span></span>, MyComponent)
+MyComponent byValue = findByValue(<span class="string"><span class="delimiter">'</span><span class="content">Active</span><span class="delimiter">'</span></span>, MyComponent)
+MyComponent byTitle = findByTitle(<span class="string"><span class="delimiter">'</span><span class="content">Summary</span><span class="delimiter">'</span></span>, MyComponent)</code></pre>
 </div>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p><strong>Tyro</strong> is typed.</p>
 </div>
 <div class="paragraph">
-<p>The <strong>$</strong> selector is to find/locate the component, the <strong>as</strong> is to verify that the component is the expected type.</p>
+<p>Each helper also accepts an optional <code>parent</code> component as its third argument.</p>
 </div>
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p>Tyro is based on an abstraction but comes with a default implementation: the Web implementation based on Selenium.</p>
-</div>
-<div class="paragraph">
-<p>This base implementation accepts standard <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors">CSS selectors</a> (via <code>document.querySelectorAll</code>) to find components in your page.</p>
-</div>
-<div class="paragraph">
-<p>Our experience demonstrated that <strong>we never need complex selector.</strong> Especially if you write tests first, a simple finding expression will push you to write clean html components (example : only one button with a given label in the same page).</p>
-</div>
-<div class="paragraph">
-<p>In the code, this is reflected by a custom tag, the sequence in the page, a role attribute, or an id. In all these cases, a css3 selector is more than enough.</p>
-</div>
-<div class="admonitionblock note">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-note" title="Note"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>The $ function <strong>NEEDS</strong> to target a <strong>UNIQUE</strong> component. If Tyro finds several components for the selector, it simply fails!
-For multiple selection use $$ function.</p>
-</div>
-</td>
-</tr>
-</table>
 </div>
 <div class="sect3">
-<h4 id="_examples">Examples</h4>
+<h4 id="_scoping_searches_to_a_parent_component">Scoping searches to a parent component</h4>
 <div class="paragraph">
-<p><strong>A TextField by id.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[id=&quot;myId&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
-    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">#myId</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText <span class="comment">// Shortcut</span></code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong><span class="green">TextField</span></strong> is the abstraction and <strong><span class="blue">InputTypeText</span></strong> is the implementation for the targeted technology (in this case Html5)</p>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>the shortcut <strong># cannot be used for ids with '.' inside</strong> unless escaped (use <code>[id="my.id"]</code> instead)</p>
-</div>
-</td>
-</tr>
-</table>
-</div>
-<div class="paragraph">
-<p><strong>A TextField by class.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[class=&quot;myClass&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
-    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">.myClass</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText <span class="comment">// Shortcut</span></code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>A TextField by name.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[name=&quot;myName&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>A TextField by data-role.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[data-role=&quot;myRole&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>The second TextField in the page corresponding to an input html tag with type = 'text'.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">TextField</span> last_name = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">input</span><span class="delimiter">'</span></span>, InputTypeText)[<span class="integer">1</span>]</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>The first Heading element in the page corresponding to an h3 html tag.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Heading sectionSubTitle = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">h3</span><span class="delimiter">'</span></span>, H3)[<span class="integer">0</span>]</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>The third Button in the page with 'myName' name.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">     <span class="predefined-type">Button</span> go_button =  <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[name=&quot;myName&quot;]</span><span class="delimiter">'</span></span>, sc.tyro.bundle.html5.Button)[<span class="integer">2</span>]</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>The first DataGrid in the form with 'myName' name.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">      DataGrid getOperationTable = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">form[name=&quot;myName&quot;] &gt; table:first-of-type</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Table</code></pre>
-</div>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>The selected component <strong>MUST BE TYPED</strong> through the <strong>"as"</strong> keyword.</p>
-</div>
-</td>
-</tr>
-</table>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_the_function_2">The $$ function</h3>
-<div class="paragraph">
-<p>The $$ function follows the sames rules of $ function except it returns a list of components.</p>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>These components need to be of the same type.</p>
-</div>
-</td>
-</tr>
-</table>
-</div>
-<div class="sect3">
-<h4 id="_examples_2">Examples</h4>
-<div class="paragraph">
-<p><strong>A List of Items.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="html">  <span class="tag">&lt;html&gt;</span>
-    <span class="tag">&lt;select&gt;</span>
-      <span class="tag">&lt;option&gt;</span>New-York<span class="tag">&lt;/option&gt;</span>
-      <span class="tag">&lt;option&gt;</span>Montpellier<span class="tag">&lt;/option&gt;</span>
-      <span class="tag">&lt;option&gt;</span>Chicago<span class="tag">&lt;/option&gt;</span>
-    <span class="tag">&lt;/select&gt;</span>
-  <span class="tag">&lt;/html&gt;</span></code></pre>
-</div>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">List</span>&lt;Item&gt; items = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">select option</span><span class="delimiter">'</span></span>, <span class="predefined-type">Option</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>In this example we take the list of Html5 Option components under the Html5 Select component (the 3 towns) and we return them as a list of Items.</p>
-</div>
-</div>
-</div>
-<div class="sect2">
-<h3 id="_using_factories">Using factories</h3>
-<div class="paragraph">
-<p>Tyro comes with a bunch of components factories.
-Factories should be used as the first way to find components.
-In TDD approach this will drive your page design with the best semantic and structure.</p>
-</div>
-<div class="paragraph">
-<p><strong>Find Button using its text.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Button</span> button = button(<span class="string"><span class="delimiter">'</span><span class="content">Submit</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Radio using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Radio radio = radio(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find CheckBox using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    CheckBox checkbox = checkbox(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Dropdown using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Dropdown dropdown = dropdown(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Field using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Field</span> field = field(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)
-    <span class="predefined-type">TextField</span> field = field(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>, <span class="predefined-type">TextField</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find ListBox using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    ListBox listBox = listBox(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Group using its value.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Group</span> group = group(<span class="string"><span class="delimiter">'</span><span class="content">value</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Item using its value.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Item item = item(<span class="string"><span class="delimiter">'</span><span class="content">value</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Heading using its text.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Heading heading = heading(<span class="string"><span class="delimiter">'</span><span class="content">text</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Panel using its title.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Panel</span> panel = panel(<span class="string"><span class="delimiter">'</span><span class="content">title</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Link using its text.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Link link = link(<span class="string"><span class="delimiter">'</span><span class="content">text</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Gauge using its label.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    Gauge gauge = gauge(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find ProgressBar using its label.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    ProgressBar progressBar = progressBar(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find ComboBox using its label or placeholder.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    ComboBox comboBox = comboBox(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find DataGrid using its title.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    DataGrid dataGrid = dataGrid(<span class="string"><span class="delimiter">'</span><span class="content">title</span><span class="delimiter">'</span></span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its text.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Component</span> myComponent = findByText(<span class="string"><span class="delimiter">'</span><span class="content">text</span><span class="delimiter">'</span></span>, <span class="predefined-type">Component</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its label.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Component</span> myComponent = findByLabel(<span class="string"><span class="delimiter">'</span><span class="content">label</span><span class="delimiter">'</span></span>, <span class="predefined-type">Component</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its value.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Component</span> myComponent = findByValue(<span class="string"><span class="delimiter">'</span><span class="content">value</span><span class="delimiter">'</span></span>, <span class="predefined-type">Component</span>)</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its title.</strong></p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="groovy">    <span class="predefined-type">Component</span> myComponent = findByTitle(<span class="string"><span class="delimiter">'</span><span class="content">value</span><span class="delimiter">'</span></span>, <span class="predefined-type">Component</span>)</code></pre>
-</div>
-</div>
-<div class="admonitionblock important">
-<table>
-<tr>
-<td class="icon">
-<i class="fa icon-important" title="Important"></i>
-</td>
-<td class="content">
-<div class="paragraph">
-<p>Sometimes the UI can contain more than one item with the same test/value/label &#8230;&#8203;</p>
-</div>
-<div class="paragraph">
-<p><strong>Example: Two button with text 'Ok'</strong></p>
-</div>
-<div class="paragraph">
-<p>In this case you can scope your search by passing the parent context to the factory method.</p>
-</div>
-<div class="paragraph">
-<p><strong>Find Component using its title scoped in parent context</strong></p>
+<p>Sometimes a page contains multiple components with the same text, label, or value — for example, two <code>Ok</code> buttons in different sections. Pass a parent component as the last argument to scope the search to descendants of that container:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -528,9 +264,147 @@ button.should { be visible }</pre></td>
 </tr></table></code></pre>
 </div>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_finding_all_components_of_a_type_findall">Finding all components of a type (<code>findAll</code>)</h3>
+<div class="paragraph">
+<p>Use <code>findAll(Class)</code> to retrieve every instance of a domain or custom component currently on the page, resolved via the <code>@CssIdentifier</code> annotations discovered during package scanning:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">List</span>&lt;<span class="predefined-type">Button</span>&gt; allButtons = findAll(<span class="predefined-type">Button</span>)
+<span class="predefined-type">List</span>&lt;<span class="predefined-type">TextField</span>&gt; allTextFields = findAll(<span class="predefined-type">TextField</span>)</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_function">The <code>$</code> function</h3>
+<div class="paragraph">
+<p>When you need to target an element directly by CSS selector, use <code>$</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Abstraction component = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">css-selector</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Implementation</code></pre>
+</div>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>Tyro is typed.</strong></p>
+</div>
+<div class="paragraph">
+<p>The <code>$</code> function locates the element; Groovy&#8217;s <code>as</code> operator casts and validates that the matched element corresponds to the expected component implementation (using its <code>@CssIdentifier</code>).</p>
+</div>
 </td>
 </tr>
 </table>
+</div>
+<div class="paragraph">
+<p>In <code>tyro-web</code>, <code>$</code> accepts standard <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors">CSS selectors</a> (evaluated via <code>document.querySelectorAll</code>).</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>$</code> <strong>must</strong> match a <strong>unique</strong> element. If zero or multiple elements match the selector, Tyro throws a <code>ComponentException</code>. For multiple elements, use <code>$$</code>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_examples">Examples</h4>
+<div class="paragraph">
+<p><strong>A TextField by id:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[id=&quot;myId&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
+<span class="predefined-type">TextField</span> textfield = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">#myId</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText <span class="comment">// Shortcut</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Here, <code>TextField</code> is the UI domain abstraction and <code>InputTypeText</code> is the HTML5 implementation.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>#</code> shortcut cannot be used for IDs containing <code>.</code> unless escaped — use <code>[id="my.id"]</code> instead.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong>By class, name, or data attribute:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">TextField</span> byClass = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">.myClass</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
+<span class="predefined-type">TextField</span> byName  = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[name=&quot;myName&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText
+<span class="predefined-type">TextField</span> byRole  = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[data-role=&quot;myRole&quot;]</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> InputTypeText</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>First DataGrid inside a named form:</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">DataGrid operationTable = <span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">form[name=&quot;myName&quot;] &gt; table:first-of-type</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Table</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_function_2">The <code>$$</code> function</h3>
+<div class="paragraph">
+<p>The <code>$$</code> function follows the same rules as <code>$</code>, except it returns a <code>List&lt;T&gt;</code> of matching components of the specified type:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">List</span>&lt;T&gt; components = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">css-selector</span><span class="delimiter">'</span></span>, Implementation)</code></pre>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_examples_2">Examples</h4>
+<div class="paragraph">
+<p>Given the following HTML:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="html"><span class="tag">&lt;select&gt;</span>
+  <span class="tag">&lt;option&gt;</span>New-York<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option&gt;</span>Montpellier<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option&gt;</span>Chicago<span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>You can fetch all options as <code>Item</code> instances, or index into a list of matching elements:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">List</span>&lt;Item&gt; items       = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">select option</span><span class="delimiter">'</span></span>, <span class="predefined-type">Option</span>)
+<span class="predefined-type">TextField</span> lastName     = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">input</span><span class="delimiter">'</span></span>, InputTypeText)[<span class="integer">1</span>]
+Heading sectionTitle   = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">h3</span><span class="delimiter">'</span></span>, H3)[<span class="integer">0</span>]
+<span class="predefined-type">Button</span> thirdNamedBtn   = <span class="error">$</span><span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">[name=&quot;myName&quot;]</span><span class="delimiter">'</span></span>, sc.tyro.bundle.html5.Button)[<span class="integer">2</span>]</code></pre>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -538,7 +412,7 @@ button.should { be visible }</pre></td>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-26 04:28:52 UTC
+Last updated 2026-12-26 05:34:22 UTC
 </div>
 </div>
 <script>

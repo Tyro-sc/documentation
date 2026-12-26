@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700">
 <link rel="stylesheet" href="./asciidoctor.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="./coderay-asciidoctor.css">
 <script src="https://code.jquery.com/jquery-3.6.3.min.js" integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.18.2/tocbot.min.js"></script>
 <style>
@@ -121,7 +122,7 @@
 <h3 id="_panel">Panel</h3>
 <div class="quoteblock">
 <blockquote>
-a <strong>panel</strong> is a particular arrangement of information grouped together for presentation to the user.
+A <strong>panel</strong> is a particular arrangement of information grouped together for presentation to the user.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -148,11 +149,24 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p><strong><em>Usage</em></strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">Panel</span> billingPanel = panel(<span class="string"><span class="delimiter">'</span><span class="content">Billing</span><span class="delimiter">'</span></span>)
+billingPanel.should {
+    be visible
+    have title(<span class="string"><span class="delimiter">'</span><span class="content">Billing</span><span class="delimiter">'</span></span>)
+    contain button(<span class="string"><span class="delimiter">'</span><span class="content">Pay now</span><span class="delimiter">'</span></span>)
+}</code></pre>
+</div>
+</div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-26 04:28:52 UTC
+Last updated 2026-12-26 05:34:22 UTC
 </div>
 </div>
 <script>

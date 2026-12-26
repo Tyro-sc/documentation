@@ -120,14 +120,14 @@
 <div id="content">
 <div class="sect2">
 <h3 id="_listbox">ListBox</h3>
-<div class="paragraph">
-<p><span class="image"><img src="images/components/ListBox.png" alt="ListBox"></span></p>
+<div class="imageblock">
+<div class="content">
+<img src="images/components/ListBox.png" alt="ListBox">
+</div>
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>listBox</strong> allows the user to select one or more items from a list contained within a static, multiple line
-text box. The user clicks inside the box on an item to select it, sometimes in combination with the ⇧ Shift or Ctrl
-in order to make multiple selections. "Control-clicking" an item that has already been selected, unselects it.
+A <strong>listBox</strong> allows the user to select one or more items from a list contained within a static, multi-line box. The user clicks inside the box on an item to select it, sometimes in combination with Shift or Ctrl in order to make multiple selections. Control-clicking an item that has already been selected unselects it.
 </blockquote>
 <div class="attribution">
 &#8212; Wikipedia definition
@@ -148,23 +148,33 @@ in order to make multiple selections. "Control-clicking" an item that has alread
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">[select]</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#unselect">[unselect]</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">selectedItems</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">visibleItems</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">groups</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -189,7 +199,7 @@ cities.item(<span class="string"><span class="delimiter">'</span><span class="co
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-26 04:28:52 UTC
+Last updated 2026-12-26 05:34:22 UTC
 </div>
 </div>
 <script>

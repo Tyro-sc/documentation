@@ -113,11 +113,12 @@
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#_domain_components">Domain Components</a>
+<li><a href="#domain-components">Domain Components</a>
 <ul class="sectlevel2">
 <li><a href="#_button">Button</a></li>
 <li><a href="#_checkbox">CheckBox</a></li>
 <li><a href="#_radio">Radio</a></li>
+<li><a href="#_switch">Switch</a></li>
 <li><a href="#_dropdown">Dropdown</a></li>
 <li><a href="#_group">Group</a></li>
 <li><a href="#_listbox">ListBox</a></li>
@@ -130,7 +131,7 @@
 <li><a href="#_image">Image</a></li>
 <li><a href="#_heading">Heading</a></li>
 <li><a href="#_paragraph">Paragraph</a></li>
-<li><a href="#_datagrid">Datagrid</a></li>
+<li><a href="#_datagrid">DataGrid</a></li>
 <li><a href="#_gauge">Gauge</a></li>
 <li><a href="#_progressbar">ProgressBar</a></li>
 <li><a href="#_combobox">ComboBox</a></li>
@@ -142,7 +143,7 @@
 </div>
 <div id="content">
 <div class="sect1">
-<h2 id="_domain_components">Domain Components</h2>
+<h2 id="domain-components">Domain Components</h2>
 <div class="sectionbody">
 <hr>
 <div class="paragraph">
@@ -175,7 +176,7 @@ With them, you have the most useful components to write a UI test.</p>
     have not(title(<span class="string"><span class="delimiter">'</span><span class="content">Deprecated</span><span class="delimiter">'</span></span>))
 }
 
-field.should {
+heading.should {
     have text(not(contains(<span class="string"><span class="delimiter">'</span><span class="content">Error</span><span class="delimiter">'</span></span>)))
 }</code></pre>
 </div>
@@ -249,8 +250,7 @@ like searching for a query at a search engine, or to interact with dialog boxes,
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>checkBox</strong> is a small box that, when selected by the user, shows that a particular feature has been enabled
-  or a particular option chosen. Check boxes are commonly used when more than one option may need to be selected.
+A <strong>checkBox</strong> is a small box that, when selected by the user, shows that a particular feature has been enabled or a particular option chosen. Check boxes are commonly used when more than one option may need to be selected.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Oxford dictionaries definition
@@ -277,8 +277,18 @@ a <strong>checkBox</strong> is a small box that, when selected by the user, show
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">unchecked</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#uncheck">[uncheck]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
 </table>
@@ -316,12 +326,8 @@ checkbox_3.should {
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>radio button</strong> allows the user to choose only one of a predefined set of options. Radio buttons are
-arranged in groups of two or more and displayed on screen as, for example, a list of circular holes that can contain
-white space (for unselected) or a dot (for selected). Each radio button is normally accompanied by a label describing
-the choice that the radio button represents.
-The choices are mutually exclusive; when the user selects a radio button, any previously selected radio button in the
-same group becomes deselected (making it so only one can be selected).
+A <strong>radio button</strong> allows the user to choose only one of a predefined set of options. Radio buttons are arranged in groups of two or more and displayed on screen as, for example, a list of circular holes that can contain white space (for unselected) or a dot (for selected). Each radio button is normally accompanied by a label describing the choice that the radio button represents.
+The choices are mutually exclusive; when the user selects a radio button, any previously selected radio button in the same group becomes deselected (making it so only one can be selected).
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -348,6 +354,16 @@ same group becomes deselected (making it so only one can be selected).
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">unchecked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
 <td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
@@ -379,6 +395,71 @@ radio_3.should {
 </div>
 </div>
 <div class="sect2">
+<h3 id="_switch">Switch</h3>
+<div class="paragraph">
+<p><em>Definition</em>: a <strong>switch</strong> is a toggle control that lets the user turn a single setting on or off.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">States</th>
+<th class="tableblock halign-left valign-top">Properties</th>
+<th class="tableblock halign-left valign-top">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">on</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#switchOn">[switchOn]</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">off</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#switchOff">[switchOff]</a></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>HTML5 has no native <code>&lt;switch&gt;</code> element; <code>Switch</code> is provided as a core domain abstraction for custom design-system toggles (see <a href="#extending-tyro">[extending-tyro]</a> for a complete custom <code>Switch</code> implementation).</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p><strong><em>Usage</em></strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy">Switch darkTheme = findByLabel(<span class="string"><span class="delimiter">'</span><span class="content">Dark theme</span><span class="delimiter">'</span></span>, Switch)
+darkTheme.should {
+    be visible
+    be off
+    have label(<span class="string"><span class="delimiter">'</span><span class="content">Dark theme</span><span class="delimiter">'</span></span>)
+}
+
+switchOn darkTheme
+darkTheme.should { be on }
+
+switchOff darkTheme
+darkTheme.should { be off }</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_dropdown">Dropdown</h3>
 <div class="imageblock">
 <div class="content">
@@ -387,9 +468,7 @@ radio_3.should {
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>dropdown</strong> allows the user to choose one value from a list. When a dropdown is inactive, it displays a
-single value. When activated, it displays (drops down) a list of values, that can be eventually grouped by a theme, from which the user may select one.
-When the user selects a new value, the control reverts to its inactive state, displaying the selected value.
+A <strong>dropdown</strong> allows the user to choose one value from a list. When a dropdown is inactive, it displays a single value. When activated, it displays (drops down) a list of values, optionally grouped by a theme, from which the user may select one. When the user selects a new value, the control reverts to its inactive state, displaying the selected value.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -410,18 +489,28 @@ When the user selects a new value, the control reverts to its inactive state, di
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">[select]</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">selectedItem</p></td>
 <td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">groups</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -437,7 +526,7 @@ When the user selects a new value, the control reverts to its inactive state, di
     have <span class="integer">2</span>.items
     have items(<span class="string"><span class="delimiter">'</span><span class="content">EN</span><span class="delimiter">'</span></span>, <span class="string"><span class="delimiter">'</span><span class="content">FR</span><span class="delimiter">'</span></span>)
     have selectedItem(<span class="string"><span class="delimiter">'</span><span class="content">EN</span><span class="delimiter">'</span></span>)
-    <span class="integer">0</span>.groups
+    have <span class="integer">0</span>.groups
 }</code></pre>
 </div>
 </div>
@@ -503,14 +592,14 @@ os.group(<span class="string"><span class="delimiter">'</span><span class="conte
 </div>
 <div class="sect2">
 <h3 id="_listbox">ListBox</h3>
-<div class="paragraph">
-<p><span class="image"><img src="images/components/ListBox.png" alt="ListBox"></span></p>
+<div class="imageblock">
+<div class="content">
+<img src="images/components/ListBox.png" alt="ListBox">
+</div>
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>listBox</strong> allows the user to select one or more items from a list contained within a static, multiple line
-text box. The user clicks inside the box on an item to select it, sometimes in combination with the ⇧ Shift or Ctrl
-in order to make multiple selections. "Control-clicking" an item that has already been selected, unselects it.
+A <strong>listBox</strong> allows the user to select one or more items from a list contained within a static, multi-line box. The user clicks inside the box on an item to select it, sometimes in combination with Shift or Ctrl in order to make multiple selections. Control-clicking an item that has already been selected unselects it.
 </blockquote>
 <div class="attribution">
 &#8212; Wikipedia definition
@@ -531,23 +620,33 @@ in order to make multiple selections. "Control-clicking" an item that has alread
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#select">[select]</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items</p></td>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#unselect">[unselect]</a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">valid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">selectedItems</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">invalid</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">visibleItems</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">groups</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -571,11 +670,13 @@ cities.item(<span class="string"><span class="delimiter">'</span><span class="co
 </div>
 <div class="sect2">
 <h3 id="_listview">ListView</h3>
-<div class="paragraph">
-<p><span class="image"><img src="images/components/ListView.png" alt="ListView"></span></p>
+<div class="imageblock">
+<div class="content">
+<img src="images/components/ListView.png" alt="ListView">
+</div>
 </div>
 <div class="paragraph">
-<p><em>Definition</em>: a <strong>listView</strong> allows the user to display items in a list format (with bullet points or numbers, indentation,&#8230;&#8203;).</p>
+<p><em>Definition</em>: a <strong>listView</strong> allows the user to display items in a list format (with bullet points or numbers, indentation, &#8230;&#8203;).</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -592,8 +693,13 @@ cities.item(<span class="string"><span class="delimiter">'</span><span class="co
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">items</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
+<td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 </tbody>
@@ -808,22 +914,27 @@ Form elements are filled with different types of input elements, checkboxes, rad
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#fill">[fill]</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">filled</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">placeholder</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#clear">[clear]</a></p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">focused</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">value</p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">readOnly</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">placeholder</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">errorMessage</p></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">required</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">value</p></td>
+<td class="tableblock halign-left valign-top"></td>
 <td class="tableblock halign-left valign-top"></td>
 </tr>
 <tr>
@@ -851,14 +962,14 @@ Form elements are filled with different types of input elements, checkboxes, rad
 </td>
 <td class="content">
 <div class="paragraph">
-<p><strong>All following types of fields inherit these states, properties and actions.</strong></p>
+<p><strong>All following types of fields inherit these states, properties, and actions.</strong></p>
 </div>
 </td>
 </tr>
 </table>
 </div>
 <div class="sect3">
-<h4 id="_textfield_and_all_its_variations_emailfield_passwordfield_urlfield_searchfield">TextField and all its variations (EmailField, PasswordField, URLField, SearchField)</h4>
+<h4 id="_textfield_and_its_variations_emailfield_passwordfield_urlfield_searchfield">TextField and its variations (EmailField, PasswordField, URLField, SearchField)</h4>
 <div class="imageblock">
 <div class="content">
 <img src="images/components/TextField.png" alt="TextField">
@@ -866,9 +977,8 @@ Form elements are filled with different types of input elements, checkboxes, rad
 </div>
 <div class="quoteblock">
 <blockquote>
-a <strong>textfield</strong> allows the user to enter text information to be used by the program.
-It can be a single-line text box when only one line of input is required, and a multi-lines text box if more than one line
-of input may be required.
+A <strong>textfield</strong> allows the user to enter text information to be used by the program.
+It can be a single-line text box when only one line of input is required, and a multi-line text box if more than one line of input may be required.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -961,9 +1071,9 @@ of input may be required.
 </div>
 </div>
 <div class="sect3">
-<h4 id="_other_fields_colorfield_datetimefield_monthfield_weekfield_timefield_phonefield">Other fields (ColorField, DateTimeField, MonthField, WeekField, TimeField, PhoneField)</h4>
+<h4 id="_other_fields_colorfield_datetimefield_filefield_monthfield_phonefield_timefield_weekfield">Other fields (ColorField, DateTimeField, FileField, MonthField, PhoneField, TimeField, WeekField)</h4>
 <div class="paragraph">
-<p>No specific states, properties or actions for these.</p>
+<p>These fields inherit all base <code>Field</code> states, properties, and actions. Concrete HTML5 implementations may also expose technology-specific properties (for example, <code>InputTypeFile</code> provides <code>accept()</code>, <code>multiple()</code>, and <code>files()</code>, and <code>InputTypeTel</code> provides <code>pattern()</code>).</p>
 </div>
 </div>
 </div>
@@ -971,7 +1081,7 @@ of input may be required.
 <h3 id="_panel">Panel</h3>
 <div class="quoteblock">
 <blockquote>
-a <strong>panel</strong> is a particular arrangement of information grouped together for presentation to the user.
+A <strong>panel</strong> is a particular arrangement of information grouped together for presentation to the user.
 </blockquote>
 <div class="attribution">
 &#8212; inspired from Wikipedia definition
@@ -998,6 +1108,19 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p><strong><em>Usage</em></strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="predefined-type">Panel</span> billingPanel = panel(<span class="string"><span class="delimiter">'</span><span class="content">Billing</span><span class="delimiter">'</span></span>)
+billingPanel.should {
+    be visible
+    have title(<span class="string"><span class="delimiter">'</span><span class="content">Billing</span><span class="delimiter">'</span></span>)
+    contain button(<span class="string"><span class="delimiter">'</span><span class="content">Pay now</span><span class="delimiter">'</span></span>)
+}</code></pre>
+</div>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_image">Image</h3>
@@ -1120,7 +1243,7 @@ a <strong>panel</strong> is a particular arrangement of information grouped toge
 </div>
 </div>
 <div class="sect2">
-<h3 id="_datagrid">Datagrid</h3>
+<h3 id="_datagrid">DataGrid</h3>
 <div class="imageblock">
 <div class="content">
 <img src="images/components/DataGrid.png" alt="DataGrid">
@@ -1494,7 +1617,7 @@ summary.should {
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-26 04:28:52 UTC
+Last updated 2026-12-26 05:34:22 UTC
 </div>
 </div>
 <script>
