@@ -169,6 +169,7 @@
 <li><a href="#interacting-with-components">Interacting with Components &amp; Browser</a>
 <ul class="sectlevel2">
 <li><a href="#_browser_navigation_windows">Browser navigation &amp; windows</a></li>
+<li><a href="#_working_with_iframes">Working with iframes</a></li>
 <li><a href="#_taking_screenshots">Taking screenshots</a></li>
 <li><a href="#_with_mouse">With Mouse</a></li>
 <li><a href="#_with_keyboard">With Keyboard</a></li>
@@ -301,6 +302,7 @@
 <li><a href="#_multi_language_applications">Multi-language applications</a></li>
 <li><a href="#_environments_configuration_and_test_data">Environments, configuration, and test data</a></li>
 <li><a href="#_working_with_multiple_browser_windows">Working with multiple browser windows</a></li>
+<li><a href="#_working_with_iframes_2">Working with iframes</a></li>
 </ul>
 </li>
 </ul>
@@ -966,6 +968,49 @@ browser().switchTo windows.last()
 windows.last().close()
 browser().switchTo windows.first()</code></pre>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_working_with_iframes">Working with iframes</h3>
+<div class="paragraph">
+<p>Because iframes are a browser-specific concern, frame scoping lives in <code>tyro-web</code> via <code>WebBundle.inFrame(&#8230;&#8203;)</code> rather than <code>tyro-core</code>. Any Tyro DSL calls (selectors, actions, assertions, registered scripts) run inside the target iframe and automatically return to the parent frame when the block exits — including for arbitrarily nested iframes (<code>iframe</code> inside <code>iframe</code>) or when an exception is thrown:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="CodeRay highlight"><code data-lang="groovy"><span class="keyword">import</span> <span class="include">sc.tyro.bundle.html5.Span</span>
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">sc.tyro.core.Tyro.*</span>
+<span class="keyword">import</span> <span class="include">static</span> <span class="include">sc.tyro.web.WebBundle.inFrame</span>
+
+inFrame(<span class="string"><span class="delimiter">'</span><span class="content">#outer-frame</span><span class="delimiter">'</span></span>) {
+    fill field(<span class="string"><span class="delimiter">'</span><span class="content">Outer Input</span><span class="delimiter">'</span></span>) with <span class="string"><span class="delimiter">'</span><span class="content">hello</span><span class="delimiter">'</span></span>
+    clickOn button(<span class="string"><span class="delimiter">'</span><span class="content">Continue</span><span class="delimiter">'</span></span>)
+
+    <span class="comment">// Nested iframe (iframe inside iframe)</span>
+    <span class="predefined-type">String</span> result = inFrame(<span class="string"><span class="delimiter">'</span><span class="content">#inner-frame</span><span class="delimiter">'</span></span>) {
+        fill field(<span class="string"><span class="delimiter">'</span><span class="content">Card</span><span class="delimiter">'</span></span>) with <span class="string"><span class="delimiter">'</span><span class="content">4242...</span><span class="delimiter">'</span></span>
+        clickOn button(<span class="string"><span class="delimiter">'</span><span class="content">Pay</span><span class="delimiter">'</span></span>)
+        <span class="keyword">return</span> (<span class="error">$</span>(<span class="string"><span class="delimiter">'</span><span class="content">#status</span><span class="delimiter">'</span></span>) <span class="keyword">as</span> Span).text()
+    }
+    <span class="comment">// Automatically back in #outer-frame</span>
+}
+<span class="comment">// Automatically back in top-level document</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>inFrame</code> supports three overloads and returns the closure&#8217;s value:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>inFrame(String selector, Closure&lt;T&gt; action)</code> — waits until the iframe matching the CSS selector is available, then switches into it.</p>
+</li>
+<li>
+<p><code>inFrame(Component frame, Closure&lt;T&gt; action)</code> — waits until a previously located iframe <code>Component</code> (e.g. <code>$('#outer-frame')</code>) is available, then switches into it.</p>
+</li>
+<li>
+<p><code>inFrame(int index, Closure&lt;T&gt; action)</code> — switches into the 0-based child iframe by index.</p>
+</li>
+</ul>
 </div>
 </div>
 <div class="sect2">
@@ -5025,13 +5070,53 @@ summary.should {
 </table>
 </div>
 </div>
+<div class="sect2">
+<h3 id="_working_with_iframes_2">Working with iframes</h3>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>How do I run Tyro actions and assertions inside an <code>&lt;iframe&gt;</code> (or nested iframes)?</p>
+</div>
+</blockquote>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Use <code>WebBundle.inFrame(&#8230;&#8203;)</code> from <code>tyro-web</code> (<code>import static sc.tyro.web.WebBundle.inFrame</code>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>By CSS selector: <code>inFrame('#checkout-frame') { clickOn button('Pay') }</code></p>
+</li>
+<li>
+<p>By <code>Component</code>: <code>inFrame($('#checkout-frame')) { &#8230;&#8203; }</code></p>
+</li>
+<li>
+<p>By 0-based index: <code>inFrame(0) { &#8230;&#8203; }</code></p>
+</li>
+<li>
+<p>Nested iframes: nest <code>inFrame(&#8230;&#8203;)</code> calls directly — each block unwinds one level via <code>parentFrame()</code> in a <code>finally</code> block, even if an exception is thrown.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
 Version 1.5.0-SNAPSHOT<br>
-Last updated 2026-12-26 05:34:22 UTC
+Last updated 2026-12-26 17:05:38 UTC
 </div>
 </div>
 <script>
