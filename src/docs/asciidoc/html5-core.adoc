@@ -3,7 +3,7 @@
 [cols="1",options="header"]
 |===
 |Reminder : States shared by all Tyro components
-|enabled, available, visible, containing
+|enabled, available, visible, contain, notContain
 |===
 
 === Html5 - Tyro equivalence
