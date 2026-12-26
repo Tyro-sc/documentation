@@ -13,20 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/cache@v6
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
       - uses: actions/setup-java@v6
         with:
           java-version: 17
           distribution: 'liberica'
           cache: 'maven'
-      - name: Generate Documentation
+      - name: Generate and Publish Documentation
         run: .github/actions/documentation.sh ${{ secrets.GITHUB_TOKEN }}
-
-      - uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          folder: ../gh-pages
