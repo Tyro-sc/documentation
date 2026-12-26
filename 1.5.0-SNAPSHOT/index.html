@@ -1389,29 +1389,26 @@ With them, you have the most useful components to write a UI test.</p>
 <td class="content">
 <div class="paragraph">
 <div class="title">The following states are shared by all Tyro components :</div>
-<p>enabled, disabled, available, missing, hidden, visible, containing</p>
+<p>enabled, disabled, available, missing, hidden, visible, contain, notContain</p>
 </div>
 </td>
 </tr>
 </table>
 </div>
 <div class="paragraph">
-<p>Use <code>containing(&#8230;&#8203;)</code> with <code>be</code> (or Hamcrest <code>assertThat</code>) to assert that a component contains one or more child components, and <code>not(&#8230;&#8203;)</code> to negate parameterized matchers:</p>
+<p>Use <code>contain</code> / <code>notContain</code> inside <code>should { &#8230;&#8203; }</code> to assert component containment, and <code>not(&#8230;&#8203;)</code> to negate property or string matchers:</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">form.should {
-    be containing(emailField, submitButton)
-    be not(containing(cancelButton))
+    contain emailField, submitButton
+    notContain cancelButton
     have not(title(<span class="string"><span class="delimiter">'</span><span class="content">Deprecated</span><span class="delimiter">'</span></span>))
 }
 
 field.should {
     have text(not(contains(<span class="string"><span class="delimiter">'</span><span class="content">Error</span><span class="delimiter">'</span></span>)))
-}
-
-assertThat(form, containing(emailField))
-assertThat(form, not(containing(cancelButton)))</code></pre>
+}</code></pre>
 </div>
 </div>
 <div class="admonitionblock tip">
@@ -2740,7 +2737,7 @@ summary.should {
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">enabled, available, visible, containing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">enabled, available, visible, contain, notContain</p></td>
 </tr>
 </tbody>
 </table>
@@ -3481,7 +3478,7 @@ summary.should {
 <div id="footer">
 <div id="footer-text">
 Version 1.5.0-SNAPSHOT<br>
-Last updated 2026-12-26 04:13:32 UTC
+Last updated 2026-12-26 04:28:52 UTC
 </div>
 </div>
 <script>
