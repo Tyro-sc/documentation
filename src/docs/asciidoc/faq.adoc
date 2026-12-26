@@ -1,117 +1,119 @@
-== Frequently Ask Questions
+[[faq]]
+== Frequently Asked Questions
+
 '''
 
-Here questions and answers about use of Tyro in your projects.
+Practical answers and best practices for using *Tyro* in real-world projects.
 
-=== Tests granularity
+=== Test granularity
 
 [quote]
 ____
-What type of tests should I write with Tyro when testing a CRUD application ?
+What kinds of tests should I write with Tyro when testing a CRUD application?
 ____
 
 [TIP]
 ====
-.You can test almost everything with Tyro but our advice is to focus on tests :
-** with great added value
-** on sensible part of the application
+You can test almost anything with Tyro, but focus your effort on tests that deliver the highest value on critical parts of the application (trivial static label or pixel-size checks are often faster to review manually).
 
-For example : Test the labels or the size of fields can be done manually
-====
-[TIP]
-====
-.Example of tests on a creation page :
-** *inital state of page* : empty fields, default value in dropdowns, explanation messages, buttons and their state, ...
-** *format of the components* : maxlength, authorized caracters, choices in dropdowns, ...
-** *behavior on the page* : when check radio, when choose value in dropdowns, when focus out fields, ...
-** *error messages* : all the different messages, combination of them and error behavior of the page
-** *happy path* : consequence of a correct creation (ex: return to a list with added created element)
+Typical high-value checks on a creation screen:
 
-Note : the tests scenarios involving several screens can be made with Cucumber
+* *Initial state of the page*: empty fields, default dropdown values, helper messages, button enabled/disabled states.
+* *Field constraints*: `maxlength`, accepted formats, allowed options in dropdowns.
+* *Interactive behavior*: conditional visibility when toggling a radio/checkbox, cascading dropdown updates, validation on blur.
+* *Error messages*: individual validation errors, combined errors, and recovery when corrected.
+* *Happy path*: submitting valid data and verifying the resulting state (for example, returning to a list containing the newly created item).
+
+Multi-screen user journeys pair well with Cucumber on top of Tyro.
 ====
 
 [quote]
 ____
-Should I do the tests scenarios with Tyro directly or should I write them with Cucumber ?
+Should I write scenarios directly in Tyro or with Cucumber?
 ____
 
 [TIP]
 ====
-.The answer depends on several factors :
-** if you have very little time, using only Tyro is faster
-** if you want to check your scenarios with your Product Owner, the Cucumber features are easy to understand
-** Cucumber scenarios can play the role of the first regression tests level to be passed in a few minutes (whereas all Tyro test can take hours)
+It depends on your team's workflow:
+
+* If you want the fastest feedback loop with minimal ceremony, writing tests directly with Tyro + JUnit is quicker.
+* If you collaborate on living specifications with a Product Owner or QA analysts, Cucumber feature files are easier for non-developers to read.
+* Many teams use Cucumber + Tyro for a fast smoke/regression suite of core end-to-end journeys, and direct Tyro + JUnit tests for deeper component/screen specifications.
 ====
 
 === Multi-language applications
+
 [quote]
 ____
-If I have a multi-language application, should I test it in every language?
+If my application supports multiple languages, should I run the full test suite in every language?
 ____
 
 [TIP]
 ====
-.We don't recommand to duplicate tests in every language:
-** the behavior application is not dependant on the language
-** you can do most of the tests in one chosen language
-** (optional) you can write some tests to check navigation on happy path with other languages
+We do *not* recommend duplicating every test across all languages:
+
+* Application behavior is independent of the UI language.
+* Run your main functional and specification test suite in one primary language.
+* Optionally add a lightweight smoke test verifying language switching and key navigation paths in the remaining locales.
 ====
 
-=== Environments, configuration and Data
+=== Environments, configuration, and test data
+
 [quote]
 ____
-How to write tests with different environments with different data ?
+How should I handle tests across environments with different test data?
 ____
 
 [TIP]
 ====
-.The ideal would be to have the same data in the different environments, but when it is not possible:
-** use a property file for each environment containing specific data
-** if data is too big for properties file : use junit conditional tags to run specific test. Example :
-*** System.setProperty("TEST_ENV", <env def in properties file>)
-*** tag tests with @EnabledIfSystemProperty(named = "TEST_ENV", matches = "integ1")  for test specific to integ1 environment
+Ideally every test environment shares the same seed data. When that is not possible:
+
+* Externalize environment-specific values into per-environment properties files.
+* For environment-specific tests, use JUnit conditional annotations such as `@EnabledIfSystemProperty(named = "TEST_ENV", matches = "staging")`.
 ====
 
 [quote]
 ____
-How to prepare or reset my data for my Tyro tests ?
+How should I prepare or reset data for my Tyro tests?
 ____
 
 [TIP]
 ====
-.The ideal would be to flush and rebuild all your data at each test, but when it is not possible:
-** be sure to delete, update or create the necessary data at the beginning of each test
-** don't forget to return to a correct state after the test :
-*** the method with tag @AfterAll will be called even if the test failed
+Ideally, reset or seed test data cleanly before each test. When a full reset is impractical:
+
+* Create or update the exact data each test needs at the beginning of the test.
+* Clean up in `@AfterEach` / `@AfterAll` hooks (which run even when a test fails) and call `Tyro.resetConfig()` to restore default thread configuration.
 ====
 
 [quote]
 ____
-My Tyro tests are too fast for my application, what can I do?
+My Tyro tests run too fast for my asynchronous UI — what can I do?
 ____
 
 [TIP]
 ====
-.You can configure the number of seconds (2 by default) that Tyro tries to check the condition :
-** `Tyro.configure { waitUntil = 5.seconds }` (or `WebBundle.init(webDriver) { waitUntil = 5.seconds }`) where you configure Tyro (e.g. `TyroExtension` in the Tyro starters for JUnit5)
-** or temporarily for a single assertion block with `Tyro.withConfig({ waitUntil = 5.seconds }) { ... }`
+Tyro automatically polls assertions inside `should { ... }` up to `waitUntil` (2 seconds by default):
 
-.Sometimes you really need to wait for a few seconds (ex: url redirection) :
-** in this case, use sleep method  (should be exceptional)
+* Increase the default timeout during setup:
+  `WebBundle.init(webDriver) { waitUntil = 5.seconds }` (or `Tyro.configure { waitUntil = 5.seconds }`).
+* Override the timeout for a single slow step:
+  `Tyro.withConfig({ waitUntil = 15.seconds }) { ... }`.
+* For non-component conditions (such as URL redirects or page titles), use `waitUntil({ browser().url.endsWith('/dashboard') }, 5.seconds)` instead of `Thread.sleep`.
 ====
 
-=== Browser tests possibilities
+=== Working with multiple browser windows
 
 [quote]
 ____
-Am I able to switch between browser windows in Tyro tests ?
+Can I switch between browser windows or tabs in Tyro tests?
 ____
 
 [TIP]
 ====
-.Yes, you can use Tyro method browser() which returns a Browser object. On this browser, you can :
-** wait for second windows opened : waituntil ({browser().windows().size() == 2})
-** switch to the second window : browser().switchTo (browser().windows[1])
-** close the second window : browser().windows[1].close()
-** other useful methods of Browser class : back, forward, refresh, ...
+Yes — use `browser()` to access the `Browser` API:
+
+* Wait for a second window to open: `waitUntil({ browser().windows.size() == 2 })`
+* Switch to the second window: `browser().switchTo(browser().windows[1])`
+* Close the second window: `browser().windows[1].close()`
+* Navigate history: `browser().back()`, `browser().forward()`, `browser().refresh()`
 ====

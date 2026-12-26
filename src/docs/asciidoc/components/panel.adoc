@@ -1,8 +1,6 @@
 === Panel
-:imagesdir: ../images
-:sourcedir: ../../../test
 
-"a *panel* is a particular arrangement of information grouped together for presentation to the user."
+"A *panel* is a particular arrangement of information grouped together for presentation to the user."
 -- inspired from Wikipedia definition
 
 [cols="3*", options="header"]
@@ -14,3 +12,14 @@
 |
 
 |===
+
+*_Usage_*:
+[source,groovy]
+----
+Panel billingPanel = panel('Billing')
+billingPanel.should {
+    be visible
+    have title('Billing')
+    contain button('Pay now')
+}
+----

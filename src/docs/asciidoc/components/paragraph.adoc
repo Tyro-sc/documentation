@@ -1,6 +1,4 @@
 === Paragraph
-:imagesdir: ../images
-:sourcedir: ../../../test
 
 image::components/Paragraph.png[Paragraph]
 

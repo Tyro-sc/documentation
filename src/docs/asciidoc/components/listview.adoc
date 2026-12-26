@@ -1,20 +1,20 @@
 === ListView
-:imagesdir: ../images
-:sourcedir: ../../../test
 
-image:components/ListView.png[ListView]
+image::components/ListView.png[ListView]
 
-_Definition_: a *listView* allows the user to display items in a list format (with bullet points or numbers, indentation,...).
+_Definition_: a *listView* allows the user to display items in a list format (with bullet points or numbers, indentation, ...).
 
 [cols="3*", options="header"]
 |===
-
 |States|Properties|Actions
 
-|
+|empty
 |items
 |
 
+|filled
+|
+|
 |===
 
 *_Usage_*:

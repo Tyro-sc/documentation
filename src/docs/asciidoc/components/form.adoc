@@ -1,6 +1,4 @@
 === Form
-:imagesdir: ../images
-:sourcedir: ../../../test
 
 image::components/Form.png[Form]
 

@@ -1,276 +1,195 @@
-== Finding components
-:imagesdir: images
-:sourcedir: ../../test
+[[finding-components]]
+== Finding Components
 
 '''
 
-One of the most important Tyro's features is its flexibility and power to find UI components.
-As we discussed earlier, Tyro is based on an abstraction of the UI. So to give you the best experience Tyro has many ways
-to find components. It's yours to use what suits your case.
+One of *Tyro*'s core strengths is how cleanly it locates UI components. Because Tyro models the UI as semantic domain abstractions, you can choose between *semantic factories* (recommended first), *type-based lookup* (`findAll`), or *CSS selector queries* (`$` and `$$`).
 
-=== The $ function
+=== Using semantic factories (recommended)
 
-The $ function is the access point for fetching components on the page. The $ function accepts a selector to target your component.
+Tyro provides factory methods on `Tyro` for common UI domain components. Prefer factories over raw CSS selectors whenever possible: in a test-first workflow, they naturally guide your pages toward clear labels, titles, and semantic markup.
 
-The expression is pretty simple and always follows the same pattern:
-[source, groovy]
+[cols="2,3,2", options="header"]
+|===
+| Factory | Matches by | Example
+
+| `button(text, [parent])`
+| Button text
+| `Button btn = button('Submit')`
+
+| `field(label, [clazz], [parent])`
+| Label or placeholder (optionally narrowed to a `Field` subtype)
+| `Field f = field('Email')` +
+  `TextField tf = field('Email', TextField)`
+
+| `checkbox(label, [parent])`
+| Label
+| `CheckBox cb = checkbox('Remember me')`
+
+| `radio(label, [parent])`
+| Label
+| `Radio r = radio('Male')`
+
+| `dropdown(label, [parent])`
+| Label
+| `Dropdown dd = dropdown('Country')`
+
+| `listBox(label, [parent])`
+| Label
+| `ListBox lb = listBox('Skills')`
+
+| `comboBox(label, [parent])`
+| Label or placeholder
+| `ComboBox cb = comboBox('Browser')`
+
+| `group(value, [parent])`
+| Group value
+| `Group g = group('Europe')`
+
+| `item(value, [parent])`
+| Item value
+| `Item i = item('Paris')`
+
+| `heading(text, [parent])`
+| Heading text
+| `Heading h = heading('Welcome')`
+
+| `panel(title, [parent])`
+| Panel title
+| `Panel p = panel('Billing')`
+
+| `link(text, [parent])`
+| Link text
+| `Link l = link('Privacy Policy')`
+
+| `gauge(label, [parent])`
+| Label
+| `Gauge g = gauge('Disk usage')`
+
+| `progressBar(label, [parent])`
+| Label
+| `ProgressBar pb = progressBar('Upload')`
+
+| `dataGrid(title, [parent])`
+| Caption / title
+| `DataGrid dg = dataGrid('Orders')`
+|===
+
+==== Generic semantic helpers
+
+When working with custom components (or any component implementing `TextSupport`, `LabelSupport`, `ValueSupport`, or `TitleSupport`), you can use the generic lookup helpers directly:
+
+[source,groovy]
 ----
-    Abstraction component = $('*the selector*') as Implementation
-----
-
-[IMPORTANT]
-====
-*Tyro* is typed.
-
-The *$* selector is to find/locate the component, the *as* is to verify that the component is the expected type.
-====
-
-Tyro is based on an abstraction but comes with a default implementation: the Web implementation based on Selenium.
-
-This base implementation accepts standard https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors[CSS selectors] (via `document.querySelectorAll`) to find components in your page.
-
-
-
-Our experience demonstrated that *we never need complex selector.* Especially if you write tests first, a simple finding expression will push you to write clean html components (example : only one button with a given label in the same page). 
-
-In the code, this is reflected by a custom tag, the sequence in the page, a role attribute, or an id. In all these cases, a css3 selector is more than enough.
-
-[NOTE]
-====
-The $ function *NEEDS* to target a *UNIQUE* component. If Tyro finds several components for the selector, it simply fails!
-For multiple selection use $$ function.
-====
-
-==== Examples
-
-*A TextField by id.*
-[source, groovy]
-----
-    TextField textfield = $('[id="myId"]') as InputTypeText
-    TextField textfield = $('#myId') as InputTypeText // Shortcut
-----
-
-*[green]#TextField#* is the abstraction and *[blue]#InputTypeText#* is the implementation for the targeted technology (in this case Html5)
-
-[IMPORTANT]
-====
-the shortcut *# cannot be used for ids with '.' inside* unless escaped (use `[id="my.id"]` instead)
-====
-
-*A TextField by class.*
-[source, groovy]
-----
-    TextField textfield = $('[class="myClass"]') as InputTypeText
-    TextField textfield = $('.myClass') as InputTypeText // Shortcut
-----
-
-*A TextField by name.*
-[source, groovy]
-----
-    TextField textfield = $('[name="myName"]') as InputTypeText
-----
-
-*A TextField by data-role.*
-[source, groovy]
-----
-    TextField textfield = $('[data-role="myRole"]') as InputTypeText
-----
-
-*The second TextField in the page corresponding to an input html tag with type = 'text'.*
-[source, groovy]
-----
-    TextField last_name = $$('input', InputTypeText)[1]
-----
-
-*The first Heading element in the page corresponding to an h3 html tag.*
-[source, groovy]
-----
-    Heading sectionSubTitle = $$('h3', H3)[0]
-----
-
-*The third Button in the page with 'myName' name.*
-[source, groovy]
-----
-     Button go_button =  $$('[name="myName"]', sc.tyro.bundle.html5.Button)[2]
-----
-*The first DataGrid in the form with 'myName' name.*
-[source, groovy]
-----
-      DataGrid getOperationTable = $('form[name="myName"] > table:first-of-type') as Table
+MyComponent byText  = findByText('Save', MyComponent)
+MyComponent byLabel = findByLabel('Status', MyComponent)
+MyComponent byValue = findByValue('Active', MyComponent)
+MyComponent byTitle = findByTitle('Summary', MyComponent)
 ----
 
-[IMPORTANT]
-====
-The selected component *MUST BE TYPED* through the *"as"* keyword.
-====
+Each helper also accepts an optional `parent` component as its third argument.
 
+==== Scoping searches to a parent component
 
-=== The $$ function
+Sometimes a page contains multiple components with the same text, label, or value — for example, two `Ok` buttons in different sections. Pass a parent component as the last argument to scope the search to descendants of that container:
 
-The $$ function follows the sames rules of $ function except it returns a list of components.
-
-[IMPORTANT]
-====
-These components need to be of the same type.
-====
-
-==== Examples
-
-*A List of Items.*
-
-[source, html]
-----
-  <html>
-    <select>
-      <option>New-York</option>
-      <option>Montpellier</option>
-      <option>Chicago</option>
-    </select>
-  </html>
-----
-
-
-[source, groovy]
-----
-    List<Item> items = $$('select option', Option)
-----
-
-In this example we take the list of Html5 Option components under the Html5 Select component (the 3 towns) and we return them as a list of Items.
-
-=== Using factories
-
-Tyro comes with a bunch of components factories.
-Factories should be used as the first way to find components.
-In TDD approach this will drive your page design with the best semantic and structure.
-
-*Find Button using its text.*
-[source, groovy]
-----
-    Button button = button('Submit')
-----
-
-*Find Radio using its label or placeholder.*
-[source, groovy]
-----
-    Radio radio = radio('label')
-----
-
-*Find CheckBox using its label or placeholder.*
-[source, groovy]
-----
-    CheckBox checkbox = checkbox('label')
-----
-
-*Find Dropdown using its label or placeholder.*
-[source, groovy]
-----
-    Dropdown dropdown = dropdown('label')
-----
-
-*Find Field using its label or placeholder.*
-[source, groovy]
-----
-    Field field = field('label')
-    TextField field = field('label', TextField)
-----
-
-*Find ListBox using its label or placeholder.*
-[source, groovy]
-----
-    ListBox listBox = listBox('label')
-----
-
-*Find Group using its value.*
-[source, groovy]
-----
-    Group group = group('value')
-----
-
-*Find Item using its value.*
-[source, groovy]
-----
-    Item item = item('value')
-----
-
-*Find Heading using its text.*
-[source, groovy]
-----
-    Heading heading = heading('text')
-----
-
-*Find Panel using its title.*
-[source, groovy]
-----
-    Panel panel = panel('title')
-----
-
-*Find Link using its text.*
-[source, groovy]
-----
-    Link link = link('text')
-----
-
-*Find Gauge using its label.*
-[source, groovy]
-----
-    Gauge gauge = gauge('label')
-----
-
-*Find ProgressBar using its label.*
-[source, groovy]
-----
-    ProgressBar progressBar = progressBar('label')
-----
-
-*Find ComboBox using its label or placeholder.*
-[source, groovy]
-----
-    ComboBox comboBox = comboBox('label')
-----
-
-*Find DataGrid using its title.*
-[source, groovy]
-----
-    DataGrid dataGrid = dataGrid('title')
-----
-
-*Find Component using its text.*
-[source, groovy]
-----
-    Component myComponent = findByText('text', Component)
-----
-
-*Find Component using its label.*
-[source, groovy]
-----
-    Component myComponent = findByLabel('label', Component)
-----
-
-*Find Component using its value.*
-[source, groovy]
-----
-    Component myComponent = findByValue('value', Component)
-----
-
-*Find Component using its title.*
-[source, groovy]
-----
-    Component myComponent = findByTitle('value', Component)
-----
-
-
-[IMPORTANT]
-====
-Sometimes the UI can contain more than one item with the same test/value/label ...
-
-*Example: Two button with text 'Ok'*
-
-In this case you can scope your search by passing the parent context to the factory method.
-
-*Find Component using its title scoped in parent context*
 [source,groovy,linenums]
 [subs="verbatim,attributes"]
 ----
 include::{sourcedir}/groovy/sc/tyro/doc/FactoryTest.groovy[tags=factory,indent=0]
 ----
+
+=== Finding all components of a type (`findAll`)
+
+Use `findAll(Class)` to retrieve every instance of a domain or custom component currently on the page, resolved via the `@CssIdentifier` annotations discovered during package scanning:
+
+[source,groovy]
+----
+List<Button> allButtons = findAll(Button)
+List<TextField> allTextFields = findAll(TextField)
+----
+
+=== The `$` function
+
+When you need to target an element directly by CSS selector, use `$`:
+
+[source,groovy]
+----
+Abstraction component = $('css-selector') as Implementation
+----
+
+[IMPORTANT]
 ====
+*Tyro is typed.*
+
+The `$` function locates the element; Groovy's `as` operator casts and validates that the matched element corresponds to the expected component implementation (using its `@CssIdentifier`).
+====
+
+In `tyro-web`, `$` accepts standard https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors[CSS selectors] (evaluated via `document.querySelectorAll`).
+
+[NOTE]
+====
+`$` *must* match a *unique* element. If zero or multiple elements match the selector, Tyro throws a `ComponentException`. For multiple elements, use `$$`.
+====
+
+==== Examples
+
+*A TextField by id:*
+[source,groovy]
+----
+TextField textfield = $('[id="myId"]') as InputTypeText
+TextField textfield = $('#myId') as InputTypeText // Shortcut
+----
+
+Here, `TextField` is the UI domain abstraction and `InputTypeText` is the HTML5 implementation.
+
+[IMPORTANT]
+====
+The `#` shortcut cannot be used for IDs containing `.` unless escaped — use `[id="my.id"]` instead.
+====
+
+*By class, name, or data attribute:*
+[source,groovy]
+----
+TextField byClass = $('.myClass') as InputTypeText
+TextField byName  = $('[name="myName"]') as InputTypeText
+TextField byRole  = $('[data-role="myRole"]') as InputTypeText
+----
+
+*First DataGrid inside a named form:*
+[source,groovy]
+----
+DataGrid operationTable = $('form[name="myName"] > table:first-of-type') as Table
+----
+
+=== The `$$` function
+
+The `$$` function follows the same rules as `$`, except it returns a `List<T>` of matching components of the specified type:
+
+[source,groovy]
+----
+List<T> components = $$('css-selector', Implementation)
+----
+
+==== Examples
+
+Given the following HTML:
+
+[source,html]
+----
+<select>
+  <option>New-York</option>
+  <option>Montpellier</option>
+  <option>Chicago</option>
+</select>
+----
+
+You can fetch all options as `Item` instances, or index into a list of matching elements:
+
+[source,groovy]
+----
+List<Item> items       = $$('select option', Option)
+TextField lastName     = $$('input', InputTypeText)[1]
+Heading sectionTitle   = $$('h3', H3)[0]
+Button thirdNamedBtn   = $$('[name="myName"]', sc.tyro.bundle.html5.Button)[2]
+----

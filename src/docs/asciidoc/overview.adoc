@@ -2,35 +2,31 @@
 
 '''
 
-The goal of this document is to provide comprehensive reference documentation for developers, analysts or QA who want to write User Interface tests with *Tyro*.
-It also explains how to write good UI tests scenarios.
-
+This reference documentation is for developers, QA engineers, and technical analysts who write functional UI tests with *Tyro*, as well as library and design-system authors who extend Tyro with custom UI components, matchers, and bundles.
 
 === Introduction
 
-*Tyro* is a web user interface testing tool to test any web application.
+*Tyro* is an open-source functional web UI testing framework written in Groovy (targeting Java 17+).
 
-What makes it stand out from the crowd is its beautiful and highly expressive language.
+What sets *Tyro* apart is its expressive, domain-driven DSL:
 
-*Tyro* provides, on one hand, an abstraction of the UI business domain through an expressive API and, on the other hand, a way to express this domain via a DSL (a button semantically stays a button, whatever the technology).
-
-With *Tyro*, you can therefore write tests with a seldom achieved level of expressiveness and make those tests INDEPENDENT of the underlying technology.
-
-*Tyro* is built on top of the https://www.selenium.dev/[WebDriver] browser automation library, which means that Tyro can work with any browser that WebDriver supports.
-
-*Tyro* plays very well with https://junit.org/junit4/[JUnit4] https://junit.org/junit5/[JUnit5], https://cucumber.io/[Cucumber], https://gauge.org/[Gauge] and many others testing tools.
+* *UI domain abstraction*: Tyro models web interfaces as semantic, technology-independent UI components (`Button`, `Field`, `Dropdown`, `ListBox`, `DataGrid`, `ComboBox`, `Switch`, etc.) rather than raw DOM nodes. A button remains a button regardless of the underlying HTML or UI framework.
+* *Expressive DSL*: Tests read like user intentions and UI specifications (`fill field('Email') with 'alice@example.com'`, `submitButton.should { be visible; be enabled }`).
+* *Built on WebDriver*: `tyro-web` runs on top of https://www.selenium.dev/[Selenium WebDriver], so your tests work across any browser WebDriver supports, while `tyro-core` stays 100% WebDriver-independent.
+* *Test-runner agnostic*: Tyro integrates cleanly with https://junit.org/[JUnit 6] (and JUnit 5), https://cucumber.io/[Cucumber], https://gauge.org/[Gauge], or any JVM testing framework.
 
 === Why Tyro is unique
 
-*Tyro* is the result of numerous real-world observations of developers in the trenches in the area of GUI testing.
+*Tyro* grew out of real-world experience practicing *TDD* and *BDD* on the UI layer:
 
-Working for many years to promote the *TDD/BDD* approaches, we often faced difficulties in their implementation for the graphical layer of applications.
+* *Test-first friendly*: Scenario recorders only let you write tests after the UI exists. Tyro lets you express UI specifications and user workflows before a single line of frontend markup is written.
+* *Resilient by abstraction*: UI tests become brittle when they couple directly to CSS paths and framework internals. Because Tyro tests interact with semantic domain components, refactors to markup or widget libraries stay isolated inside component implementations rather than breaking your entire test suite.
+* *Opinionated composition*: In Tyro, everything is a UI component. Screens and widgets are modeled as composable domain abstractions with clear states, properties, and actions.
 
-The *"TEST FIRST"* principle excludes all scenario recorder based approaches that only allow you to write tests as a second thought.
-Our experience has taught us that this path is a dead-end.
+=== How to read this documentation
 
-Another problem is UI tests are brittle and costly! We do think that this is due to the lack of abstraction in existing UI testing tools.
+This guide is organized around *two perspectives*:
 
-Therefore, *Tyro* can transform tests in real assets, present throughout the lifecycle of the application and always in tune with the latest version of the application.
-
-*Tyro* is an opinionated tool. It forces the user to see and use the domain layer as a composition and aggregation of UI components (in Tyro, everything is a UI component).
+1. *DSL User Guide* (<<getting-started>>, <<finding-components>>, <<interacting-with-components>>, <<assertions-and-matchers>>) — for test authors writing functional and specification tests using Tyro's DSL and built-in HTML5 bundle.
+2. *Extending Tyro: Custom Components, Matchers & Bundles* (<<extending-tyro>>) — for developers building custom UI components (design systems, component libraries, page widgets), custom Hamcrest/DSL matchers, or reusable Tyro bundles.
+3. *Reference & FAQ* (<<domain-components>>, <<html5-bundle>>, <<faq>>) — complete catalogs of domain components, HTML5 mappings, and practical testing advice.

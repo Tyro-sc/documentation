@@ -17,7 +17,9 @@ configure_documentation() {
     # Copy header and footer
     cp "${DOC_TEMPLATE}/docinfos/docinfo.html" "${DOC_DIRECTORY}"
     cp "${DOC_TEMPLATE}/docinfos/docinfo-footer.html" "${DOC_DIRECTORY}"
-    cp -r "${DOC_TEMPLATE}/docinfos/js" "${DOC_DIRECTORY}/js"
+    if [[ -d "${DOC_TEMPLATE}/docinfos/js" ]]; then
+        cp -r "${DOC_TEMPLATE}/docinfos/js" "${DOC_DIRECTORY}/js"
+    fi
     echo "============ ✅ Documentation configured =============="
 }
 
@@ -68,10 +70,12 @@ checkout_documentation_branch() {
 }
 
 init_documentation_folder() {
-    # Copy expected bases files
+    # Copy expected base files
     cp "${DOC_TEMPLATE}/.gitignore" .
     cp "${DOC_TEMPLATE}/.nojekyll" .
-    cp "${DOC_TEMPLATE}/favicon.png" .
+    if [[ -f "${DOC_TEMPLATE}/favicon.png" ]]; then
+        cp "${DOC_TEMPLATE}/favicon.png" .
+    fi
     cp "${DOC_TEMPLATE}/index.html" .
 
     GENERATED_DOC_DIRECTORY=${VERSION}
@@ -89,13 +93,15 @@ init_documentation_folder() {
         echo "🔵️ ️INFO: Directory (${GENERATED_DOC_DIRECTORY}) already exist -> delete ${GENERATED_DOC_DIRECTORY} directory"
         rm -rf "${GENERATED_DOC_DIRECTORY}"
     fi
-    rm versions.json
+    rm -f versions.json
 }
 
 copy_documentation() {
     echo "🔵️ ️INFO: Create documentation directory (${GENERATED_DOC_DIRECTORY})"
-    mkdir "${GENERATED_DOC_DIRECTORY}"
-    cp "${DOC_TEMPLATE}/favicon.png" "${GENERATED_DOC_DIRECTORY}"
+    mkdir -p "${GENERATED_DOC_DIRECTORY}"
+    if [[ -f "${DOC_TEMPLATE}/favicon.png" ]]; then
+        cp "${DOC_TEMPLATE}/favicon.png" "${GENERATED_DOC_DIRECTORY}"
+    fi
     cp -r "${PROJECT_DIR}/target/generated-docs/." "./${GENERATED_DOC_DIRECTORY}"
 }
 
@@ -129,7 +135,11 @@ generate_versions_file() {
 push_documentation() {
     # Push the gh-pages changes
     git add .
-    git commit -a -m "Update Documentation [skip ci]"
+    if git diff --cached --quiet; then
+        echo "🔵️ ️INFO: No documentation changes to push"
+        return 0
+    fi
+    git commit -m "Update Documentation [skip ci]"
     git push "https://${GITHUB_ACTOR}:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
 }
 

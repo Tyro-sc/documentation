@@ -1,6 +1,5 @@
+[[domain-components]]
 == Domain Components
-:imagesdir: images
-:sourcedir: ../../test
 '''
 
 *Tyro* provides a set of UI Domain Objects.
@@ -22,7 +21,7 @@ form.should {
     have not(title('Deprecated'))
 }
 
-field.should {
+heading.should {
     have text(not(contains('Error')))
 }
 ----
@@ -37,6 +36,8 @@ include::components/button.adoc[]
 include::components/checkBox.adoc[]
 
 include::components/radio.adoc[]
+
+include::components/switch.adoc[]
 
 include::components/dropdown.adoc[]
 

@@ -1,6 +1,4 @@
 === Item
-:imagesdir: ../images
-:sourcedir: ../../../test
 
 *Item* is used for the elements listed in Dropdown, ListBox and ListView
 
