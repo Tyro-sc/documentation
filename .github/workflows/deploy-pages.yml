@@ -1,0 +1,43 @@
+name: Deploy GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      since_version:
+        description: 'Minimum release version/tag to include (e.g. 1.4.0 or v1.4.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Assemble versioned site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINCE_VERSION: ${{ inputs.since_version }}
+        run: python3 .github/actions/pages.py assemble target/pages --since "$SINCE_VERSION"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: target/pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

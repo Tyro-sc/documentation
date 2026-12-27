@@ -19,6 +19,27 @@ def version_name(version):
     return version
 
 
+def normalize_version(version):
+    cleaned = version.strip()
+    if re.fullmatch(r"v\d+.*", cleaned):
+        cleaned = cleaned[1:]
+    return version_name(cleaned)
+
+
+def parse_version(version):
+    normalized = normalize_version(version)
+    if not re.fullmatch(r"\d+(?:\.\d+)*", normalized):
+        raise ValueError(f"Unsupported version format: {version!r}")
+    return tuple(int(part) for part in normalized.split("."))
+
+
+def version_sort_key(version):
+    try:
+        return (1, parse_version(version), version)
+    except ValueError:
+        return (0, (), version)
+
+
 def check_docs(directory):
     if not (directory / "index.html").is_file():
         raise ValueError(f"Documentation has no index.html: {directory}")
@@ -53,7 +74,7 @@ def assemble_site(releases, latest, output):
         extract_docs(archive, output / version)
     shutil.copytree(output / latest, output / "current")
     shutil.copyfile(TEMPLATE, output / "index.html")
-    versions = sorted(releases, reverse=True)
+    versions = sorted(releases, key=version_sort_key, reverse=True)
     (output / "versions.json").write_text(json.dumps([{"version": version} for version in versions]) + "\n")
 
 
@@ -96,23 +117,45 @@ def publish_release(tag, source):
     print(f"{tag}: uploaded documentation")
 
 
-def deploy(output):
+def deploy(output, since=None):
     published = releases()
+    since_value = since.strip() if since is not None else ""
+    if since_value:
+        minimum = parse_version(since_value)
+        filtered = []
+        for release in published:
+            try:
+                if parse_version(release["tag_name"]) >= minimum:
+                    filtered.append(release)
+            except ValueError:
+                continue
+        published = filtered
     if not published:
+        if since_value:
+            raise ValueError(f"No eligible releases found since {since_value}")
         raise ValueError("No eligible releases have documentation")
-    latest = json.loads(gh("api", "repos/{owner}/{repo}/releases/latest"))["tag_name"]
-    if not any(release["tag_name"] == latest for release in published):
-        latest = max(published, key=lambda release: release["created_at"])["tag_name"]
+    latest_tag = json.loads(gh("api", "repos/{owner}/{repo}/releases/latest"))["tag_name"]
+    if any(release["tag_name"] == latest_tag for release in published):
+        latest = normalize_version(latest_tag)
+    else:
+        latest_release = max(
+            published,
+            key=lambda release: (version_sort_key(release["tag_name"]), release.get("created_at", "")),
+        )
+        latest = normalize_version(latest_release["tag_name"])
     with tempfile.TemporaryDirectory() as temp:
         archives = {}
         for release in published:
             tag = version_name(release["tag_name"])
+            version = normalize_version(tag)
+            if version in archives:
+                raise ValueError(f"Duplicate documentation version: {version}")
             if not has_asset(release):
                 raise ValueError(f"Release {tag} is missing {ASSET}")
             directory = Path(temp) / tag
             directory.mkdir()
             gh("release", "download", tag, "--pattern", ASSET, "--dir", str(directory))
-            archives[tag] = directory / ASSET
+            archives[version] = directory / ASSET
         assemble_site(archives, latest, output)
 
 
@@ -124,11 +167,12 @@ def main():
     release.add_argument("source", type=Path)
     site = commands.add_parser("assemble")
     site.add_argument("output", type=Path)
+    site.add_argument("--since", default=None)
     args = parser.parse_args()
     if args.command == "release":
         publish_release(args.tag, args.source)
     else:
-        deploy(args.output)
+        deploy(args.output, since=args.since)
 
 
 if __name__ == "__main__":

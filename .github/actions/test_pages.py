@@ -152,6 +152,84 @@ class PagesTest(unittest.TestCase):
                 pages.deploy(self.root / "site")
             gh.assert_not_called()
 
+    def test_deploy_filters_releases_since_version_and_normalizes_v_prefix(self):
+        published = [
+            {"tag_name": "1.0.0", "draft": False, "prerelease": False, "created_at": "2022-01-01T00:00:00Z", "assets": []},
+            {"tag_name": "1.3.0", "draft": False, "prerelease": False, "created_at": "2023-01-01T00:00:00Z", "assets": []},
+            {"tag_name": "1.4.0", "draft": False, "prerelease": False, "created_at": "2024-01-01T00:00:00Z", "assets": [{"name": pages.ASSET}]},
+            {"tag_name": "v1.5.0", "draft": False, "prerelease": False, "created_at": "2025-01-01T00:00:00Z", "assets": [{"name": pages.ASSET}]},
+            {"tag_name": "v1.10.0", "draft": False, "prerelease": False, "created_at": "2026-01-01T00:00:00Z", "assets": [{"name": pages.ASSET}]},
+        ]
+        archives = {}
+        for item in published[2:]:
+            tag = item["tag_name"]
+            archives[tag] = self.root / (tag + ".tar.gz")
+            pages.archive_docs(self.directory("source-" + tag, tag), archives[tag])
+
+        downloaded = []
+
+        def fake_gh(*args):
+            if args[0] == "api":
+                return '{"tag_name":"v1.10.0"}'
+            self.assertEqual(args[:2], ("release", "download"))
+            downloaded.append(args[2])
+            shutil.copyfile(archives[args[2]], Path(args[-1]) / pages.ASSET)
+            return ""
+
+        for since_arg in ("1.4.0", "v1.4.0"):
+            downloaded.clear()
+            output = self.root / f"site-{since_arg}"
+            with self.subTest(since=since_arg), \
+                    patch.object(pages, "all_releases", return_value=published), \
+                    patch.object(pages, "gh", side_effect=fake_gh):
+                pages.deploy(output, since=since_arg)
+            self.assertEqual(downloaded, ["1.4.0", "v1.5.0", "v1.10.0"])
+            self.assertEqual((output / "current/index.html").read_text(), "v1.10.0")
+            self.assertEqual((output / "1.4.0/index.html").read_text(), "1.4.0")
+            self.assertEqual((output / "1.5.0/index.html").read_text(), "v1.5.0")
+            self.assertEqual((output / "1.10.0/index.html").read_text(), "v1.10.0")
+            self.assertFalse((output / "1.0.0").exists())
+            self.assertFalse((output / "1.3.0").exists())
+            self.assertFalse((output / "v1.5.0").exists())
+            self.assertEqual(
+                [entry["version"] for entry in json.loads((output / "versions.json").read_text())],
+                ["1.10.0", "1.5.0", "1.4.0"],
+            )
+
+    def test_deploy_fails_when_no_releases_match_since(self):
+        published = [
+            {"tag_name": "1.4.0", "draft": False, "prerelease": False, "assets": [{"name": pages.ASSET}]},
+        ]
+        with patch.object(pages, "all_releases", return_value=published), patch.object(pages, "gh") as gh:
+            with self.assertRaisesRegex(ValueError, "No eligible releases found since 2.0.0"):
+                pages.deploy(self.root / "site", since="2.0.0")
+            gh.assert_not_called()
+
+    def test_deploy_fails_on_invalid_since_version(self):
+        published = [
+            {"tag_name": "1.4.0", "draft": False, "prerelease": False, "assets": [{"name": pages.ASSET}]},
+        ]
+        with patch.object(pages, "all_releases", return_value=published), patch.object(pages, "gh") as gh:
+            with self.assertRaisesRegex(ValueError, "Unsupported version format"):
+                pages.deploy(self.root / "site", since="not-a-version")
+            gh.assert_not_called()
+
+    def test_deploy_rejects_duplicate_normalized_versions(self):
+        published = [
+            {"tag_name": "1.5.0", "created_at": "2025-01-01T00:00:00Z", "assets": [{"name": pages.ASSET}]},
+            {"tag_name": "v1.5.0", "created_at": "2025-01-02T00:00:00Z", "assets": [{"name": pages.ASSET}]},
+        ]
+        with patch.object(pages, "releases", return_value=published), \
+                patch.object(pages, "gh", return_value='{"tag_name":"v1.5.0"}'):
+            with self.assertRaisesRegex(ValueError, "Duplicate documentation version: 1.5.0"):
+                pages.deploy(self.root / "site")
+
+    def test_cli_assemble_passes_since_argument(self):
+        with patch("sys.argv", ["pages.py", "assemble", str(self.root / "site"), "--since", "v1.4.0"]), \
+                patch.object(pages, "deploy") as deploy:
+            pages.main()
+        deploy.assert_called_once_with(self.root / "site", since="v1.4.0")
+
 
 if __name__ == "__main__":
     unittest.main()
