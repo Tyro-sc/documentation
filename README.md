@@ -24,14 +24,23 @@ The rendered HTML is written to `target/generated-docs/index.html`.
 
 ## Publishing
 
-Pushing a non-SNAPSHOT tag triggers GitHub Actions to build its documentation,
-create a GitHub Release if needed, and attach `documentation.tar.gz`. The tag
-must match the Maven project version. Existing draft or prerelease releases are
-not published automatically, and reruns leave existing assets unchanged.
+Releases are managed by **Release Please** (`.github/workflows/release-please.yml`)
+on `main`.
 
-The versioned site is assembled from assets on published, non-prerelease GitHub
-Releases; `current` points to the latest release. A missing asset fails the
-deployment. Snapshot documentation is not published.
+Publishing a non-draft, non-prerelease GitHub Release—or manually triggering the
+**Release documentation** workflow (`.github/workflows/release-documentation.yml`)
+with a `tag` input—builds the documentation for that tag and attaches
+`documentation.tar.gz` to the release. The tag (with optional leading `v`) must
+match the Maven project version, snapshot tags are rejected, and reruns leave
+existing assets unchanged.
+
+To publish the versioned site to GitHub Pages, manually trigger the
+**Deploy GitHub Pages** workflow (`.github/workflows/deploy-pages.yml`) and
+provide `since_version` (e.g. `1.4.0` or `v1.4.0`). It assembles documentation
+from published, non-prerelease releases from `since_version` through the latest
+release (`current` points to the latest release). A missing `documentation.tar.gz`
+asset on any included release fails the deployment. Snapshot documentation is not
+published.
 
 Run the documentation snippet tests (requires Docker or a local Chrome/Firefox browser):
 
