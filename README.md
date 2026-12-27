@@ -24,15 +24,14 @@ The rendered HTML is written to `target/generated-docs/index.html`.
 
 ## Publishing
 
-GitHub Actions publishes the latest `main` build as a snapshot and assembles
-the versioned site from `documentation.tar.gz` assets on published, non-prerelease
-GitHub Releases. `current` points to the latest release. Publishing a release
-builds documentation from its tag and attaches that asset; the tag must match the
-Maven project version. Reruns leave existing assets unchanged. A missing release
-asset fails the deployment.
+Pushing a non-SNAPSHOT tag triggers GitHub Actions to build its documentation,
+create a GitHub Release if needed, and attach `documentation.tar.gz`. The tag
+must match the Maven project version. Existing draft or prerelease releases are
+not published automatically, and reruns leave existing assets unchanged.
 
-The Maven version on `main` must not match a published release tag, so the
-snapshot has its own directory.
+The versioned site is assembled from assets on published, non-prerelease GitHub
+Releases; `current` points to the latest release. A missing asset fails the
+deployment. Snapshot documentation is not published.
 
 Run the documentation snippet tests (requires Docker or a local Chrome/Firefox browser):
 
