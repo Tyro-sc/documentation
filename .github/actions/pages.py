@@ -98,7 +98,11 @@ def publish_release(tag, source):
 
 def deploy(output):
     published = releases()
+    if not published:
+        raise ValueError("No eligible releases have documentation")
     latest = json.loads(gh("api", "repos/{owner}/{repo}/releases/latest"))["tag_name"]
+    if not any(release["tag_name"] == latest for release in published):
+        latest = max(published, key=lambda release: release["created_at"])["tag_name"]
     with tempfile.TemporaryDirectory() as temp:
         archives = {}
         for release in published:

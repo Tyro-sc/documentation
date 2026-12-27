@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import shutil
 import tarfile
 import tempfile
 import unittest
@@ -106,6 +107,50 @@ class PagesTest(unittest.TestCase):
                 patch.object(pages, "gh", return_value='{"tag_name":"1.0.0"}'):
             with self.assertRaisesRegex(ValueError, "missing documentation.tar.gz"):
                 pages.deploy(self.root / "site")
+
+    def test_deploy_uses_latest_eligible_release_when_api_latest_is_snapshot(self):
+        release = {"draft": False, "prerelease": False, "assets": [{"name": pages.ASSET}]}
+        published = [
+            {**release, "tag_name": "1.0.0", "created_at": "2024-01-01T00:00:00Z"},
+            {**release, "tag_name": "1.4.0", "created_at": "2024-02-01T00:00:00Z"},
+            {**release, "tag_name": "1.5.0-SNAPSHOT", "created_at": "2024-03-01T00:00:00Z"},
+        ]
+        archives = {}
+        for item in published[:2]:
+            tag = item["tag_name"]
+            archives[tag] = self.root / (tag + ".tar.gz")
+            pages.archive_docs(self.directory("source-" + tag, tag), archives[tag])
+
+        def fake_gh(*args):
+            if args[0] == "api":
+                return '{"tag_name":"1.5.0-SNAPSHOT"}'
+            self.assertEqual(args[:2], ("release", "download"))
+            shutil.copyfile(archives[args[2]], Path(args[-1]) / pages.ASSET)
+            return ""
+
+        output = self.root / "site"
+        with patch.object(pages, "all_releases", return_value=published), patch.object(pages, "gh", side_effect=fake_gh):
+            pages.deploy(output)
+        self.assertEqual((output / "current/index.html").read_text(), "1.4.0")
+        self.assertFalse((output / "1.5.0-SNAPSHOT").exists())
+
+    def test_deploy_preserves_eligible_api_latest(self):
+        release = {"assets": [{"name": pages.ASSET}]}
+        published = [
+            {**release, "tag_name": "1.0.0", "created_at": "2024-01-01T00:00:00Z"},
+            {**release, "tag_name": "1.4.0", "created_at": "2024-02-01T00:00:00Z"},
+        ]
+        with patch.object(pages, "releases", return_value=published), \
+                patch.object(pages, "gh", return_value='{"tag_name":"1.0.0"}'), \
+                patch.object(pages, "assemble_site") as assemble:
+            pages.deploy(self.root / "site")
+        self.assertEqual(assemble.call_args.args[1], "1.0.0")
+
+    def test_deploy_fails_when_no_releases_are_eligible(self):
+        with patch.object(pages, "releases", return_value=[]), patch.object(pages, "gh") as gh:
+            with self.assertRaisesRegex(ValueError, "No eligible releases"):
+                pages.deploy(self.root / "site")
+            gh.assert_not_called()
 
 
 if __name__ == "__main__":
