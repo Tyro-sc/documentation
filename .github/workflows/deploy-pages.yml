@@ -16,28 +16,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/configure-pages@v6
+      - name: Assemble versioned site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINCE_VERSION: ${{ inputs.since_version }}
+        run: python3 .github/actions/pages.py assemble target/pages --since "$SINCE_VERSION"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: target/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-      - uses: actions/configure-pages@v5
-      - name: Assemble versioned site
-        env:
-          GH_TOKEN: ${{ github.token }}
-          SINCE_VERSION: ${{ inputs.since_version }}
-        run: python3 .github/actions/pages.py assemble target/pages --since "$SINCE_VERSION"
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: target/pages
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
