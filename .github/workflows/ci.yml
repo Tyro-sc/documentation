@@ -24,4 +24,5 @@ jobs:
         with:
           java-version: 17
           distribution: 'liberica'
+      - run: python3 -m unittest discover -s .github/actions -p 'test_pages.py'
       - run: ./mvnw test
