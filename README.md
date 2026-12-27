@@ -22,6 +22,18 @@ Generate the HTML documentation (without running browser tests):
 
 The rendered HTML is written to `target/generated-docs/index.html`.
 
+## Publishing
+
+GitHub Actions publishes the latest `main` build as a snapshot and assembles
+the versioned site from `documentation.tar.gz` assets on published, non-prerelease
+GitHub Releases. `current` points to the latest release. Publishing a release
+builds documentation from its tag and attaches that asset; the tag must match the
+Maven project version. Reruns leave existing assets unchanged. A missing release
+asset fails the deployment.
+
+The Maven version on `main` must not match a published release tag, so the
+snapshot has its own directory.
+
 Run the documentation snippet tests (requires Docker or a local Chrome/Firefox browser):
 
 ```bash

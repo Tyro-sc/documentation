@@ -26,3 +26,6 @@ target/
 
 .asciidoctor
 src/docs/asciidoc/*.html
+
+# Python
+__pycache__/
