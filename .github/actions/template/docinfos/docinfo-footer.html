@@ -1,11 +1,5 @@
 <script>
     $(document).ready(function () {
-        function compare(a, b) {
-            const versiona = a.version.toUpperCase();
-            const versionb = b.version.toUpperCase();
-            return versiona > versionb ? 1 : versiona < versionb ? -1 : 0;
-        }
-
         $.getJSON("../versions.json").done(data => {
             const selectContainer = document.createElement("div");
             selectContainer.setAttribute("id", "select-container");
@@ -20,9 +14,6 @@
             selectContainer.append(selectDropdown);
 
             $("#header .details").append(selectContainer);
-
-            data.sort(compare);
-            data.reverse();
 
             $.each(data, (index, value) => {
                 selectDropdown.append(
