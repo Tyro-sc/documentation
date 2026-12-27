@@ -2,17 +2,13 @@ name: Publish documentation
 
 on:
   push:
-    branches: [ main ]
-  release:
-    types: [ published ]
-  workflow_dispatch:
+    tags: [ '**' ]
 
 permissions:
   contents: read
 
 jobs:
   release:
-    if: github.event_name == 'release' && !github.event.release.prerelease
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -22,7 +18,7 @@ jobs:
           ref: main
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ github.ref }}
           path: release-source
       - uses: actions/setup-java@v6
         with:
@@ -31,8 +27,12 @@ jobs:
           cache: 'maven'
       - name: Generate release documentation
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
+          if [[ "${RELEASE_TAG^^}" == *SNAPSHOT* ]]; then
+            echo "Snapshot tag $RELEASE_TAG cannot be published" >&2
+            exit 1
+          fi
           cp .github/actions/template/docinfos/docinfo*.html release-source/src/docs/asciidoc/
           cd release-source
           version=$(./mvnw -q -Dexec.executable=echo -Dexec.args='${project.version}' --non-recursive exec:exec)
@@ -44,12 +44,11 @@ jobs:
       - name: Attach documentation to release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: python3 .github/actions/pages.py release "$RELEASE_TAG" release-source/target/generated-docs
 
   publish:
     needs: release
-    if: always() && (needs.release.result == 'success' || needs.release.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -65,22 +64,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-java@v6
-        with:
-          java-version: 17
-          distribution: 'liberica'
-          cache: 'maven'
       - uses: actions/configure-pages@v5
-      - name: Generate snapshot documentation
-        run: |
-          cp .github/actions/template/docinfos/docinfo*.html src/docs/asciidoc/
-          ./mvnw --batch-mode clean package -DskipTests
       - name: Assemble versioned site
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(./mvnw -q -Dexec.executable=echo -Dexec.args='${project.version}' --non-recursive exec:exec)
-          python3 .github/actions/pages.py assemble "$version" target/generated-docs target/pages
+        run: python3 .github/actions/pages.py assemble target/pages
       - uses: actions/upload-pages-artifact@v4
         with:
           path: target/pages
