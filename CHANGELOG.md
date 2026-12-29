@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.1](https://github.com/Tyro-sc/documentation/compare/v1.8.0...v1.8.1) (2026-12-29)
+
+
+### Documentation
+
+* improve README with overview, structure, and publishing guide ([#165](https://github.com/Tyro-sc/documentation/issues/165)) ([b61dccb](https://github.com/Tyro-sc/documentation/commit/b61dccba75983546b2ef833539e660b4b929412d))
+
 ## [1.8.0](https://github.com/Tyro-sc/documentation/compare/1.4.0...v1.8.0) (2026-12-28)
 
 
