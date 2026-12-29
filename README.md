@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Tyro-sc/documentation/actions/workflows/ci.yml/badge.svg)](https://github.com/Tyro-sc/documentation/actions/workflows/ci.yml)
 [![Java 17+](https://img.shields.io/badge/Java-17%2B-blue.svg)](https://adoptium.net/)
-[![AsciiDoctor](https://img.shields.io/badge/AsciiDoctor-3.2.0-E40046.svg)](https://asciidoctor.org/)
+[![Asciidoctor Maven Plugin](https://img.shields.io/badge/Asciidoctor%20Maven%20Plugin-3.2.0-E40046.svg)](https://docs.asciidoctor.org/maven-tools/latest/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-green.svg)](./LICENSE)
 
 # Tyro Documentation
@@ -19,7 +19,7 @@
 
 This repository holds the AsciiDoc sources and **executable Groovy test snippets** that power the [Tyro reference documentation](https://doc.tyro.sc).
 
-Every code example included in the guide is backed by real JUnit 6 tests executed against embedded Javalin pages with Selenium and WebDriverManager, ensuring the documentation stays accurate as Tyro evolves.
+Tagged Groovy code snippets under `src/test/groovy/sc/tyro/doc/` included in the guide are backed by JUnit 6 tests executed against embedded Javalin pages with Selenium and WebDriverManager, helping keep tested examples accurate as Tyro evolves.
 
 ---
 
@@ -57,7 +57,7 @@ The AsciiDoc sources under `src/docs/asciidoc/` are organized around three persp
 ## Prerequisites
 
 - **JDK 17 or higher** (`java -version`)
-- **Google Chrome** or **Mozilla Firefox** installed locally — *or* **Docker** — when running the executable documentation snippet tests
+- **Google Chrome** (default) or **Mozilla Firefox** installed locally — *or* **Docker** with `CI=true` — when running the executable documentation snippet tests
 - **Python 3** (optional, for running the GitHub Pages assembly unit tests)
 - **No local Maven installation required:** the Maven Wrapper (`./mvnw` / `mvnw.cmd`) is included
 
@@ -77,10 +77,17 @@ The generated HTML output is written to `target/generated-docs/index.html`.
 
 ### Run Documentation Snippet Tests
 
-Execute all Groovy documentation snippets against a real browser (requires Docker or a local Chrome/Firefox installation):
+Execute the Groovy documentation snippet tests against a real browser (uses locally installed Chrome by default; pass `-Dbrowser=firefox` for Firefox, or set `CI=true` to run the browser inside Docker via WebDriverManager):
 
 ```bash
+# Run locally with Chrome (default)
 ./mvnw test
+
+# Run locally with Firefox
+./mvnw test -Dbrowser=firefox
+
+# Run inside Docker (requires Docker)
+CI=true ./mvnw test
 ```
 
 ### Run Pages Workflow Tests
